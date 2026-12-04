@@ -4,7 +4,7 @@
 
 Built with Python and Claude as a portfolio project. All customer data is synthetic.
 
-🔗 **Live demo:** _link coming soon_
+🔗 **Live demo:** [data-on-boarding-agent.streamlit.app](https://data-on-boarding-agent.streamlit.app/) (opens in Saved mode, which replays the AI's last real answers for free)
 
 ---
 
