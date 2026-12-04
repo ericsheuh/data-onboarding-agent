@@ -1,0 +1,21 @@
+issue_id,category,issue,files,severity,affected_rows
+1,Field mapping,Email is named Email_Address / user_email / requester,All,High,3970
+2,Field mapping,Phone is named Mobile / requester_phone,"CRM, support",Medium,910
+3,Field mapping,Column Field_7 is actually postal code,CRM,Medium,510
+4,Field mapping,Two candidates for created_at (Created vs Last_Modified),CRM,Medium,510
+5,Values,"Dates in 3 formats (MM/DD/YYYY, Unix epoch, 'Dec 03, 2026 01:15 PM')",All,High,3970
+6,Values,"State spelled out, abbreviated or lowercase",CRM,Low,343
+7,Values,Phone numbers in mixed formats,"CRM, support",Medium,910
+8,Values,Revenue stored as text with $ and commas,Web,High,455
+9,Values,Status as Active / A / 1 / Lead / Former,CRM,Medium,510
+10,Values,Opt-in as Y / yes / 1 / TRUE / N / no / 0 / FALSE / blank,CRM,High (consent),510
+11,Values,Postal codes missing leading zero,CRM,Low,93
+12,Completeness,CRM rows with no email,CRM,High (can't match),75
+13,Completeness,Events whose email matches no one,Web,Medium,60
+14,Validity,"Malformed emails (missing @, 'gmial.com', ' at ')","CRM, support",Medium,14
+15,Validity,Event timestamps in the future,Web,Medium,25
+16,Validity,Negative purchase amounts with no refund flag,Web,Medium,12
+17,Duplicates,"Same person twice in CRM (nickname, same phone)",CRM,High,10
+18,Duplicates,Same person across files with email case differences,"Web, support",High,1079
+19,Duplicates,Two different people sharing a household email (do NOT merge),CRM,High (false merge),10
+20,Sensitive data,Support notes containing DOB and phone number,Support,High (privacy),15

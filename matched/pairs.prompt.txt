@@ -1,0 +1,167 @@
+You are an identity-resolution specialist at a customer data platform.
+Decide whether two customer records describe the SAME person. A false merge (joining two
+different people) is worse than a missed merge: it mixes their data and consent. When the
+evidence is genuinely split, answer "review" so a human decides.
+
+Compare each pair of CRM records below.
+
+PAIR-001 (found via shared last+dob, phone)
+  field        | C-10024                          | C-10505
+  first_name   | Katherine                        | Kate
+  last_name    | Anderson                         | Anderson
+  email        | katherine.anderson679@proton.me  | (blank)
+  phone        | +17306622982                     | +17306622982
+  birth_date   | 1978-10-06                       | 1978-10-06
+  city         | West Allison                     | West Allison
+  state        | TX                               | TX
+  postal_code  | 42493                            | 42493
+PAIR-002 (found via shared last+dob, phone)
+  field        | C-10034                          | C-10503
+  first_name   | Robert                           | Bob
+  last_name    | Pearson                          | Pearson
+  email        | robert.pearson852@proton.me      | (blank)
+  phone        | +13593945861                     | +13593945861
+  birth_date   | 1982-01-11                       | 1982-01-11
+  city         | North Sarabury                   | North Sarabury
+  state        | WA                               | WA
+  postal_code  | 38534                            | 38534
+PAIR-003 (found via shared email)
+  field        | C-10069                          | C-10352
+  first_name   | Rachel                           | Jonathan
+  last_name    | Underwood                        | Underwood
+  email        | jonathan.underwood103@outlook.com | jonathan.underwood103@outlook.com
+  phone        | +15939103503                     | +19483456707
+  birth_date   | 1963-06-27                       | 2003-04-29
+  city         | Murraystad                       | Murraystad
+  state        | NJ                               | NJ
+  postal_code  | 06110                            | 06110
+PAIR-004 (found via shared last+dob, phone)
+  field        | C-10086                          | C-10502
+  first_name   | William                          | Bill
+  last_name    | Patterson                        | Patterson
+  email        | william.patterson495@icloud.com  | (blank)
+  phone        | +16776465397                     | +16776465397
+  birth_date   | 1998-05-05                       | 1998-05-05
+  city         | North Jorge                      | North Jorge
+  state        | WA                               | WA
+  postal_code  | 52245                            | 52245
+PAIR-005 (found via shared last+dob, phone)
+  field        | C-10149                          | C-10508
+  first_name   | Christopher                      | Chris
+  last_name    | Little                           | Little
+  email        | christopher.little842@icloud.com | chrislittle72@proton.me
+  phone        | +17028307686                     | +17028307686
+  birth_date   | 1977-12-23                       | 1977-12-23
+  city         | Port Stevenport                  | Port Stevenport
+  state        | IL                               | IL
+  postal_code  | 46666                            | 46666
+PAIR-006 (found via shared last+dob, phone)
+  field        | C-10153                          | C-10506
+  first_name   | Michael                          | Mike
+  last_name    | Greer                            | Greer
+  email        | michael.greer953@icloud.com      | mikegreer18@icloud.com
+  phone        | +14112704394                     | +14112704394
+  birth_date   | 1974-10-16                       | 1974-10-16
+  city         | New Michelleton                  | New Michelleton
+  state        | MA                               | MA
+  postal_code  | 04538                            | 04538
+PAIR-007 (found via shared last+dob, phone)
+  field        | C-10157                          | C-10501
+  first_name   | Jonathan                         | Jon
+  last_name    | Oconnor                          | Oconnor
+  email        | jonathan.oconnor111@icloud.com   | (blank)
+  phone        | +18083118405                     | +18083118405
+  birth_date   | 1959-07-05                       | 1959-07-05
+  city         | Markchester                      | Markchester
+  state        | TX                               | TX
+  postal_code  | 76039                            | 76039
+PAIR-008 (found via shared email)
+  field        | C-10173                          | C-10269
+  first_name   | Molly                            | James
+  last_name    | Huber                            | Huber
+  email        | james.huber118@outlook.com       | james.huber118@outlook.com
+  phone        | +14804209394                     | +14204069824
+  birth_date   | 1962-05-18                       | 1968-09-21
+  city         | Christinaland                    | Christinaland
+  state        | CA                               | CA
+  postal_code  | 45537                            | 45537
+PAIR-009 (found via shared email)
+  field        | C-10176                          | C-10462
+  first_name   | Brian                            | Melinda
+  last_name    | Harmon                           | Harmon
+  email        | brian.harmon938@yahoo.com        | brian.harmon938@yahoo.com
+  phone        | +17109648055                     | +16885062293
+  birth_date   | 1981-04-21                       | 1960-03-13
+  city         | South Shanestad                  | South Shanestad
+  state        | NJ                               | NJ
+  postal_code  | 03878                            | 03878
+PAIR-010 (found via shared email)
+  field        | C-10223                          | C-10455
+  first_name   | Carla                            | Meredith
+  last_name    | Moore                            | Moore
+  email        | carla.moore980@outlook.com       | carla.moore980@outlook.com
+  phone        | +15146567981                     | +17033571893
+  birth_date   | 1964-01-16                       | 2000-09-11
+  city         | Lake Samuel                      | Lake Samuel
+  state        | TX                               | TX
+  postal_code  | 31842                            | 31842
+PAIR-011 (found via shared last+dob, phone)
+  field        | C-10234                          | C-10509
+  first_name   | Daniel                           | Dan
+  last_name    | Smith                            | Smith
+  email        | daniel.smith302@icloud.com       | dansmith40@proton.me
+  phone        | +12275697044                     | +12275697044
+  birth_date   | 1958-12-18                       | 1958-12-18
+  city         | Jasonberg                        | Jasonberg
+  state        | CT                               | CT
+  postal_code  | 08657                            | 08657
+PAIR-012 (found via shared email)
+  field        | C-10267                          | C-10306
+  first_name   | Ryan                             | Tiffany
+  last_name    | Bartlett                         | Bartlett
+  email        | ryan.bartlett544@icloud.com      | ryan.bartlett544@icloud.com
+  phone        | +13257879899                     | +18908191647
+  birth_date   | 1957-10-09                       | 1987-08-24
+  city         | New Ericburgh                    | New Ericburgh
+  state        | CA                               | CA
+  postal_code  | 59767                            | 59767
+PAIR-013 (found via shared last+dob, phone)
+  field        | C-10373                          | C-10510
+  first_name   | Margaret                         | Peggy
+  last_name    | Juarez                           | Juarez
+  email        | margaret.juarez112@yahoo.com     | peggyjuarez45@icloud.com
+  phone        | +14977865380                     | +14977865380
+  birth_date   | 1960-02-11                       | 1960-02-11
+  city         | East Ryanside                    | East Ryanside
+  state        | TX                               | TX
+  postal_code  | 77425                            | 77425
+PAIR-014 (found via shared last+dob, phone)
+  field        | C-10422                          | C-10504
+  first_name   | Elizabeth                        | Liz
+  last_name    | Smith                            | Smith
+  email        | elizabeth.smith593@proton.me     | (blank)
+  phone        | +19294546828                     | +19294546828
+  birth_date   | 1993-09-15                       | 1993-09-15
+  city         | Lake Teresastad                  | Lake Teresastad
+  state        | MA                               | MA
+  postal_code  | 07492                            | 07492
+PAIR-015 (found via shared last+dob, phone)
+  field        | C-10486                          | C-10507
+  first_name   | Jennifer                         | Jen
+  last_name    | Mcgrath                          | Mcgrath
+  email        | jennifer.mcgrath615@gmail.com    | jenmcgrath23@outlook.com
+  phone        | +13933539475                     | +13933539475
+  birth_date   | 1974-06-03                       | 1974-06-03
+  city         | East Joel                        | East Joel
+  state        | CA                               | CA
+  postal_code  | 41496                            | 41496
+
+For each pair return an object with:
+  - pair_id
+  - decision: "merge", "separate", or "review"
+  - confidence: "high", "medium", or "low"
+  - reason: one short sentence a non-technical reviewer can follow, naming what matches and
+    what differs. Example: "Same phone, birth date and address; Mike is short for Michael, and
+    the two different emails could both be his."
+Consider nicknames, shared household emails, and whether personal identifiers
+(birth date, phone) agree or conflict. Return ONLY a JSON array.

@@ -1,0 +1,75 @@
+"""
+Readiness score: one number out of 100 that says how ready this customer's data is to go live,
+with a transparent breakdown so nobody has to take the number on faith.
+
+Five components, each scored as (share of the good thing) x (its weight):
+
+  Mapping confirmed     15  columns not waiting for human review
+  Contactable profiles  25  unified profiles with a usable email (needed to match and to message)
+  Consent known         15  profiles whose marketing opt-in is known and unconflicted
+  Valid events          15  events that passed validity checks (not held back)
+  Identity resolved     30  events linked to a person (25) + duplicate pairs decided (5)
+
+Weights reflect go-live impact: identity and contactability drive whether the platform is
+useful at all; consent decides whether you can message people; mapping is usually quick to fix.
+
+Usage:
+    python readiness.py
+"""
+
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).parent
+
+
+def compute(root: Path = ROOT) -> dict:
+    mapping = pd.read_csv(root / "mappings" / "proposed_mapping.csv")
+    profiles = pd.read_csv(root / "matched" / "profiles.csv", keep_default_na=False)
+    events = pd.read_csv(root / "matched" / "events.csv", keep_default_na=False)
+    held = pd.read_csv(root / "staged" / "events_held_back.csv")
+    pairs = pd.read_csv(root / "matched" / "pair_decisions.csv")
+
+    pending_cols = int((mapping.status == "needs_review").sum())
+    with_email = int((profiles.email != "").sum())
+    consent_ok = int((profiles.needs_consent_review.astype(str) != "True").sum())
+    linked = int((events.profile_id != "").sum())
+    pending_pairs = int((pairs.decision == "review").sum())
+
+    parts = [
+        ("Mapping confirmed", 15, len(mapping) - pending_cols, len(mapping),
+         f"{pending_cols} column(s) waiting for review"),
+        ("Contactable profiles", 25, with_email, len(profiles),
+         f"{len(profiles) - with_email} profile(s) with no usable email"),
+        ("Consent known", 15, consent_ok, len(profiles),
+         f"{len(profiles) - consent_ok} profile(s) with unknown or conflicting opt-in"),
+        ("Valid events", 15, len(events), len(events) + len(held),
+         f"{len(held)} event(s) held back (future dates, negative amounts)"),
+        ("Events linked to a person", 25, linked, len(events),
+         f"{len(events) - linked} event(s) not linked to anyone"),
+        ("Duplicate pairs decided", 5, len(pairs) - pending_pairs, max(len(pairs), 1),
+         f"{pending_pairs} pair(s) waiting for review"),
+    ]
+    rows = []
+    for name, weight, good, total, gap in parts:
+        share = good / total if total else 1.0
+        rows.append({"component": name, "weight": weight, "good": good, "total": total,
+                     "share": share, "points": round(weight * share, 1), "gap": gap})
+    score = round(sum(r["points"] for r in rows))
+    pending = pending_cols + pending_pairs
+    # A high score can't be "Ready" while decisions are still waiting on a person
+    if score >= 90 and pending == 0:
+        label = "Ready"
+    elif score >= 75:
+        label = "Nearly ready" + (f" - {pending} review item(s) open" if pending else "")
+    else:
+        label = "Not ready"
+    return {"score": score, "components": rows, "label": label, "pending_reviews": pending}
+
+
+if __name__ == "__main__":
+    r = compute()
+    print(f"READINESS SCORE: {r['score']}/100 ({r['label']})\n")
+    for c in r["components"]:
+        print(f"  {c['component']:28s} {c['points']:>5}/{c['weight']:<3}  {c['share']:.0%}  - {c['gap']}")

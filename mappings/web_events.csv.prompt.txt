@@ -1,0 +1,156 @@
+You are a data onboarding specialist at a customer data platform.
+A new customer has sent an export from one of their systems. Map each source column
+to the platform's target schema. Be careful and honest about uncertainty: a wrong
+mapping silently corrupts data, so when a choice is not clear, lower your confidence
+so a human reviews it.
+
+TARGET SCHEMA
+PROFILES table (one row per person):
+  - profile_id: Unique ID per person, assigned by the agent AFTER merging duplicates (never taken from a source)
+  - email: Lowercase, valid format; main match key (the address the person uses most)
+  - alternate_emails: Other emails seen for this person (from merged records or support tickets), separated by |
+  - phone: E.164 format, e.g. +12125551234
+  - first_name: Trimmed, title case
+  - last_name: Trimmed, title case
+  - birth_date: YYYY-MM-DD; sensitive
+  - city: Title case
+  - state: 2-letter code, e.g. NY
+  - postal_code: 5 digits as text, keep leading zeros
+  - lifecycle_status: One of: lead, active, churned
+  - marketing_opt_in: true / false (consent)
+  - created_at: When the person was first created, ISO 8601 UTC
+  - source_ids: Original record IDs from each source system, kept for traceability
+EVENTS table (one row per action; events link to profiles by email):
+  - event_id: Unique ID per action
+  - event_type: One of: page_view, purchase, email_open, support_ticket
+  - event_timestamp: When the action happened, ISO 8601 UTC, not in the future
+  - revenue: USD decimal, 2 places, only on purchases
+  - channel: One of: web, email, app, support
+  - ticket_category: (custom text field for this client) From support_tickets.csv column category
+  - device_type: (custom text field for this client) From web_events.csv column device
+Special answers:
+  - split:first_name,last_name: A full-name column that must be split into first_name and last_name
+  - ignore: Not needed in the target schema (keep out of the load)
+
+ALLOWED target_field VALUES
+["profile_id", "email", "alternate_emails", "phone", "first_name", "last_name", "birth_date", "city", "state", "postal_code", "lifecycle_status", "marketing_opt_in", "created_at", "source_ids", "event_id", "event_type", "event_timestamp", "revenue", "channel", "ticket_category", "device_type", "split:first_name,last_name", "ignore"]
+
+SOURCE FILE PROFILE (web_events.csv, 3060 rows)
+[
+  {
+    "column": "event_id",
+    "filled": "100%",
+    "distinct_values": 3060,
+    "samples": [
+      "e00362",
+      "e00510",
+      "e02199",
+      "e01821",
+      "e02032",
+      "e02427",
+      "e02519",
+      "e02432"
+    ],
+    "patterns": {}
+  },
+  {
+    "column": "user_email",
+    "filled": "100%",
+    "distinct_values": 1084,
+    "samples": [
+      "CHRISTOPHER.WALKER56@GMAIL.COM",
+      "edward.shepherd229@proton.me",
+      "Carlos.hernandez326@icloud.com",
+      "DONNA.PARKER864@OUTLOOK.COM",
+      "MARIE.JONES708@OUTLOOK.COM",
+      "MARY.AVILA404@PROTON.ME",
+      "franciscojones418@proton.me",
+      "holly.wang13@proton.me"
+    ],
+    "patterns": {
+      "email_like": "100%"
+    }
+  },
+  {
+    "column": "evt",
+    "filled": "100%",
+    "distinct_values": 3,
+    "samples": [
+      "email_opened",
+      "order_completed",
+      "pageview"
+    ],
+    "patterns": {}
+  },
+  {
+    "column": "ts",
+    "filled": "100%",
+    "distinct_values": 3059,
+    "samples": [
+      "1790718296",
+      "1767453668",
+      "1794368088",
+      "1778970489",
+      "1780687178",
+      "1656035133",
+      "1795591715",
+      "1743020898"
+    ],
+    "patterns": {
+      "phone_like": "100%",
+      "unix_epoch": "100%",
+      "digits_only": "100%"
+    }
+  },
+  {
+    "column": "amount",
+    "filled": "15%",
+    "distinct_values": 453,
+    "samples": [
+      "$411.24",
+      "$346.21",
+      "$250.57",
+      "$101.87",
+      "$420.43",
+      "$289.65",
+      "$411.88",
+      "$97.05"
+    ],
+    "patterns": {
+      "money_text": "100%"
+    }
+  },
+  {
+    "column": "device",
+    "filled": "100%",
+    "distinct_values": 2,
+    "samples": [
+      "desktop",
+      "mobile"
+    ],
+    "patterns": {}
+  }
+]
+
+INSTRUCTIONS
+For every source column, return one object with:
+  - source_column: exact column name
+  - target_field: one value from ALLOWED target_field VALUES
+  - confidence: "high" (name and values both clearly agree), "medium" (values fit but the
+    name is unclear, or two columns compete for the same field), or "low" (a guess)
+  - reason: one short sentence a non-technical reviewer can follow: what the values look like
+    and why that points to this field. Quote 1-2 example values. No jargon (avoid words like
+    "pattern", "distinct", "E.164", "ISO", "schema"). Example: "Every value is a 5-digit number
+    like 03112 or 70332, which is what US ZIP codes look like."
+  - value_issues: short list of problems in the values that must be fixed before loading
+    (formats to standardize, ambiguous codes, blanks, sensitive data). Empty list if none.
+  - suggested_custom_field: when target_field is "ignore" but the column could still be useful
+    to the business (a category, a device type, a loyalty tier, a region), suggest adding it as
+    a custom field for this client: {"name": "snake_case_name", "table": "profiles" or "events",
+    "type": "text" | "number" | "true/false" | "date"}. Use null for columns with no business
+    value (internal timestamps, free-text notes) or that already map to a field.
+Fields marked "custom" were added for this client; map to them when they fit.
+Rules: use each target_field at most once per file (except "ignore"); never map a source ID
+to profile_id; if two columns compete for one field, pick the better one and mention the
+other in both reasons.
+Return ONLY a JSON array, no other text.

@@ -1,0 +1,285 @@
+You are a data onboarding specialist at a customer data platform.
+A new customer has sent an export from one of their systems. Map each source column
+to the platform's target schema. Be careful and honest about uncertainty: a wrong
+mapping silently corrupts data, so when a choice is not clear, lower your confidence
+so a human reviews it.
+
+TARGET SCHEMA
+PROFILES table (one row per person):
+  - profile_id: Unique ID per person, assigned by the agent AFTER merging duplicates (never taken from a source)
+  - email: Lowercase, valid format; main match key (the address the person uses most)
+  - alternate_emails: Other emails seen for this person (from merged records or support tickets), separated by |
+  - phone: E.164 format, e.g. +12125551234
+  - first_name: Trimmed, title case
+  - last_name: Trimmed, title case
+  - birth_date: YYYY-MM-DD; sensitive
+  - city: Title case
+  - state: 2-letter code, e.g. NY
+  - postal_code: 5 digits as text, keep leading zeros
+  - lifecycle_status: One of: lead, active, churned
+  - marketing_opt_in: true / false (consent)
+  - created_at: When the person was first created, ISO 8601 UTC
+  - source_ids: Original record IDs from each source system, kept for traceability
+EVENTS table (one row per action; events link to profiles by email):
+  - event_id: Unique ID per action
+  - event_type: One of: page_view, purchase, email_open, support_ticket
+  - event_timestamp: When the action happened, ISO 8601 UTC, not in the future
+  - revenue: USD decimal, 2 places, only on purchases
+  - channel: One of: web, email, app, support
+  - ticket_category: (custom text field for this client) From support_tickets.csv column category
+  - device_type: (custom text field for this client) From web_events.csv column device
+Special answers:
+  - split:first_name,last_name: A full-name column that must be split into first_name and last_name
+  - ignore: Not needed in the target schema (keep out of the load)
+
+ALLOWED target_field VALUES
+["profile_id", "email", "alternate_emails", "phone", "first_name", "last_name", "birth_date", "city", "state", "postal_code", "lifecycle_status", "marketing_opt_in", "created_at", "source_ids", "event_id", "event_type", "event_timestamp", "revenue", "channel", "ticket_category", "device_type", "split:first_name,last_name", "ignore"]
+
+SOURCE FILE PROFILE (crm_contacts.csv, 510 rows)
+[
+  {
+    "column": "Contact_ID",
+    "filled": "100%",
+    "distinct_values": 510,
+    "samples": [
+      "C-10112",
+      "C-10213",
+      "C-10284",
+      "C-10424",
+      "C-10155",
+      "C-10218",
+      "C-10050",
+      "C-10488"
+    ],
+    "patterns": {}
+  },
+  {
+    "column": "First",
+    "filled": "100%",
+    "distinct_values": 259,
+    "samples": [
+      "Candace",
+      "Benjamin",
+      "Jacqueline",
+      "Eddie",
+      "Tanya",
+      "Jade",
+      "Melissa",
+      "Martin"
+    ],
+    "patterns": {}
+  },
+  {
+    "column": "Last",
+    "filled": "100%",
+    "distinct_values": 308,
+    "samples": [
+      "Lucas",
+      "Gutierrez",
+      "Myers",
+      "Herrera",
+      "Marshall",
+      "Suarez",
+      "Chapman",
+      "Mitchell"
+    ],
+    "patterns": {}
+  },
+  {
+    "column": "Email_Address",
+    "filled": "84%",
+    "distinct_values": 425,
+    "samples": [
+      "lindsey.lee117@gmail.com",
+      "aaron.hardin676@yahoo.com",
+      "marie.jones708@outlook.com",
+      "erica.mcclain769@yahoo.com",
+      "elizabeth.edwards3@gmail.com",
+      "michelle.rivera41@yahoo.com",
+      "margaret.juarez112@yahoo.com",
+      "melissa.flynn584@yahoo.com"
+    ],
+    "patterns": {
+      "email_like": "99%"
+    }
+  },
+  {
+    "column": "Mobile",
+    "filled": "100%",
+    "distinct_values": 506,
+    "samples": [
+      "5309759700",
+      "(362) 461-2685",
+      "(983) 362-9021",
+      "3443241195",
+      "1-814-531-9005",
+      "407-244-4268",
+      "8869525065",
+      "1-615-597-1578"
+    ],
+    "patterns": {
+      "phone_like": "100%",
+      "digits_only": "17%"
+    }
+  },
+  {
+    "column": "DOB",
+    "filled": "100%",
+    "distinct_values": 493,
+    "samples": [
+      "02/11/1980",
+      "06/03/1958",
+      "06/30/1977",
+      "11/25/1997",
+      "11/05/1974",
+      "03/18/1962",
+      "06/09/1990",
+      "04/16/1981"
+    ],
+    "patterns": {
+      "slash_date": "100%"
+    }
+  },
+  {
+    "column": "City",
+    "filled": "100%",
+    "distinct_values": 486,
+    "samples": [
+      "Rochaborough",
+      "Wendyland",
+      "Joneston",
+      "East Sydneychester",
+      "Susanmouth",
+      "Marshallshire",
+      "Mckeeborough",
+      "Darrellville"
+    ],
+    "patterns": {}
+  },
+  {
+    "column": "State",
+    "filled": "100%",
+    "distinct_values": 30,
+    "samples": [
+      "nj",
+      "Texas",
+      "il",
+      "fl",
+      "IL",
+      "ny",
+      "Florida",
+      "FL"
+    ],
+    "patterns": {}
+  },
+  {
+    "column": "Field_7",
+    "filled": "100%",
+    "distinct_values": 494,
+    "samples": [
+      "70332",
+      "86619",
+      "03112",
+      "67014",
+      "88246",
+      "99744",
+      "89471",
+      "08041"
+    ],
+    "patterns": {
+      "digits_only": "100%"
+    }
+  },
+  {
+    "column": "Status",
+    "filled": "100%",
+    "distinct_values": 5,
+    "samples": [
+      "A",
+      "Lead",
+      "1",
+      "Active",
+      "Former"
+    ],
+    "patterns": {
+      "digits_only": "21%"
+    }
+  },
+  {
+    "column": "Opt_In",
+    "filled": "95%",
+    "distinct_values": 8,
+    "samples": [
+      "no",
+      "FALSE",
+      "yes",
+      "N",
+      "1",
+      "Y",
+      "0",
+      "TRUE"
+    ],
+    "patterns": {
+      "digits_only": "25%"
+    }
+  },
+  {
+    "column": "Created",
+    "filled": "100%",
+    "distinct_values": 498,
+    "samples": [
+      "06/06/2023 07:15",
+      "10/01/2025 14:09",
+      "06/15/2024 15:42",
+      "08/26/2025 04:56",
+      "03/01/2026 18:34",
+      "02/27/2025 07:34",
+      "10/01/2023 07:08",
+      "03/20/2023 21:16"
+    ],
+    "patterns": {
+      "slash_datetime": "100%"
+    }
+  },
+  {
+    "column": "Last_Modified",
+    "filled": "100%",
+    "distinct_values": 510,
+    "samples": [
+      "05/28/2025 15:56",
+      "01/21/2026 05:31",
+      "11/01/2023 22:20",
+      "01/27/2023 14:45",
+      "10/07/2023 11:57",
+      "04/03/2025 16:39",
+      "02/04/2026 03:33",
+      "03/16/2026 10:31"
+    ],
+    "patterns": {
+      "slash_datetime": "100%"
+    }
+  }
+]
+
+INSTRUCTIONS
+For every source column, return one object with:
+  - source_column: exact column name
+  - target_field: one value from ALLOWED target_field VALUES
+  - confidence: "high" (name and values both clearly agree), "medium" (values fit but the
+    name is unclear, or two columns compete for the same field), or "low" (a guess)
+  - reason: one short sentence a non-technical reviewer can follow: what the values look like
+    and why that points to this field. Quote 1-2 example values. No jargon (avoid words like
+    "pattern", "distinct", "E.164", "ISO", "schema"). Example: "Every value is a 5-digit number
+    like 03112 or 70332, which is what US ZIP codes look like."
+  - value_issues: short list of problems in the values that must be fixed before loading
+    (formats to standardize, ambiguous codes, blanks, sensitive data). Empty list if none.
+  - suggested_custom_field: when target_field is "ignore" but the column could still be useful
+    to the business (a category, a device type, a loyalty tier, a region), suggest adding it as
+    a custom field for this client: {"name": "snake_case_name", "table": "profiles" or "events",
+    "type": "text" | "number" | "true/false" | "date"}. Use null for columns with no business
+    value (internal timestamps, free-text notes) or that already map to a field.
+Fields marked "custom" were added for this client; map to them when they fit.
+Rules: use each target_field at most once per file (except "ignore"); never map a source ID
+to profile_id; if two columns compete for one field, pick the better one and mention the
+other in both reasons.
+Return ONLY a JSON array, no other text.

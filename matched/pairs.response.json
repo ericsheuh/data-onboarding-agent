@@ -1,0 +1,17 @@
+[
+{"pair_id":"PAIR-001","decision":"merge","confidence":"high","reason":"Same phone, birth date and address; Kate is short for Katherine, and the second record just has no email."},
+{"pair_id":"PAIR-002","decision":"merge","confidence":"high","reason":"Same phone, birth date and address; Bob is short for Robert, and the second record just has no email."},
+{"pair_id":"PAIR-003","decision":"separate","confidence":"high","reason":"Only the email matches (it contains 'jonathan', so it likely belongs to him); Rachel and Jonathan have different first names, birth dates (1963 vs 2003) and phones."},
+{"pair_id":"PAIR-004","decision":"merge","confidence":"high","reason":"Same phone, birth date and address; Bill is short for William, and the second record just has no email."},
+{"pair_id":"PAIR-005","decision":"merge","confidence":"high","reason":"Same phone, birth date and address; Chris is short for Christopher, and the two different emails could both be his."},
+{"pair_id":"PAIR-006","decision":"merge","confidence":"high","reason":"Same phone, birth date and address; Mike is short for Michael, and the two different emails could both be his."},
+{"pair_id":"PAIR-007","decision":"merge","confidence":"high","reason":"Same phone, birth date and address; Jon is short for Jonathan, and the second record just has no email."},
+{"pair_id":"PAIR-008","decision":"separate","confidence":"high","reason":"Only the email matches (it contains 'james', so it likely belongs to him); Molly and James have different first names, birth dates and phones."},
+{"pair_id":"PAIR-009","decision":"separate","confidence":"high","reason":"Only the email matches (it contains 'brian', so it likely belongs to him); Brian and Melinda have different first names, birth dates and phones."},
+{"pair_id":"PAIR-010","decision":"separate","confidence":"high","reason":"Only the email matches (it contains 'carla', so it likely belongs to her); Carla and Meredith have different first names, birth dates and phones."},
+{"pair_id":"PAIR-011","decision":"merge","confidence":"high","reason":"Same phone, birth date and address; Dan is short for Daniel, and the two different emails could both be his."},
+{"pair_id":"PAIR-012","decision":"separate","confidence":"high","reason":"Only the email matches (it contains 'ryan', so it likely belongs to him); Ryan and Tiffany have different first names, birth dates and phones."},
+{"pair_id":"PAIR-013","decision":"merge","confidence":"high","reason":"Same phone, birth date and address; Peggy is a common nickname for Margaret, and the two different emails could both be hers."},
+{"pair_id":"PAIR-014","decision":"merge","confidence":"high","reason":"Same phone, birth date and address; Liz is short for Elizabeth, and the second record just has no email."},
+{"pair_id":"PAIR-015","decision":"merge","confidence":"high","reason":"Same phone, birth date and address; Jen is short for Jennifer, and the two different emails could both be hers."}
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "source_column": "ticket_id",
+    "target_field": "event_id",
+    "confidence": "medium",
+    "reason": "Each row has its own ticket number like T-5395 or T-5124, and each ticket is one support action, so it works as the unique ID for the event.",
+    "value_issues": [
+      "IDs carry a 'T-' prefix, so check they cannot clash with event IDs from other files",
+      "Keep the original ticket number for traceability"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "requester",
+    "target_field": "email",
+    "confidence": "high",
+    "reason": "Almost every value looks like an email address, such as tara.jones778@yahoo.com, and it is the person who raised the ticket.",
+    "value_issues": [
+      "About 2% of values are not valid email addresses and need review or removal",
+      "Mixed capitalization (e.g. JASON.CARR164@ICLOUD.COM, Melissa.flynn584@yahoo.com) must be changed to lowercase",
+      "Trim any extra spaces"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "requester_name",
+    "target_field": "split:first_name,last_name",
+    "confidence": "high",
+    "reason": "Every value is a first and last name together, like Cynthia Poole or Danielle Johnson, so it needs to be split into two fields.",
+    "value_issues": [
+      "Must be split into first and last name",
+      "Trim spaces and apply title case",
+      "Check for middle names, suffixes or single-word names that do not split cleanly"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "requester_phone",
+    "target_field": "phone",
+    "confidence": "high",
+    "reason": "All values are phone numbers, though written in different ways, like (615) 597-1578 or 9329587870.",
+    "value_issues": [
+      "Many different formats (dashes, brackets, spaces, plain digits, '1-' or '+1' prefixes) must be standardized to +1 followed by 10 digits",
+      "Check for numbers that are too short or too long after cleaning"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "created",
+    "target_field": "event_timestamp",
+    "confidence": "medium",
+    "reason": "Every row has a different date and time like 'Jan 22, 2025 08:28 PM', which fits when each ticket was raised; it is not a person's first-created date, so created_at was not chosen.",
+    "value_issues": [
+      "Written as text with month names and AM/PM; must be converted to standard UTC date-time format",
+      "Time zone is not stated; confirm with the customer before converting",
+      "Some dates, like Oct 04, 2026 and Dec 02, 2026, may be in the future depending on the export date; future events must be checked or rejected"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "category",
+    "target_field": "ticket_category",
+    "confidence": "high",
+    "reason": "Only four short labels appear, like Billing, Shipping and Account, which is the support ticket category this client's custom field is for.",
+    "value_issues": [],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "notes",
+    "target_field": "ignore",
+    "confidence": "high",
+    "reason": "Every value is a different free-text sentence, like 'Speak court work the key tree body player bag.', which is not a field the platform stores.",
+    "value_issues": [
+      "Free text may contain personal or sensitive details; keep it out of the load"
+    ],
+    "suggested_custom_field": null
+  }
+]

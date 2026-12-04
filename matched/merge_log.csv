@@ -1,0 +1,16 @@
+profile_id,field,kept,set_aside,rule,records
+UP0024,first_name,Katherine,Kate,kept the full form of the name,C-10024|C-10505
+UP0034,first_name,Robert,Bob,kept the full form of the name,C-10034|C-10503
+UP0086,first_name,William,Bill,kept the full form of the name,C-10086|C-10502
+UP0149,email,christopher.little842@icloud.com,chrislittle72@proton.me,used most in activity (5 vs 0 events),C-10149|C-10508
+UP0149,first_name,Christopher,Chris,kept the full form of the name,C-10149|C-10508
+UP0153,email,michael.greer953@icloud.com,mikegreer18@icloud.com,used most in activity (9 vs 0 events),C-10153|C-10506
+UP0153,first_name,Michael,Mike,kept the full form of the name,C-10153|C-10506
+UP0157,first_name,Jonathan,Jon,kept the full form of the name,C-10157|C-10501
+UP0234,email,daniel.smith302@icloud.com,dansmith40@proton.me,used most in activity (13 vs 0 events),C-10234|C-10509
+UP0234,first_name,Daniel,Dan,kept the full form of the name,C-10234|C-10509
+UP0373,email,margaret.juarez112@yahoo.com,peggyjuarez45@icloud.com,used most in activity (3 vs 0 events),C-10373|C-10510
+UP0373,first_name,Margaret,Peggy,kept the full form of the name,C-10373|C-10510
+UP0422,first_name,Elizabeth,Liz,kept the full form of the name,C-10422|C-10504
+UP0486,email,jennifer.mcgrath615@gmail.com,jenmcgrath23@outlook.com,used most in activity (7 vs 0 events),C-10486|C-10507
+UP0486,first_name,Jennifer,Jen,kept the full form of the name,C-10486|C-10507

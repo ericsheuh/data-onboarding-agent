@@ -1,0 +1,261 @@
+"""
+Phase 2 - Field mapping.
+
+For each messy file:
+  1. PROFILE (Python, deterministic): look at every column's name, fill rate,
+     distinct values, sample values and simple patterns (looks like an email? a date?).
+  2. MAP (Claude, judgment): send the target schema + the column profiles to Claude
+     and get back, for each column, a target field, a confidence level and a reason.
+  3. ROUTE: high-confidence mappings are accepted; medium/low go to a human review queue.
+
+Usage:
+    export ANTHROPIC_API_KEY=sk-...        # your key from console.anthropic.com
+    python mapper.py                       # calls Claude for each file
+    python mapper.py --offline             # re-uses saved responses in mappings/ (no API call)
+"""
+
+import argparse
+import json
+import os
+import re
+from pathlib import Path
+
+import pandas as pd
+
+import review_store
+from schema import ALLOWED_TARGETS, EVENTS, PROFILES, SPECIAL_TARGETS
+
+try:  # read the API key from a .env file if present
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).parent / ".env")
+except ImportError:
+    pass
+
+ROOT = Path(__file__).parent
+MESSY = ROOT / "data" / "messy"
+OUT = ROOT / "mappings"
+OUT.mkdir(exist_ok=True)
+FILES = ["crm_contacts.csv", "web_events.csv", "support_tickets.csv"]
+MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
+MAX_TOKENS = 16000  # room for Claude to think AND write the answer
+
+def reply_text(msg):
+    """Return Claude's written answer, skipping any 'thinking' blocks."""
+    texts = [b.text for b in msg.content if b.type == "text"]
+    if not texts:
+        raise RuntimeError(f"Claude returned no written answer (stop_reason={msg.stop_reason}). "
+                           "If stop_reason is max_tokens, raise MAX_TOKENS at the top of this file.")
+    return "".join(texts)
+
+
+# ---------------------------------------------------------------------------
+# Step 1 - Profile each column (no AI here; just facts about the data)
+# ---------------------------------------------------------------------------
+PATTERNS = {
+    "email_like": r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$",
+    "phone_like": r"^[\d\s\-\+\(\)]{10,16}$",
+    "slash_date": r"^\d{1,2}/\d{1,2}/\d{4}$",
+    "slash_datetime": r"^\d{1,2}/\d{1,2}/\d{4} \d{1,2}:\d{2}",
+    "text_date": r"^[A-Z][a-z]{2} \d{1,2}, \d{4}",
+    "unix_epoch": r"^1\d{9}$",
+    "money_text": r"^-?\$[\d,]+\.\d{2}$",
+    "digits_only": r"^\d+$",
+}
+
+
+def profile_column(series: pd.Series, seed: int = 7) -> dict:
+    values = series.dropna().astype(str).str.strip()
+    values = values[values != ""]
+    distinct = values.unique()
+    samples = pd.Series(distinct).sample(min(8, len(distinct)), random_state=seed).tolist() if len(distinct) else []
+    patterns = {}
+    for name, rx in PATTERNS.items():
+        share = values.str.match(rx, case=False).mean() if len(values) else 0
+        if share >= 0.05:
+            patterns[name] = f"{share:.0%}"
+    return {
+        "column": series.name,
+        "filled": f"{len(values) / len(series):.0%}",
+        "distinct_values": int(len(distinct)),
+        "samples": samples,
+        "patterns": patterns,
+    }
+
+
+def profile_file(path: Path) -> dict:
+    # dtype=str keeps values exactly as the customer sent them (e.g. ZIP "08775" stays "08775")
+    df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    return {"file": path.name, "rows": len(df), "columns": [profile_column(df[c]) for c in df.columns]}
+
+
+# ---------------------------------------------------------------------------
+# Step 2 - Ask Claude to map columns to the target schema
+# ---------------------------------------------------------------------------
+SYSTEM = """You are a data onboarding specialist at a customer data platform.
+A new customer has sent an export from one of their systems. Map each source column
+to the platform's target schema. Be careful and honest about uncertainty: a wrong
+mapping silently corrupts data, so when a choice is not clear, lower your confidence
+so a human reviews it."""
+
+
+def build_prompt(profile: dict) -> str:
+    schema_lines = ["PROFILES table (one row per person):"]
+    schema_lines += [f"  - {k}: {v}" for k, v in PROFILES.items()]
+    schema_lines += ["EVENTS table (one row per action; events link to profiles by email):"]
+    schema_lines += [f"  - {k}: {v}" for k, v in EVENTS.items()]
+    schema_lines += ["Special answers:"]
+    schema_lines += [f"  - {k}: {v}" for k, v in SPECIAL_TARGETS.items()]
+
+    return f"""TARGET SCHEMA
+{chr(10).join(schema_lines)}
+
+ALLOWED target_field VALUES
+{json.dumps(ALLOWED_TARGETS)}
+
+SOURCE FILE PROFILE ({profile['file']}, {profile['rows']} rows)
+{json.dumps(profile['columns'], indent=2)}
+
+INSTRUCTIONS
+For every source column, return one object with:
+  - source_column: exact column name
+  - target_field: one value from ALLOWED target_field VALUES
+  - confidence: "high" (name and values both clearly agree), "medium" (values fit but the
+    name is unclear, or two columns compete for the same field), or "low" (a guess)
+  - reason: one short sentence a non-technical reviewer can follow: what the values look like
+    and why that points to this field. Quote 1-2 example values. No jargon (avoid words like
+    "pattern", "distinct", "E.164", "ISO", "schema"). Example: "Every value is a 5-digit number
+    like 03112 or 70332, which is what US ZIP codes look like."
+  - value_issues: short list of problems in the values that must be fixed before loading
+    (formats to standardize, ambiguous codes, blanks, sensitive data). Empty list if none.
+  - suggested_custom_field: when target_field is "ignore" but the column could still be useful
+    to the business (a category, a device type, a loyalty tier, a region), suggest adding it as
+    a custom field for this client: {{"name": "snake_case_name", "table": "profiles" or "events",
+    "type": "text" | "number" | "true/false" | "date"}}. Use null for columns with no business
+    value (internal timestamps, free-text notes) or that already map to a field.
+Fields marked "custom" were added for this client; map to them when they fit.
+Rules: use each target_field at most once per file (except "ignore"); never map a source ID
+to profile_id; if two columns compete for one field, pick the better one and mention the
+other in both reasons.
+Return ONLY a JSON array, no other text."""
+
+
+def call_claude(prompt: str) -> str:
+    import anthropic  # imported here so --offline works without the package
+
+    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
+    msg = client.messages.create(
+        model=MODEL, max_tokens=MAX_TOKENS, system=SYSTEM,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return reply_text(msg)
+
+
+def parse_mapping(text: str) -> list:
+    match = re.search(r"\[.*\]", text, re.DOTALL)  # tolerate stray text around the JSON
+    mapping = json.loads(match.group(0))
+    for m in mapping:  # guard against answers outside the allowed list
+        if m["target_field"] not in ALLOWED_TARGETS:
+            m["reason"] += f" [Invalid target '{m['target_field']}' replaced with ignore]"
+            m["target_field"], m["confidence"] = "ignore", "low"
+    return mapping
+
+
+# ---------------------------------------------------------------------------
+# Guardrail - don't rely only on the model's own confidence
+# ---------------------------------------------------------------------------
+# Most specific value type first: a Unix timestamp is also all digits, but "unix_epoch" says more.
+TYPE_PRIORITY = ["unix_epoch", "slash_datetime", "slash_date", "text_date", "email_like",
+                 "money_text", "phone_like", "digits_only"]
+
+
+def value_type(col_profile):
+    """A column's dominant value type: the most specific pattern matching 80%+ of its values."""
+    shares = {k: int(v.rstrip("%")) for k, v in col_profile["patterns"].items()}
+    return next((t for t in TYPE_PRIORITY if shares.get(t, 0) >= 80), None)
+
+
+def apply_guardrail(profile, mapping):
+    """If two or more columns hold the same kind of value and at least one is mapped to a real
+    field, they compete for it (e.g. Created vs Last_Modified). Send all of them to review,
+    whatever confidence the model gave. Returns the number of columns it overrode."""
+    types = {c["column"]: value_type(c) for c in profile["columns"]}
+    groups = {}
+    for m in mapping:
+        t = types.get(m["source_column"])
+        if t:
+            groups.setdefault(t, []).append(m)
+    overridden = 0
+    for t, group in groups.items():
+        if len(group) < 2 or all(m["target_field"] == "ignore" for m in group):
+            continue
+        names = [m["source_column"] for m in group]
+        for m in group:
+            others = ", ".join(n for n in names if n != m["source_column"])
+            if m["status"] == "accepted":
+                overridden += 1
+            m["status"] = "needs_review"
+            m["guardrail"] = f"competes with {others} (same value type: {t})"
+    return overridden
+
+
+# ---------------------------------------------------------------------------
+# Step 3 - Route: accept high confidence, send the rest to human review
+# ---------------------------------------------------------------------------
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--offline", action="store_true", help="use saved responses instead of calling the API")
+    args = ap.parse_args()
+
+    rows = []
+    guardrail_overrides = 0
+    reviews = review_store.load()
+    for name in FILES:
+        profile = profile_file(MESSY / name)
+        prompt = build_prompt(profile)
+        (OUT / f"{name}.prompt.txt").write_text(SYSTEM + "\n\n" + prompt)
+        saved = OUT / f"{name}.response.json"
+        if args.offline:
+            text = saved.read_text()
+        else:
+            text = call_claude(prompt)
+            saved.write_text(text)
+        mapping = parse_mapping(text)
+        # show every value for small code lists (e.g. Status), otherwise 4 examples
+        samples = {c["column"]: ", ".join(map(str, c["samples"] if c["distinct_values"] <= 8 else c["samples"][:4]))
+                   for c in profile["columns"]}
+        for m in mapping:
+            m["samples"] = samples.get(m["source_column"], "")
+            sug = m.get("suggested_custom_field")
+            m["suggested_custom"] = json.dumps(sug) if isinstance(sug, dict) and sug.get("name") else ""
+            m["source_file"] = name
+            m["status"] = "accepted" if m["confidence"] == "high" else "needs_review"
+            m["guardrail"] = ""
+            m["value_issues"] = "; ".join(m.get("value_issues", []))
+        guardrail_overrides += apply_guardrail(profile, mapping)
+        for m in mapping:  # a person's decision always wins over the model and the guardrail
+            m["flagged_for_review"] = m["status"] == "needs_review"
+            decision = reviews["mappings"].get(f"{name}::{m['source_column']}")
+            if decision:
+                m["target_field"] = decision["target"]
+                m["status"] = "approved"
+        rows.extend(mapping)
+
+    result = pd.DataFrame(rows)[["source_file", "source_column", "target_field", "confidence",
+                                 "status", "flagged_for_review", "guardrail", "reason", "samples", "suggested_custom", "value_issues"]]
+    result.to_csv(OUT / "proposed_mapping.csv", index=False)
+
+    print(f"Mapped {len(result)} columns across {len(FILES)} files")
+    print(result["status"].value_counts().to_string())
+    print(f"Guardrail overrode the model's confidence on {guardrail_overrides} column(s)")
+    review = result[result["status"] == "needs_review"]
+    if len(review):
+        print("\nHuman review queue:")
+        for _, r in review.iterrows():
+            print(f"  [{r.confidence}] {r.source_file} :: {r.source_column} -> {r.target_field}")
+            print(f"         {r.reason}")
+            if r.guardrail:
+                print(f"         GUARDRAIL: {r.guardrail}")
+
+
+if __name__ == "__main__":
+    main()
