@@ -1,0 +1,59 @@
+[
+  {
+    "source_column": "activity_id",
+    "target_field": "event_id",
+    "confidence": "high",
+    "reason": "Every row has its own code like A701099 or A700332, with no repeats, which is what a unique ID for each action looks like.",
+    "value_issues": [],
+    "suggested_custom_field": null
+  },
+  {
+    "column": "user_ref",
+    "source_column": "user_ref",
+    "target_field": "person_ref",
+    "confidence": "high",
+    "reason": "Values like u5206 and u5054 repeat across many rows (about 282 different users), so they look like a learner ID that points to a person record in another file.",
+    "value_issues": [
+      "This file has no email, so events can only be linked if these IDs match the user IDs in the customer's student/roster file",
+      "Confirm the ID format (the 'u' prefix) is identical in the other file, otherwise events will not link to a person"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "action",
+    "target_field": "event_type",
+    "confidence": "high",
+    "reason": "Only 5 kinds of action appear, such as 'Logged In' and 'viewed_page', which describe what the person did.",
+    "value_issues": [
+      "Mixed styles (spaces, CamelCase, underscores) must be converted to snake_case",
+      "'Logged In' should become the standard value login, and 'viewed_page' should become page_view",
+      "Other values become quiz_completed, video_watched and assignment_submitted, which are not standard types and need approval as new event types"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "occurred_at",
+    "target_field": "event_timestamp",
+    "confidence": "high",
+    "reason": "Every value is a full date and time like 2026-09-30T19:54:56-0500, which is when each action happened.",
+    "value_issues": [
+      "Times carry a -0500 offset and must be converted to UTC",
+      "Dates are in late 2026, so check none are in the future relative to the load date, as future events are not allowed"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "minutes_active",
+    "target_field": "ignore",
+    "confidence": "medium",
+    "reason": "Whole numbers like 21 or 67 show how long the person was active; there is no matching field in the standard event table.",
+    "value_issues": [
+      "Not a revenue amount, so it must not be loaded into revenue"
+    ],
+    "suggested_custom_field": {
+      "name": "minutes_active",
+      "table": "events",
+      "type": "number"
+    }
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "Retail / CDP (sample)",
+  "description": "An online retailer: CRM contacts, website events and helpdesk tickets.",
+  "files": [
+    {
+      "file": "crm_contacts.csv",
+      "role": "people"
+    },
+    {
+      "file": "web_events.csv",
+      "role": "events"
+    },
+    {
+      "file": "support_tickets.csv",
+      "role": "events"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "source_column": "receipt_no",
+    "target_field": "event_id",
+    "confidence": "high",
+    "reason": "Every row has its own receipt number like POS50256 or POS50016, which fits a unique ID for each sale.",
+    "value_issues": [],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "customer_phone",
+    "target_field": "phone",
+    "confidence": "medium",
+    "reason": "These look like US phone numbers, such as 216.834.4285 or (420) 568-9795, but about 1 in 5 values did not look like a phone number, so check them before using this to link sales to people.",
+    "value_issues": [
+      "Mixed formats (dots, dashes, parentheses) need to be standardized to +1XXXXXXXXXX",
+      "No country code, so US numbers are assumed",
+      "Some values do not look like valid phone numbers and need review",
+      "Some area codes look invalid (e.g. 420), so the number may be fake or mistyped",
+      "The same number appears on several rows (e.g. 910-235-7456 and 910.235.7456 are the same number), so matching must happen after cleaning",
+      "This is the only person link in the file; there is no email or customer ID"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "store",
+    "target_field": "ignore",
+    "confidence": "medium",
+    "reason": "Only three values (Online Pickup, Boulder, Denver Flagship) name where the sale happened, and none fit the allowed channels of web, email, app or support.",
+    "value_issues": [
+      "Online Pickup is a web order collected in store, so it is not clearly web or in-store"
+    ],
+    "suggested_custom_field": {
+      "name": "store_location",
+      "table": "events",
+      "type": "text"
+    }
+  },
+  {
+    "source_column": "total",
+    "target_field": "revenue",
+    "confidence": "high",
+    "reason": "Every value is a dollar amount such as $301.80 or $56.66, which is what sale revenue looks like.",
+    "value_issues": [
+      "Remove the $ sign and keep 2 decimal places",
+      "Confirm whether the total includes tax or discounts",
+      "Check for refunds or negative amounts, as revenue should only be on purchases"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "sold_at",
+    "target_field": "event_timestamp",
+    "confidence": "high",
+    "reason": "Every value is a date and time of the sale, like 09/09/2026 13:25 or 11/21/2026 14:16.",
+    "value_issues": [
+      "Dates are month/day/year (11/21/2026 confirms this); convert to year-month-day format",
+      "No time zone given; confirm the store's time zone before converting to UTC",
+      "Dates are in 2026, so check that none are in the future"
+    ],
+    "suggested_custom_field": null
+  }
+]

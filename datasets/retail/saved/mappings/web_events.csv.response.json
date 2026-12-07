@@ -1,0 +1,68 @@
+[
+  {
+    "source_column": "event_id",
+    "target_field": "event_id",
+    "confidence": "high",
+    "reason": "Every row has a different short code like e00362 or e02199, which matches a unique ID for each action.",
+    "value_issues": [],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "user_email",
+    "target_field": "email",
+    "confidence": "high",
+    "reason": "Every row has a full email address like edward.shepherd229@proton.me, which is how this event is linked to a person.",
+    "value_issues": [
+      "Mixed upper and lower case (e.g. CHRISTOPHER.WALKER56@GMAIL.COM); convert all to lowercase before matching",
+      "Check for leading or trailing spaces and addresses that are not valid"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "evt",
+    "target_field": "event_type",
+    "confidence": "high",
+    "reason": "Only three values appear (email_opened, order_completed, pageview), and they describe what the person did.",
+    "value_issues": [
+      "Names differ from the standard list: email_opened should become email_open, order_completed should become purchase, and pageview should become page_view",
+      "Confirm that order_completed rows are the ones that carry an amount"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "ts",
+    "target_field": "event_timestamp",
+    "confidence": "high",
+    "reason": "Every value is a 10-digit number like 1767453668, which is a standard seconds-since-1970 time stamp, so it records when the action happened.",
+    "value_issues": [
+      "Convert from seconds-since-1970 numbers to UTC date-times (e.g. 1767453668 becomes a date in January 2026)",
+      "Some values such as 1790718296 and 1795591715 fall in late 2026 and may be in the future; check against today's date and review or reject any that are",
+      "The file's automatic check labelled these as phone-like, but they are time stamps, not phone numbers"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "amount",
+    "target_field": "revenue",
+    "confidence": "high",
+    "reason": "Dollar amounts like $411.24 or $97.05 that are filled on only about 15% of rows, which fits purchases only.",
+    "value_issues": [
+      "Remove the $ sign and keep two decimal places (e.g. $411.24 becomes 411.24)",
+      "Blank on 85% of rows, which is expected for non-purchase events",
+      "Check that amounts appear only on purchase rows and that no purchase rows are missing an amount"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "device",
+    "target_field": "ignore",
+    "confidence": "medium",
+    "reason": "Values are only desktop or mobile, which describe the device rather than a channel (web, email, app, support), so it does not fit any standard field.",
+    "value_issues": [],
+    "suggested_custom_field": {
+      "name": "device_type",
+      "table": "events",
+      "type": "text"
+    }
+  }
+]

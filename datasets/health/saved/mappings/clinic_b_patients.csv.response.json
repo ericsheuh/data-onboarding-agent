@@ -1,0 +1,74 @@
+[
+  {
+    "source_column": "PatientNo",
+    "target_field": "source_ids",
+    "confidence": "high",
+    "reason": "Each row has its own clinic record number like B-20144 or B-20091, which is what we keep to trace a person back to this clinic's system.",
+    "value_issues": ["Must never be used as the platform's own person ID", "Keep the clinic prefix (B-) so the record can be traced back to this clinic's system"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "FirstName",
+    "target_field": "first_name",
+    "confidence": "high",
+    "reason": "Values are first names such as Michelle or Ben, in their own column.",
+    "value_issues": ["Trim spaces and standardize to title case", "Short forms like Ben or Jen are kept as given"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "LastName",
+    "target_field": "last_name",
+    "confidence": "high",
+    "reason": "Values are family names such as Lopez or Robinson, in their own column.",
+    "value_issues": ["Trim spaces and standardize to title case"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "BirthDate",
+    "target_field": "birth_date",
+    "confidence": "high",
+    "reason": "Every value is a full date like 1995-06-11 or 1936-08-01 that fits a date of birth, and the column is named BirthDate.",
+    "value_issues": ["Sensitive personal data: restrict access", "Some patients are minors (e.g. 2013-10-05), which may need extra care", "The automatic check also flagged these as phone-like, which is a false alarm: they are dates and already in YYYY-MM-DD"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "MobilePhone",
+    "target_field": "phone",
+    "confidence": "high",
+    "reason": "Values are US phone numbers written in different styles, like (379) 719-6261 or 9404581505.",
+    "value_issues": ["Convert every number to the +1XXXXXXXXXX format, e.g. +19404581505", "Styles vary: brackets, dots, plain digits, and a +1 prefix", "About 4% of values did not look like phone numbers and need review", "This is a mobile number, so any landline or non-US number needs checking"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "EmailAddr",
+    "target_field": "email",
+    "confidence": "high",
+    "reason": "Values look like email addresses, such as katelyn.green242@outlook.com, and there is one per person with none missing.",
+    "value_issues": ["About 2% of values are not valid email addresses and need review or removal", "Convert to lowercase and trim spaces", "This is the main match key, so bad values will break matching"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "PlanType",
+    "target_field": "plan_type",
+    "confidence": "high",
+    "reason": "Only 6 different values, all insurance plans such as Aetna PPO, Medicaid or Self-pay, which fits the client's Insurance plan field.",
+    "value_issues": ["Self-pay is not an insurance plan; decide whether to keep it as a value", "Insurance coverage is sensitive health-related information"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Notes",
+    "target_field": "ignore",
+    "confidence": "high",
+    "reason": "Free-text staff notes like 'Prescribed lisinopril 10 mg for hypertension' or 'Parking validation requested.' do not fit any target field.",
+    "value_issues": ["Contains sensitive medical details (diagnoses, medications, mental health referrals) that should stay out of the load", "Mixes health details with non-medical remarks, so it cannot be loaded safely"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "CreatedOn",
+    "target_field": "created_at",
+    "confidence": "high",
+    "reason": "Every value is a date and time like 08/12/2019 17:02, which fits when the patient record was first created.",
+    "value_issues": ["Month comes first (e.g. 05/18/2024), so convert to year-month-day with a UTC time", "Time zone is not stated; confirm which one the clinic uses before converting", "Check for dates in the future (e.g. 03/17/2026 may be too late depending on today's date)"],
+    "suggested_custom_field": null
+  }
+]

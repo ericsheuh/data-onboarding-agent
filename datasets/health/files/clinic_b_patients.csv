@@ -1,0 +1,203 @@
+PatientNo,FirstName,LastName,BirthDate,MobilePhone,EmailAddr,PlanType,Notes,CreatedOn
+B-20078,Jonathan,Bennett,1943-08-21,(673) 900-6338,jonathan.bennett18@proton.me,BlueCross HMO,Moved from Westside clinic.,03/11/2018 07:36
+B-20145,Penny,Phillips,1977-05-05,5785577902,penny.phillips395@gmail.com,Medicaid,Parking validation requested.,10/12/2022 10:23
+B-20027,Charles,Avila,1961-03-24,809.685.9856,charles.avila948@outlook.com,Self-pay,"Diagnosed with type 2 diabetes, on metformin 500 mg. Uses patient portal.",01/29/2024 06:38
+B-20002,Corey,Murillo,1976-01-09,+1 305 624 9402,corey.murillo976 at outlook.com,Self-pay,Prefers morning appointments.,12/21/2019 21:14
+B-20080,Charles,Salazar,1954-07-06,7067446290,charles.salazar448@gmail.com,Aetna PPO,Prefers morning appointments.,10/12/2022 16:28
+B-20048,Chris,Carpenter,1972-07-23,(852) 363-8779,christopher.carpenter819@proton.me,Medicare,Uses patient portal.,11/10/2020 22:11
+B-20036,Jacob,Mcmillan,1963-09-04,439.760.8686,jacob.mcmillan141@yahoo.com,Self-pay,Parking validation requested.,10/21/2020 18:39
+B-20196,Michael,Howell,1952-04-17,(731) 769-6397,michael.howell963@proton.me,UnitedHealth PPO,Prefers morning appointments.,04/15/2019 22:17
+B-20100,Crystal,Green,1986-10-11,+1 780 515 7919,crystal.green609@icloud.com,BlueCross HMO,Parking validation requested.,04/05/2026 03:25
+B-20163,Diana,Fisher,1969-10-17,+1 674 385 8368,diana.fisher438@yahoo.com,BlueCross HMO,Requested Spanish-speaking provider.,09/15/2019 08:46
+B-20038,Peter,Hines,1943-11-13,6235691810,peter.hines550@yahoo.com,Medicare,Prefers morning appointments.,07/07/2020 03:21
+B-20007,Chris,Scott,1940-01-18,391.406.8726,christopher.scott918@gmail.com,Self-pay,Requested Spanish-speaking provider.,05/18/2024 21:48
+B-20125,Alicia,Phelps,1952-01-08,532.223.9150,alicia.phelps331@outlook.com,Aetna PPO,Requested Spanish-speaking provider.,09/22/2026 01:17
+B-20188,Shannon,Orr,2000-07-15,546-522-7006,shannon.orr952@icloud.com,Medicaid,Requested Spanish-speaking provider.,12/10/2022 13:28
+B-20042,Gilbert,Pollard,1994-12-19,+1 957 428 1964,gilbert.pollard443@outlook.com,BlueCross HMO,Uses patient portal.,04/29/2020 17:21
+B-20159,Susan,Weaver,1981-07-30,3516211564,susan.weaver516@icloud.com,Medicare,Moved from Westside clinic.,07/29/2024 07:34
+B-20028,Erin,Nelson,1998-03-07,442-847-3458,erin.nelson431@gmail.com,Self-pay,Parking validation requested.,08/26/2024 19:00
+B-20054,Heidi,James,1969-09-24,(365) 375-6710,heidi.james327@gmail.com,Self-pay,Parking validation requested.,12/17/2022 11:05
+B-20191,Kenneth,Sanders,1997-07-21,2027228113,kenneth.sanders651@gmail.com,Medicare,Moved from Westside clinic.,12/04/2022 16:23
+B-20185,Mike,Cooper,2005-04-29,443.999.1766,michael.cooper309@gmail.com,Aetna PPO,Parking validation requested.,06/19/2018 08:43
+B-20171,Samantha,Myers,2013-12-02,799.684.2260,samantha.myers216@gmail.com,Medicaid,Moved from Westside clinic.,11/20/2019 13:27
+B-20061,Jessica,Klein,1993-02-02,8774777161,jessica.klein889@yahoo.com,Medicaid,Uses patient portal.,04/05/2019 15:46
+B-20091,Jasmine,Henderson,2005-01-29,643.239.9010,jasmine.henderson293@outlook.com,Aetna PPO,Moved from Westside clinic.,09/12/2023 01:51
+B-20039,Shawn,Terrell,1968-03-29,3045478499,shawn.terrell32@proton.me,Medicare,Parking validation requested.,04/22/2026 00:50
+B-20175,Sabrina,Bridges,1948-11-16,(987) 389-4368,sabrina.bridges909@gmail.com,Medicaid,Moved from Westside clinic.,12/14/2022 13:09
+B-20008,Joseph,Walker,2012-09-25,590.314.1243,joseph.walker233@icloud.com,Medicare,Prefers morning appointments.,01/05/2022 10:15
+B-20190,Kathy,Williams,1934-02-23,+1 346 918 9884,kathy.williams471@gmail.com,Medicare,Moved from Westside clinic.,11/13/2022 20:17
+B-20018,Rodney,Contreras,2010-12-17,394.705.6005,rodney.contreras46@gmail.com,UnitedHealth PPO,Prefers morning appointments.,04/27/2025 04:33
+B-20116,Jacqueline,Delgado,1962-07-02,240-691-8659,jacqueline.delgado431@gmail.com,UnitedHealth PPO,Prefers morning appointments.,11/09/2019 12:23
+B-20041,Emily,Zuniga,1935-07-04,(505) 713-2327,emily.zuniga331@proton.me,Medicare,Uses patient portal.,05/06/2018 19:21
+B-20180,Dan,Garza,2003-11-10,+1 768 763 4317,daniel.garza950@gmail.com,UnitedHealth PPO,Prefers morning appointments.,05/30/2018 04:43
+B-20015,Anthony,Nash,1988-02-08,421-411-2596,anthony.nash82@outlook.com,Medicare,Prescribed lisinopril 10 mg for hypertension. Parking validation requested.,12/17/2018 10:32
+B-20109,Lori,Ford,2000-10-06,536.994.4507,lori.ford245@proton.me,BlueCross HMO,Moved from Westside clinic.,12/07/2020 15:39
+B-20117,Brittney,Hicks,1955-10-10,255-313-2719,brittney.hicks708@outlook.com,Medicaid,"Diagnosed with type 2 diabetes, on metformin 500 mg. Moved from Westside clinic.",06/20/2025 08:42
+B-20011,Timothy,Sandoval,2009-12-13,(480) 875-4573,timothy.sandoval62@outlook.com,Medicaid,Allergic to penicillin. Requested Spanish-speaking provider.,05/31/2021 14:06
+B-20066,Alyssa,Wright,2010-01-03,(704) 344-7473,alyssa.wright63@icloud.com,Aetna PPO,Uses patient portal.,02/23/2019 08:49
+B-20131,Sheila,Perez,1987-11-07,+1 727 845 1067,sheila.perez265@proton.me,Self-pay,Requested Spanish-speaking provider.,07/25/2022 12:53
+B-20179,Amy,Parks,1933-11-26,4799745510,amy.parks832@yahoo.com,Self-pay,Parking validation requested.,01/24/2024 17:21
+B-20096,Jeffrey,Best,1991-04-01,696.817.8946,jeffrey.best822@proton.me,Self-pay,Prefers morning appointments.,06/11/2018 02:24
+B-20095,Monica,Johnson,1986-03-17,480.964.7891,monica.johnson447@gmail.com,Medicare,Moved from Westside clinic.,05/28/2018 07:55
+B-20077,Richard,Duncan,1939-09-05,(578) 782-2708,richard.duncan408@yahoo.com,BlueCross HMO,Reports anxiety symptoms; referred out. Parking validation requested.,02/18/2022 06:43
+B-20187,Kimberly,Harris,1964-10-18,6067168399,kimberly.harris441@proton.me,UnitedHealth PPO,Requested Spanish-speaking provider.,08/14/2019 05:08
+B-20063,Hannah,Wong,1970-01-11,878-453-3893,hannah.wong235@gmail.com,Aetna PPO,Moved from Westside clinic.,04/24/2023 12:17
+B-20056,Jamie,Rivera,1943-08-16,911.926.3524,jamie.rivera331@outlook.com,Medicare,Moved from Westside clinic.,12/12/2021 03:14
+B-20024,Joseph,Carr,2011-03-21,+1 519 435 9716,joseph.carr105@outlook.com,Self-pay,Allergic to penicillin. Prefers morning appointments.,12/06/2024 21:03
+B-20130,Timothy,Perez,1952-02-03,8158003486,timothy.perez79@outlook.com,Medicare,Prefers morning appointments.,05/12/2021 18:13
+B-20162,Jamie,Brooks,1938-09-10,+1 329 886 9494,jamie.brooks537@yahoo.com,Medicaid,Uses patient portal.,10/15/2018 05:56
+B-20106,Destiny,Richardson,1985-07-13,9284328236,destiny.richardson789@yahoo.com,BlueCross HMO,Uses patient portal.,10/19/2021 21:21
+B-20153,Bob,Delacruz,1989-01-01,771-529-4281,robert.delacruz697@proton.me,BlueCross HMO,Requested Spanish-speaking provider.,01/10/2022 22:28
+B-20073,Mindy,Kim,1996-07-05,6403325177,mindy.kim515@gmail.com,Medicare,Uses patient portal.,05/22/2025 02:18
+B-20046,George,Hale,2014-08-24,889-865-3031,george.hale852@gmail.com,BlueCross HMO,Parking validation requested.,05/07/2018 02:37
+B-20090,Shawn,Carroll,1990-09-29,(417) 375-7911,shawn.carroll778@proton.me,BlueCross HMO,Requested Spanish-speaking provider.,06/08/2022 20:37
+B-20156,Joseph,Kelley,1960-09-01,328.620.7090,joseph.kelley602@proton.me,Aetna PPO,Requested Spanish-speaking provider.,10/16/2025 03:08
+B-20194,Kayla,Fry,1948-01-29,7758757070,kayla.fry479@proton.me,Medicare,Uses patient portal.,03/10/2018 08:13
+B-20158,John,Lewis,1952-10-09,290-387-6301,john.lewis983@gmail.com,Self-pay,Moved from Westside clinic.,01/06/2018 07:52
+B-20017,Zachary,Moyer,1942-10-18,457.769.1033,zachary.moyer471@icloud.com,UnitedHealth PPO,Parking validation requested.,12/20/2019 03:38
+B-20076,Diane,Gillespie,2005-04-06,4588804041,diane.gillespie704@icloud.com,Self-pay,Parking validation requested.,03/06/2026 09:33
+B-20134,Jennifer,Johnson,1973-10-11,450.721.7148,jennifer.johnson310@proton.me,Aetna PPO,Prefers morning appointments.,06/12/2019 06:32
+B-20031,Eric,Peterson,2000-01-14,518.963.1848,eric.peterson405@yahoo.com,Medicaid,Moved from Westside clinic.,08/12/2018 10:10
+B-20113,James,Kemp,2008-02-01,406.331.4816,james.kemp762@icloud.com,BlueCross HMO,Requested Spanish-speaking provider.,09/02/2025 17:58
+B-20154,Alyssa,Fuller,2005-09-10,668.423.2065,alyssa.fuller738@yahoo.com,UnitedHealth PPO,Uses patient portal.,10/28/2026 04:14
+B-20126,Steve,Humphrey,2003-06-11,755-924-3075,steve.humphrey462 at yahoo.com,BlueCross HMO,Moved from Westside clinic.,05/03/2021 04:37
+B-20050,Michelle,Williams,1972-07-28,+1 313 942 2422,michelle.williams12@yahoo.com,BlueCross HMO,Uses patient portal.,03/09/2025 09:03
+B-20183,Zachary,Sanders,2014-11-27,205.835.7762,zachary.sanders287@gmail.com,BlueCross HMO,Moved from Westside clinic.,03/13/2022 13:56
+B-20166,Lisa,Torres,1970-05-20,(251) 834-3439,lisa.torres980@outlook.com,UnitedHealth PPO,Requested Spanish-speaking provider.,09/27/2023 18:15
+B-20029,Andrew,Smith,2010-04-03,8742522376,andrew.smith177@icloud.com,Aetna PPO,Requested Spanish-speaking provider.,12/09/2024 12:16
+B-20167,William,Moore,1999-07-04,705-456-5351,william.moore82@gmail.com,Aetna PPO,Moved from Westside clinic.,04/06/2020 09:57
+B-20099,Mike,Clarke,1934-01-24,261.644.8775,michael.clarke764@proton.me,Medicaid,Prefers morning appointments.,05/15/2025 18:42
+B-20151,Rachel,Snyder,1949-07-08,(243) 508-3680,rachel.snyder925@outlook.com,UnitedHealth PPO,Moved from Westside clinic.,11/06/2019 21:39
+B-20143,Jacqueline,Wilcox,1968-11-13,+1 354 416 9462,jacqueline.wilcox462@outlook.com,UnitedHealth PPO,Parking validation requested.,11/14/2022 23:12
+B-20138,Jennifer,Johnson,1936-11-23,4507217148,jennifer.johnson23@outlook.com,Aetna PPO,Uses patient portal.,04/13/2019 19:04
+B-20051,Randy,Hubbard,2006-04-12,(332) 381-2923,randy.hubbard75@yahoo.com,Aetna PPO,Requested Spanish-speaking provider.,05/31/2020 21:22
+B-20147,Shawn,Elliott,1936-02-28,592-281-4176,shawn.elliott923@gmail.com,Medicaid,Parking validation requested.,10/14/2025 00:35
+B-20086,Cameron,Ferguson,1943-05-07,+1 488 431 6240,cameron.ferguson37@proton.me,Self-pay,Parking validation requested.,12/20/2018 14:35
+B-20059,April,Johnson,2015-09-12,+1 541 911 7936,april.johnson514@outlook.com,BlueCross HMO,Moved from Westside clinic.,06/19/2022 18:13
+B-20140,Andrew,Miller,1952-01-25,2925452102,andrew.miller653@outlook.com,Medicaid,Parking validation requested.,03/31/2023 10:37
+B-20189,Robert,Lewis,1944-05-16,+1 890 517 2477,robert.lewis748@gmail.com,BlueCross HMO,Uses patient portal.,02/26/2023 04:00
+B-20127,Lisa,Scott,1986-08-11,296.500.6399,lisa.scott860@gmail.com,Medicare,Uses patient portal.,09/21/2026 06:20
+B-20030,Kenneth,Hart,1962-08-06,+1 662 864 9160,kenneth.hart358@yahoo.com,Medicare,Allergic to penicillin. Prefers morning appointments.,08/15/2023 08:14
+B-20082,Lisa,Webb,1952-06-16,+1 974 388 6852,lisa.webb840@proton.me,Medicare,Uses patient portal.,02/22/2020 23:30
+B-20176,Antonio,Murray,1957-02-09,+1 270 287 2207,antonio.murray780@gmail.com,UnitedHealth PPO,Requested Spanish-speaking provider.,04/19/2019 15:02
+B-20182,Jonathon,Strong,1958-12-06,+1 864 337 9038,jonathon.strong694@icloud.com,Self-pay,Uses patient portal.,08/04/2020 22:17
+B-20120,Timothy,Wheeler,1970-01-25,2209477275,timothy.wheeler108@yahoo.com,UnitedHealth PPO,Parking validation requested.,12/03/2024 20:48
+B-20084,Ben,Barnes,1935-12-06,346-560-6504,benjamin.barnes749@proton.me,Medicaid,Moved from Westside clinic.,10/08/2024 12:37
+B-20105,Justin,Quinn,1964-05-03,291.248.8578,justin.quinn601@icloud.com,Self-pay,Requested Spanish-speaking provider.,08/02/2023 09:46
+B-20128,Christopher,Green,1952-05-16,+1 675 886 6259,christopher.green485@gmail.com,Medicare,Parking validation requested.,02/18/2020 11:41
+B-20144,Katelyn,Green,1995-06-11,9404581505,katelyn.green242@outlook.com,BlueCross HMO,Parking validation requested.,08/12/2019 17:02
+B-20068,Craig,Stanton,1967-09-07,+1 722 410 5891,craig.stanton822@gmail.com,Aetna PPO,Parking validation requested.,11/17/2021 13:09
+B-20079,Michael,Molina,1957-10-05,(802) 414-1804,michael.molina63@outlook.com,BlueCross HMO,Requested Spanish-speaking provider.,09/13/2019 22:06
+B-20055,Brian,Stewart,1952-10-14,276.696.1238,brian.stewart100@gmail.com,Aetna PPO,Uses patient portal.,08/22/2025 01:25
+B-20174,Ben,Reed,1986-04-09,235-377-4188,benjamin.reed614@gmail.com,Medicare,Moved from Westside clinic.,03/12/2020 00:51
+B-20072,Laura,Webb,2008-05-25,375.634.4911,laura.webb623@icloud.com,UnitedHealth PPO,Parking validation requested.,10/14/2024 02:44
+B-20201,Marvin,Bruce,1975-11-05,(745) 599-3053,marvin.bruce685@icloud.com,BlueCross HMO,Prefers morning appointments.,11/15/2022 09:54
+B-20045,Scott,Ryan,1949-04-29,205.823.1753,scott.ryan974@outlook.com,Medicare,Requested Spanish-speaking provider.,08/14/2021 03:35
+B-20184,Tamara,Collins,2013-10-05,(206) 969-2100,tamara.collins140@icloud.com,UnitedHealth PPO,Requested Spanish-speaking provider.,10/10/2020 20:17
+B-20199,Nick,Peters,1991-06-16,+1 884 779 9123,nicholas.peters186@outlook.com,BlueCross HMO,Moved from Westside clinic.,01/02/2023 03:56
+B-20074,Jenna,Young,1995-10-11,(839) 252-5078,jenna.young796@icloud.com,Medicaid,Requested Spanish-speaking provider.,03/20/2020 04:32
+B-20135,Emily,Ramirez,1941-07-27,+1 532 338 3766,emily.ramirez258@yahoo.com,Self-pay,Prefers morning appointments.,06/25/2025 08:25
+B-20132,Danielle,Young,1999-02-27,304-705-3922,danielle.young117@gmail.com,Medicaid,Moved from Westside clinic.,07/05/2021 13:56
+B-20129,John,Perez,1935-08-27,2158189376,john.perez505@icloud.com,Medicare,Parking validation requested.,05/28/2026 02:48
+B-20043,Benjamin,Shaw,1981-12-11,6664148518,benjamin.shaw351@proton.me,BlueCross HMO,Reports anxiety symptoms; referred out. Moved from Westside clinic.,03/29/2021 13:26
+B-20089,Chris,Jones,1956-01-15,8462946508,christopher.jones967@yahoo.com,Medicaid,Moved from Westside clinic.,08/31/2018 04:01
+B-20104,Bernard,Benjamin,1963-01-19,4768269741,bernard.benjamin408@yahoo.com,UnitedHealth PPO,Moved from Westside clinic.,02/05/2023 22:39
+B-20098,Lisa,Lopez,1979-06-18,7205655280,lisa.lopez226@icloud.com,Self-pay,Parking validation requested.,11/19/2025 01:38
+B-20160,Lisa,Nelson,1972-11-13,+1 282 896 9125,lisa.nelson405@icloud.com,Medicare,Uses patient portal.,04/20/2021 15:57
+B-20108,Peter,Vasquez,1997-07-24,857-378-8943,peter.vasquez96 at yahoo.com,Medicaid,Reports anxiety symptoms; referred out. Parking validation requested.,03/05/2020 05:46
+B-20152,Matthew,Arroyo,1994-11-12,776-804-2350,matthew.arroyo569@outlook.com,Self-pay,Parking validation requested.,07/31/2019 04:04
+B-20062,Joseph,Hudson,1992-08-16,(650) 608-1687,joseph.hudson994 at yahoo.com,BlueCross HMO,Reports anxiety symptoms; referred out. Uses patient portal.,05/24/2021 10:04
+B-20112,James,Noble,1975-08-26,760.899.4259,james.noble392@gmail.com,Medicare,Moved from Westside clinic.,09/01/2022 07:27
+B-20193,Peter,Mcpherson,1986-06-19,865.341.5381,peter.mcpherson344@gmail.com,UnitedHealth PPO,Parking validation requested.,02/28/2018 22:03
+B-20181,Gregory,Boyle,2011-10-30,+1 637 227 3547,gregory.boyle721 at yahoo.com,Aetna PPO,Moved from Westside clinic.,08/07/2019 06:41
+B-20150,Becky,Jones,1950-07-28,(237) 539-8854,becky.jones812@gmail.com,Self-pay,Parking validation requested.,03/14/2020 00:26
+B-20009,Heather,Monroe,2004-07-14,745.741.4905,heather.monroe630@proton.me,Medicaid,Reports anxiety symptoms; referred out. Prefers morning appointments.,05/09/2020 09:24
+B-20065,Lee,Huffman,1977-07-19,958.809.9975,lee.huffman151@outlook.com,BlueCross HMO,Allergic to penicillin. Prefers morning appointments.,06/05/2021 15:31
+B-20010,Jennifer,Baird,1988-08-30,+1 324 929 5817,jennifer.baird510@yahoo.com,UnitedHealth PPO,Allergic to penicillin. Parking validation requested.,11/19/2026 17:28
+B-20044,Jennifer,Brown,1963-12-20,695-591-3264,jennifer.brown454@icloud.com,Medicare,Uses patient portal.,09/24/2024 13:14
+B-20094,Dawn,Reed,2010-03-05,305.828.3931,dawn.reed444@gmail.com,BlueCross HMO,Moved from Westside clinic.,05/19/2025 17:43
+B-20035,Angie,Petty,1964-04-23,8148768072,angie.petty383@proton.me,Medicaid,Uses patient portal.,10/08/2024 08:38
+B-20032,Patrick,Ford,1952-08-16,+1 817 883 8954,patrick.ford289@icloud.com,Medicare,Uses patient portal.,12/31/2018 17:42
+B-20121,Megan,Campos,1960-06-26,5569471383,megan.campos619@yahoo.com,UnitedHealth PPO,Moved from Westside clinic.,07/17/2023 01:26
+B-20119,Diane,Hopkins,1936-08-01,(379) 719-6261,diane.hopkins546@proton.me,Medicaid,Requested Spanish-speaking provider.,10/06/2024 16:49
+B-20025,Matthew,Moore,1954-09-24,(398) 715-3993,matthew.moore692@icloud.com,Aetna PPO,Prefers morning appointments.,03/17/2026 17:43
+B-20075,Brandon,Bass,1954-08-06,494-802-6558,brandon.bass714@proton.me,Aetna PPO,"Diagnosed with type 2 diabetes, on metformin 500 mg. Parking validation requested.",11/07/2023 00:46
+B-20157,Julian,Tucker,1957-04-24,910-323-3845,julian.tucker532@gmail.com,Medicare,Moved from Westside clinic.,03/30/2021 08:22
+B-20058,Heidi,Cook,1958-07-12,7078887714,heidi.cook364@outlook.com,BlueCross HMO,Prefers morning appointments.,09/18/2018 22:39
+B-20081,Christopher,Ross,1991-01-13,+1 836 644 2581,christopher.ross244@gmail.com,Self-pay,Reports anxiety symptoms; referred out. Requested Spanish-speaking provider.,07/19/2023 03:24
+B-20110,Anthony,Jordan,1956-04-01,311-207-7775,anthony.jordan561@icloud.com,UnitedHealth PPO,Requested Spanish-speaking provider.,09/14/2026 10:31
+B-20136,Brianna,Flynn,1976-11-17,+1 358 791 4023,brianna.flynn668@proton.me,Aetna PPO,Requested Spanish-speaking provider.,04/24/2023 06:19
+B-20083,Daniel,Taylor,1955-08-23,456.663.9025,daniel.taylor350@gmail.com,UnitedHealth PPO,Parking validation requested.,01/15/2024 16:48
+B-20146,Ian,Cantu,2000-09-01,511-339-7519,ian.cantu768@icloud.com,Medicaid,Prefers morning appointments.,10/29/2021 04:06
+B-20173,Ryan,Kennedy,1958-07-05,+1 866 923 8769,ryan.kennedy266@icloud.com,Aetna PPO,Uses patient portal.,08/07/2018 20:51
+B-20115,Natalie,Sherman,1994-03-31,+1 441 568 8605,natalie.sherman818@outlook.com,Aetna PPO,Requested Spanish-speaking provider.,05/11/2022 18:30
+B-20178,Joseph,Johnson,1996-08-21,721.532.9971,joseph.johnson427@outlook.com,Medicare,Uses patient portal.,03/15/2020 15:34
+B-20067,Tyler,Roth,2001-10-05,2849564200,tyler.roth804@proton.me,BlueCross HMO,Requested Spanish-speaking provider.,07/31/2024 06:02
+B-20118,Andrew,Long,1993-10-15,2538676601,andrew.long267@yahoo.com,Self-pay,Uses patient portal.,11/21/2020 18:25
+B-20137,Ariel,White,1943-02-28,(510) 755-5748,ariel.white282@outlook.com,Medicare,Allergic to penicillin. Parking validation requested.,02/16/2019 11:28
+B-20165,Devon,Powell,1965-01-25,+1 295 541 5273,devon.powell827@gmail.com,Medicare,Prefers morning appointments.,08/21/2020 12:56
+B-20170,Christopher,Wright,1973-01-24,+1 946 336 8598,christopher.wright545@icloud.com,BlueCross HMO,Reports anxiety symptoms; referred out. Uses patient portal.,11/22/2019 17:01
+B-20071,James,Phillips,1990-04-24,+1 479 653 1270,james.phillips138@gmail.com,Self-pay,Prefers morning appointments.,01/25/2022 06:29
+B-20019,Sandra,Carson,1983-08-09,855.441.3719,sandra.carson987@gmail.com,Self-pay,Moved from Westside clinic.,11/16/2020 06:49
+B-20020,Aaron,Meyer,1983-03-03,(961) 300-5611,aaron.meyer348@yahoo.com,UnitedHealth PPO,Uses patient portal.,05/01/2024 23:09
+B-20004,Matthew,Lambert,1982-07-01,+1 476 316 8303,matthew.lambert867@gmail.com,Self-pay,Prefers morning appointments.,01/30/2025 04:17
+B-20088,David,Ward,1975-01-04,(979) 670-2501,david.ward779@gmail.com,Medicare,Requested Spanish-speaking provider.,01/27/2026 17:04
+B-20198,Lisa,Anderson,1978-05-29,+1 433 476 6303,lisa.anderson341@proton.me,Self-pay,Parking validation requested.,12/01/2019 18:34
+B-20149,William,Kelley,1984-01-02,+1 586 947 7538,william.kelley449@outlook.com,UnitedHealth PPO,Moved from Westside clinic.,09/25/2018 19:38
+B-20103,Rodney,Vincent,1963-08-10,506.238.3963,rodney.vincent638@yahoo.com,Medicaid,Parking validation requested.,09/30/2018 08:42
+B-20123,Vickie,Marshall,1988-04-14,728-702-4455,vickie.marshall195@proton.me,Medicare,Prefers morning appointments.,06/06/2019 17:18
+B-20124,Cheryl,Pena,1942-09-16,+1 519 649 2931,cheryl.pena314@yahoo.com,Medicaid,Moved from Westside clinic.,11/07/2025 17:10
+B-20069,Rebecca,Moore,1997-06-07,387-790-3257,rebecca.moore248@proton.me,BlueCross HMO,Requested Spanish-speaking provider.,08/16/2023 00:32
+B-20047,William,Green,2009-12-16,(550) 280-5047,william.green667@proton.me,BlueCross HMO,Prescribed lisinopril 10 mg for hypertension. Moved from Westside clinic.,10/06/2024 20:46
+B-20064,Kimberly,Little,2007-01-06,+1 804 236 6807,kimberly.little44@icloud.com,Medicare,Allergic to penicillin. Requested Spanish-speaking provider.,07/28/2025 13:49
+B-20177,Gina,Franklin,1954-05-24,642.972.1662,gina.franklin390@proton.me,Medicare,Requested Spanish-speaking provider.,06/20/2025 09:37
+B-20168,Jennifer,Bennett,1979-10-26,321.842.1192,jennifer.bennett420@outlook.com,Aetna PPO,Requested Spanish-speaking provider.,04/22/2018 16:17
+B-20097,David,Brown,1968-03-19,267.610.1431,david.brown426@icloud.com,Medicaid,Uses patient portal.,09/10/2021 20:04
+B-20192,Brandon,Young,1949-12-23,(353) 365-4472,brandon.young496@yahoo.com,UnitedHealth PPO,Moved from Westside clinic.,05/02/2024 17:36
+B-20053,Theresa,Rasmussen,1998-12-03,543-739-8512,theresa.rasmussen333@outlook.com,Aetna PPO,Parking validation requested.,04/11/2021 11:10
+B-20026,Jason,Johnson,1995-03-23,(344) 640-8949,jason.johnson609@yahoo.com,Medicaid,Uses patient portal.,03/24/2018 12:27
+B-20141,John,Wright,2004-07-08,+1 410 252 2604,john.wright943@yahoo.com,Self-pay,Moved from Westside clinic.,09/14/2020 00:59
+B-20092,Susan,Price,2004-03-10,+1 744 357 9432,susan.price573@proton.me,BlueCross HMO,"Diagnosed with type 2 diabetes, on metformin 500 mg. Prefers morning appointments.",04/20/2023 15:17
+B-20155,Jennifer,Robinson,1993-06-17,(927) 888-3140,jennifer.robinson816@icloud.com,Aetna PPO,Parking validation requested.,02/07/2018 07:08
+B-20114,Sandy,Nelson,2007-09-15,2318134518,sandy.nelson684@gmail.com,Medicare,Moved from Westside clinic.,10/27/2020 12:54
+B-20060,Lisa,Vazquez,2004-07-23,463-426-6475,lisa.vazquez687@outlook.com,UnitedHealth PPO,Uses patient portal.,08/25/2018 01:09
+B-20037,Robert,Morgan,1986-05-19,(693) 723-2216,robert.morgan294@yahoo.com,UnitedHealth PPO,Uses patient portal.,11/10/2024 07:03
+B-20200,Laura,Benton,1994-10-19,+1 648 337 1630,laura.benton686@gmail.com,Self-pay,Requested Spanish-speaking provider.,03/22/2026 10:02
+B-20172,Anita,Cross,2012-01-07,460-830-2406,anita.cross39@proton.me,BlueCross HMO,Uses patient portal.,02/06/2021 07:04
+B-20087,Jamie,Brooks,1973-07-28,329-886-9494,jamie.brooks53@yahoo.com,Medicaid,Uses patient portal.,03/04/2022 22:17
+B-20142,Todd,Welch,1950-10-18,457.450.6500,todd.welch220@outlook.com,Self-pay,Reports anxiety symptoms; referred out. Requested Spanish-speaking provider.,02/25/2024 03:20
+B-20005,Kathy,Taylor,1988-06-13,6995327798,kathy.taylor838@icloud.com,Self-pay,Uses patient portal.,10/14/2023 05:34
+B-20093,Daisy,Valdez,1978-03-10,6762298964,daisy.valdez826@gmail.com,BlueCross HMO,"Diagnosed with type 2 diabetes, on metformin 500 mg. Uses patient portal.",08/23/2020 18:44
+B-20164,Bob,Smith,1951-08-26,778.593.7567,robert.smith101@outlook.com,BlueCross HMO,Requested Spanish-speaking provider.,09/10/2020 16:33
+B-20197,Linda,Washington,1961-07-04,+1 923 586 9981,linda.washington225@icloud.com,Aetna PPO,Allergic to penicillin. Uses patient portal.,10/20/2022 08:27
+B-20139,Joshua,Montes,1982-04-23,(801) 846-4706,joshua.montes968@proton.me,Self-pay,Requested Spanish-speaking provider.,01/04/2025 06:08
+B-20014,John,Miller,2008-09-08,(213) 286-7503,john.miller29@proton.me,BlueCross HMO,Parking validation requested.,01/10/2026 05:49
+B-20023,Hannah,Hernandez,1988-04-26,332-453-2690,hannah.hernandez71@gmail.com,Aetna PPO,Moved from Westside clinic.,07/24/2020 04:14
+B-20049,Anthony,Estrada,1980-11-02,3784709605,anthony.estrada871@proton.me,Medicare,Parking validation requested.,12/31/2021 15:46
+B-20085,Courtney,Henry,1980-09-10,(962) 362-5798,courtney.henry20@icloud.com,BlueCross HMO,Requested Spanish-speaking provider.,03/21/2020 02:45
+B-20102,Kaitlyn,Garcia,1996-03-15,(441) 271-3792,kaitlyn.garcia391@gmail.com,BlueCross HMO,Moved from Westside clinic.,04/18/2020 18:54
+B-20148,Kara,Marshall,1965-08-14,3158721160,kara.marshall816@outlook.com,Medicare,Moved from Westside clinic.,12/06/2019 09:02
+B-20070,Emily,Zhang,2008-06-28,694-852-1166,emily.zhang630@yahoo.com,Self-pay,Prefers morning appointments.,02/26/2019 02:20
+B-20169,David,Maldonado,1935-04-05,9869917350,david.maldonado735@icloud.com,UnitedHealth PPO,Parking validation requested.,08/29/2021 06:33
+B-20013,Michelle,Johnston,1965-09-15,246-556-3075,michelle.johnston134@outlook.com,UnitedHealth PPO,Parking validation requested.,09/06/2025 20:06
+B-20001,Shannon,Taylor,1937-11-18,+1 623 285 5791,shannon.taylor217@gmail.com,Medicare,Uses patient portal.,04/18/2024 15:46
+B-20122,Jen,Jacobs,2006-09-22,+1 341 906 1357,jennifer.jacobs878@gmail.com,Self-pay,Moved from Westside clinic.,01/13/2019 13:06
+B-20016,Sarah,Gould,2015-10-02,368-974-9125,sarah.gould995@gmail.com,Aetna PPO,Moved from Westside clinic.,05/24/2024 08:10
+B-20101,Carla,Clark,1965-01-08,394.594.1415,carla.clark691@gmail.com,Self-pay,Prefers morning appointments.,02/23/2022 15:17
+B-20012,Christine,Gonzalez,1954-08-24,968-382-5045,christine.gonzalez975@yahoo.com,UnitedHealth PPO,Prefers morning appointments.,02/20/2025 16:57
+B-20006,Eduardo,Calhoun,1933-08-06,6036803688,eduardo.calhoun673@gmail.com,Medicare,Prefers morning appointments.,03/28/2026 21:51
+B-20161,Tina,Wheeler,1971-04-23,599-801-5732,tina.wheeler192@icloud.com,Aetna PPO,Prefers morning appointments.,01/28/2019 08:29
+B-20033,Joshua,Morton,1944-11-29,373.653.8900,joshua.morton179@proton.me,Medicare,Allergic to penicillin. Parking validation requested.,06/22/2026 14:31
+B-20107,Kathryn,Boyd,2005-08-30,(464) 580-7149,kathryn.boyd240@outlook.com,Self-pay,Moved from Westside clinic.,05/31/2020 06:13
+B-20052,Joan,Robbins,2005-07-19,(901) 854-5455,joan.robbins724@yahoo.com,UnitedHealth PPO,Prefers morning appointments.,11/07/2022 08:28
+B-20003,James,Hernandez,1991-09-29,+1 401 658 7497,james.hernandez229@gmail.com,Aetna PPO,Parking validation requested.,12/31/2024 04:45
+B-20186,Lori,Lewis,2007-10-22,915.470.9994,lori.lewis695@icloud.com,Medicaid,Requested Spanish-speaking provider.,09/20/2026 05:56
+B-20021,Sarah,Phillips,1943-08-17,(922) 528-4435,sarah.phillips57@proton.me,BlueCross HMO,Parking validation requested.,11/10/2024 06:32
+B-20057,Victoria,Velez,1983-05-04,636-272-1329,victoria.velez49@yahoo.com,Medicaid,Parking validation requested.,09/06/2020 00:46
+B-20040,Jessica,Butler,1998-03-15,+1 566 590 6278,jessica.butler804@yahoo.com,BlueCross HMO,Moved from Westside clinic.,10/01/2022 05:42
+B-20195,Christina,Taylor,1990-01-02,+1 512 367 1428,christina.taylor697@proton.me,Medicaid,Requested Spanish-speaking provider.,07/16/2021 16:55
+B-20000,Brittany,Peters,1993-12-29,578.943.5714,brittany.peters134@icloud.com,Medicare,Uses patient portal.,04/29/2021 04:20
+B-20111,Dylan,Figueroa,1945-05-21,2396918381,dylan.figueroa284@proton.me,UnitedHealth PPO,Requested Spanish-speaking provider.,12/25/2021 22:50
+B-20022,Thomas,Macias,2004-12-10,889-546-7710,thomas.macias900@outlook.com,UnitedHealth PPO,Parking validation requested.,05/21/2023 20:43
+B-20133,Christopher,Haynes,1935-08-08,+1 357 855 1419,christopher.haynes814@proton.me,Medicaid,Prefers morning appointments.,08/22/2020 11:11
+B-20034,Zachary,Smith,1975-11-01,442-838-9590,zachary.smith25@gmail.com,Aetna PPO,Moved from Westside clinic.,02/16/2019 16:56

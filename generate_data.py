@@ -33,8 +33,8 @@ random.seed(SEED)
 Faker.seed(SEED)
 fake = Faker("en_US")
 
-OUT = Path(__file__).parent / "data"
-MESSY = OUT / "messy"      # what the "customer" hands us
+OUT = Path(__file__).parent / "datasets" / "retail"
+MESSY = OUT / "files"      # what the "customer" hands us
 TRUTH = OUT / "truth"      # what the right answer looks like (agent never sees this)
 MESSY.mkdir(parents=True, exist_ok=True)
 TRUTH.mkdir(parents=True, exist_ok=True)
@@ -437,6 +437,27 @@ counts = planted.groupby("issue_id").size()
 key = pd.DataFrame(ISSUES, columns=["issue_id", "category", "issue", "files", "severity"])
 key["affected_rows"] = key["issue_id"].map(counts).fillna(0).astype(int)
 key.to_csv(TRUTH / "answer_key.csv", index=False)
+
+# Generic answer-key files used by score.py (shared format across all sample datasets)
+ISSUE_TO_CHECK = {5: "date_format", 6: "state_format", 7: "phone_format", 8: "revenue_text", 9: "status_code",
+                  11: "zip_leading_zero", 12: "email_missing", 14: "email_invalid", 15: "timestamp_future",
+                  16: "revenue_negative", 20: "sensitive_in_notes"}
+pc = planted[planted.issue_id.isin(ISSUE_TO_CHECK)].copy()
+pc["check"] = pc.issue_id.map(ISSUE_TO_CHECK)
+blank_opt = planted[(planted.issue_id == 10)].merge(
+    pd.DataFrame({"source_id": crm[crm.Opt_In == ""].Contact_ID}), on="source_id")
+blank_opt = blank_opt.assign(check="opt_in_blank")
+coded_opt = pd.DataFrame({"source_file": F_CRM, "source_id": crm[crm.Opt_In != ""].Contact_ID, "check": "opt_in_code"})
+pd.concat([pc[["check", "source_file", "source_id"]], blank_opt[["check", "source_file", "source_id"]],
+           coded_opt]).drop_duplicates().to_csv(TRUTH / "planted_checks.csv", index=False)
+pd.DataFrame([(F_CRM, "Field_7"), (F_CRM, "Created"), (F_CRM, "Last_Modified")],
+             columns=["source_file", "source_column"]).to_csv(TRUTH / "tricky_columns.csv", index=False)
+import json
+(OUT / "sources.json").write_text(json.dumps({
+    "name": "Retail / CDP (sample)",
+    "description": "An online retailer: CRM contacts, website events and helpdesk tickets.",
+    "files": [{"file": F_CRM, "role": "people"}, {"file": F_WEB, "role": "events"},
+              {"file": F_SUP, "role": "events"}]}, indent=2))
 
 print("Messy files:")
 for f in (F_CRM, F_WEB, F_SUP):

@@ -29,9 +29,11 @@ try:  # read the API key from a .env file if present
 except ImportError:
     pass
 
+import paths
+
 ROOT = Path(__file__).parent
-STAGED = ROOT / "staged"
-MATCHED = ROOT / "matched"
+STAGED = paths.out("staged")
+MATCHED = paths.out("matched")
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
 MAX_TOKENS = 16000  # room for Claude to think AND write the answer
 
@@ -71,27 +73,36 @@ def matching_facts() -> str:
         f"  merged: {counts.get('merge', 0)}, kept separate: {counts.get('separate', 0)}, "
         f"awaiting human review (NOT merged yet): {counts.get('review', 0)}",
         f"  Of the pairs kept separate, {len(households)} share an email but are different people "
-        f"(different first names, birth dates and phones): shared household emails. "
-        f"Email alone must not be used to merge.",
+        f"(e.g. shared household or guardian emails). Email alone must not be used to merge.",
     ]
     for r in review.itertuples():
         lines.append(f"  Review pending: {name[r.record_a]} / {name[r.record_b]} - {r.decided_by}")
     lines += [
-        f"CRM records {len(staged)} -> unified profiles {len(profiles)} "
+        f"Person records {len(staged)} -> unified profiles {len(profiles)} "
         f"({counts.get('review', 0)} pairs still split until a person approves them)",
-        f"Profiles with alternate emails kept (from merged records or support tickets): "
+        f"Profiles with alternate emails kept (from merged records or events): "
         f"{int((profiles.alternate_emails.fillna('').astype(str) != '').sum()) if 'alternate_emails' in profiles else 0}; "
         f"primary email = the address used most in the person's activity",
         f"Profiles flagged for consent review (unknown or conflicting opt-in): "
         f"{int(profiles.needs_consent_review.sum())}",
         f"Events: {len(events):,} staged. Linked by email: {methods.get('email', 0):,}; "
-        f"recovered via support-ticket phone match (customer had no usable CRM email): {recovered:,}; "
-        f"linked via household email + ticket name: {methods.get('email + name', 0)}",
-        f"Still unlinked: {methods.get('unmatched', 0)} unmatched (no usable email and no support ticket to "
-        f"recover one, or an unknown visitor) + {methods.get('ambiguous', 0)} ambiguous (web events on a "
-        f"shared household email; cannot tell which person)",
+        f"by an ID pointing to a person record: {methods.get('id reference', 0):,}; "
+        f"by hashed email: {methods.get('hashed email', 0):,}; "
+        f"recovered via phone match (person had no usable email): {recovered:,}; "
+        f"by phone (event had only a phone number): {methods.get('phone', 0):,}; "
+        f"via shared email + name: {methods.get('email + name', 0)}",
+        f"Still unlinked: {methods.get('unmatched', 0)} unmatched (no usable identifier, or an unknown "
+        f"person) + {methods.get('ambiguous', 0)} ambiguous (shared email with no name; cannot tell which person)",
     ]
     return "\n".join(lines)
+
+
+def files_line() -> str:
+    parts = []
+    for src in paths.sources():
+        n = len(pd.read_csv(paths.files_dir() / src["file"], dtype=str))
+        parts.append(f"{src['file']} ({src['role']}, {n:,} rows)")
+    return ", ".join(parts)
 
 
 def build_prompt() -> str:
@@ -100,7 +111,7 @@ def build_prompt() -> str:
     held = pd.read_csv(STAGED / "events_held_back.csv")
     summary = summary[summary.check != "event_unmatched"]  # superseded by the matching results below
     return f"""CONTEXT
-Files received: crm_contacts.csv (510 rows), web_events.csv (3,060 rows), support_tickets.csv (400 rows).
+Files received: {files_line()}.
 Pipeline completed: field mapping -> value standardizing -> duplicate matching -> event linking.
 {len(profiles)} CRM records were standardized. Events = web rows + support tickets (each ticket is one
 support_ticket event); {len(held)} web events were held back for review, the rest were staged.
@@ -133,13 +144,17 @@ def main():
     (STAGED / "report.prompt.txt").write_text(SYSTEM + "\n\n" + prompt)
     out = STAGED / "quality_report.md"
     if args.offline:
+        if not out.exists():
+            out.write_text("# Readiness report\n\nNo saved report yet for this client. Run the pipeline "
+                           "once in Live mode to have Claude write it.")
         print(out.read_text())
         return
     import anthropic
     msg = anthropic.Anthropic().messages.create(
         model=MODEL, max_tokens=MAX_TOKENS, system=SYSTEM, messages=[{"role": "user", "content": prompt}])
-    out.write_text(reply_text(msg))
-    print(reply_text(msg))
+    text = reply_text(msg)
+    paths.save_ai_answer("staged", out.name, text)
+    print(text)
 
 
 if __name__ == "__main__":

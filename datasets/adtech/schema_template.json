@@ -1,0 +1,16 @@
+{
+  "fields": [
+    {
+      "name": "loyalty_tier",
+      "table": "profiles",
+      "type": "text",
+      "description": "Gold / Silver / Bronze"
+    },
+    {
+      "name": "device",
+      "table": "events",
+      "type": "text",
+      "description": "Device of the conversion"
+    }
+  ]
+}

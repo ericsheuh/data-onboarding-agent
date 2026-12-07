@@ -1,0 +1,431 @@
+Customer ID,E-mail,First Name,Last Name,Mobile #,Zip/Postal,State/Province,Marketing Consent,Signup Date,Loyalty Tier
+CUST-30172,carolyn.lee342@icloud.com,Carolyn,Lee,4437993741,08030,NJ,granted,10-Nov-2021,Silver
+CUST-30152,daniel.valencia231@outlook.com,Daniel,Valencia,231-749-4185,02085,MA,yes,12-Aug-2023,Gold
+CUST-30038,,Shelia,Anderson,+1 461 863 7240,05785-5719,NJ,denied,28-Sep-2021,Silver
+CUST-30242,tabitha.peters603@outlook.com,Tabitha,Peters,453-376-4204,7873,Connecticut,Opted Out,28-Nov-2025,Bronze
+CUST-30374,jorge.price962@proton.me,Jorge,Price,566.472.4131,4868,New Jersey,Opted In,12-Sep-2021,None
+CUST-30156,jasmine.carter839@yahoo.com,Jasmine,Carter,(527) 526-4164,6497,Massachusetts,granted,11-May-2022,Silver
+CUST-30106,marvin.gonzalez109@icloud.com,Marvin,Gonzalez,215-794-2735,44500,IL,granted,10-Dec-2022,None
+CUST-30284,gabrielle.clayton565@yahoo.com,Gabrielle,Clayton,798-541-8184,8146,Connecticut,no,25-May-2021,Bronze
+CUST-30004,ronald.rosales895@icloud.com,Ronald,Rosales,(478) 246-3903,92149,Texas,no,06-Apr-2025,Gold
+CUST-30056,shawn.harvey669@gmail.com,Shawn,Harvey,826-362-7460,2171,MA,Opted Out,02-Aug-2023,Bronze
+CUST-30084,heather.burnett564@proton.me,Heather,Burnett,(483) 477-1475,7992,New Jersey,yes,28-Jan-2021,Bronze
+CUST-30212,raymond.robbins454@yahoo.com,Raymond,Robbins,961-978-4230,38886,IL,yes,07-Nov-2023,Bronze
+CUST-30094,angela.nguyen259@yahoo.com,Angela,Nguyen,(352) 639-6293,04079,CT,Opted In,06-Dec-2024,Bronze
+CUST-30072,holly.wiley877@icloud.com,Holly,Wiley,+1 657 828 3051,54568-5911,California,granted,03-Jan-2023,Bronze
+CUST-30205,allison.tucker363@gmail.com,Allison,Tucker,823-982-2702,02051,New Jersey,no,26-Jun-2023,None
+CUST-30110,tammy.garza347@outlook.com,Tammy,Garza,231-221-2752,09856,CT,,29-Nov-2021,None
+CUST-30064,,Nathan,Hernandez,853.426.8277,4094,ct,Opted Out,26-Jan-2023,None
+CUST-30153,michael.nichols994@gmail.com,Michael,Nichols,+1 279 226 2014,98709,Texas,yes,22-Jan-2026,Gold
+CUST-30390,thomas.ramirez707@outlook.com,Thomas,Ramirez,533.256.6088,25448,NY,denied,24-Feb-2025,None
+CUST-30266,,Stephanie,Briggs,568-295-7535,1852,New Jersey,granted,29-Aug-2025,Gold
+CUST-30180,charlene.price182@proton.me,Charlene,Price,220-689-6844,96652,Pennsylvania,Opted In,18-May-2024,Silver
+CUST-30225,james.harris736@outlook.com,James,Harris,386-899-8597,45090,tx,Opted Out,05-Oct-2023,Silver
+CUST-30217,zachary.duncan69@icloud.com,Zachary,Duncan,+1 242 856 1323,05795,nj,yes,11-Feb-2026,Gold
+CUST-30208,elizabeth.cuevas267@yahoo.com,Elizabeth,Cuevas,+1 403 373 3065,07002-2634,CT,granted,26-Apr-2026,Gold
+CUST-30097,robert.bush36@proton.me,Robert,Bush,617.521.7385,86496,New York,yes,29-Aug-2026,Bronze
+CUST-30268,daniel.lee375@proton.me,Daniel,Lee,779.894.6752,30727,Texas,denied,08-Mar-2023,Silver
+CUST-30360,michelle.whitney300@outlook.com,Michelle,Whitney,862.763.3729,84589,TX,Opted In,12-Feb-2025,Silver
+CUST-30261,john.hamilton63@proton.me,John,Hamilton,3419288273,06318,ma,denied,23-Aug-2025,Silver
+CUST-30119,stacy.jones585@icloud.com,Stacy,Jones,+1 781 911 9874,78931-2234,Texas,Opted Out,27-Mar-2021,None
+CUST-30150,rhonda.thompson176@outlook.com,Rhonda,Thompson,(648) 667-9737,3912,NJ,no,02-Sep-2021,Gold
+CUST-30003,erica.costa488@yahoo.com,Erica,Costa,636.676.1602,78464,IL,yes,05-Jan-2026,Bronze
+CUST-30392,tammy.keller269@yahoo.com,Tammy,Keller,(215) 678-2055,34110-1966,Illinois,yes,21-Mar-2021,Silver
+CUST-30027,adriana.armstrong814@icloud.com,Adriana,Armstrong,+1 808 993 7241,06959,ma,yes,21-Jan-2024,None
+CUST-30227,robert.delgado415@outlook.com,Robert,Delgado,803-300-9844,54408,NY,,31-Mar-2023,None
+CUST-30342,angel.morgan733@gmail.com,Angel,Morgan,554.799.1545,06300-5787,MA,denied,03-Oct-2022,Bronze
+CUST-30210,haley.price908@yahoo.com,Haley,Price,+1 704 632 7941,94727,ny,yes,10-Sep-2023,Bronze
+CUST-30174,toni.davis404@outlook.com,Toni,Davis,351-275-3995,48083,IL,yes,29-Jun-2023,None
+CUST-30414,,Melanie,Carter,555.275.5095,04900,CT,yes,06-Jul-2022,Bronze
+CUST-30183,christina.wilson644@proton.me,Christina,Wilson,8097901505,1018,NJ,granted,05-Dec-2021,Gold
+CUST-30239,joshua.hampton292@outlook.com,Joshua,Hampton,240.222.3074,2644,ct,granted,08-Apr-2026,Gold
+CUST-30206,jeffery.manning571@outlook.com,Jeffery,Manning,909-516-1329,55608,ny,Opted In,02-Apr-2025,Gold
+CUST-30001,kathryn.newman661@icloud.com,Kathryn,Newman,(620) 402-4210,98696,California,granted,19-Oct-2025,Gold
+CUST-30014,joseph.williams512@yahoo.com,Joseph,Williams,867-439-8712,89113,CA,yes,03-Feb-2026,Silver
+CUST-30259,brittany.nelson987@proton.me,Brittany,Nelson,(423) 447-5587,02900,MA,no,21-May-2024,Gold
+CUST-30340,troy.page697@yahoo.com,Troy,Page,+1 230 380 8594,05368,MA,denied,09-Jan-2023,Bronze
+CUST-30195,brittany.young162@yahoo.com,Brittany,Young,+1 485 664 2130,73018,ny,yes,11-Aug-2021,None
+CUST-30427,evan.turner564@outlook.com,Evan,Turner,575.777.1437,16153,ny,denied,06-Aug-2025,None
+CUST-30326,russell.hall883@icloud.com,Russell,Hall,9634714759,82420,PA,yes,02-Dec-2023,None
+CUST-30061,heather.hicks865@gmail.com,Heather,Hicks,(835) 945-5961,82993,Illinois,Opted Out,04-Jun-2023,Bronze
+CUST-30322,matthew.harrington380@icloud.com,Matthew,Harrington,+1 521 426 8935,33134,il,denied,15-Jan-2021,Gold
+CUST-30221,robert.choi836@yahoo.com,Robert,Choi,(768) 206-9616,94414-7823,New York,granted,10-Jan-2021,None
+CUST-30128,alexandra.dixon269@outlook.com,Alexandra,Dixon,615-583-3257,04315,New Jersey,yes,17-Nov-2024,Bronze
+CUST-30328,catherine.roberts348@gmail.com,Catherine,Roberts,+1 567 830 3355,1974,New Jersey,Opted In,21-Dec-2022,Bronze
+CUST-30065,,James,Morrison,3164044147,59845,New York,granted,04-Aug-2023,Silver
+CUST-30263,kim.perez955@outlook.com,Kim,Perez,845-305-9234,98475-3134,ny,yes,23-Apr-2026,Silver
+CUST-30095,heather.green676@icloud.com,Heather,Green,510-880-2812,5296,MA,no,04-Jul-2025,Silver
+CUST-30175,melinda.reyes91@proton.me,Melinda,Reyes,(848) 683-5378,42617,NY,yes,25-Jul-2024,Bronze
+CUST-30361,erin.johnson754@yahoo.com,Erin,Johnson,659-427-5033,02722,Connecticut,granted,21-Jan-2022,Bronze
+CUST-30019,david.walker54@gmial.com,David,Walker,+1 975 765 4290,8757,ma,yes,31-May-2023,Silver
+CUST-30211,kevin.noble223@proton.me,Kevin,Noble,+1 752 936 6188,03365,NJ,yes,17-Oct-2023,None
+CUST-30127,matthew.kim277@yahoo.com,Matthew,Kim,(415) 432-6465,84699,ca,granted,27-Jan-2023,Gold
+CUST-30147,kimberly.trevino786@yahoo.com,Kimberly,Trevino,601.523.8322,42266,PA,Opted Out,20-Jul-2025,Gold
+CUST-30013,thomas.hensley7@outlook.com,Thomas,Hensley,+1 400 734 2417,37006,CA,Opted In,07-Nov-2023,Gold
+CUST-30148,bradley.miller558@gmail.com,Bradley,Miller,617.229.6166,8217,Connecticut,granted,03-Dec-2023,None
+CUST-30219,jacqueline.rios232@icloud.com,Jacqueline,Rios,(783) 437-9086,20271,California,granted,16-Mar-2026,Silver
+CUST-30204,russell.melton718@proton.me,Russell,Melton,(657) 490-3429,34386,Illinois,Opted In,26-Mar-2024,Bronze
+CUST-30020,krystal.gonzalez85@outlook.com,Krystal,Gonzalez,900-462-4174,4246,Connecticut,granted,20-Dec-2025,Silver
+CUST-30134,mary.kelley382@proton.me,Mary,Kelley,417-556-4129,24320,il,no,08-Jan-2024,Bronze
+CUST-30192,heather.lopez590@yahoo.com,Heather,Lopez,+1 571 491 5677,6377,MA,Opted In,15-Jan-2025,None
+CUST-30425,JESSICA.MACK714@ICLOUD.COM,Jessica,Mack,630-441-3433,7567,Connecticut,granted,04-Jul-2021,Bronze
+CUST-30399,jesus.johnson108@icloud.com,Jesus,Johnson,(778) 264-8762,89329,pa,yes,08-Feb-2021,Bronze
+CUST-30280,vanessa.mcgee218@gmail.com,Vanessa,Mcgee,(762) 929-1629,60396,CA,Opted In,12-Aug-2021,Bronze
+CUST-30377,tracy.johnson339@proton.me,Tracy,Johnson,6486616041,16383,TX,Opted Out,17-Jul-2021,None
+CUST-30321,gregory.thomas958@icloud.com,Gregory,Thomas,727-431-9235,1952,ct,yes,13-May-2023,None
+CUST-30216,eric.henry440@proton.me,Eric,Henry,+1 271 822 8973,81569,California,granted,11-May-2026,Silver
+CUST-30376,melissa.carroll7@yahoo.com,Melissa,Carroll,783-796-4014,09433,ct,Opted In,06-Oct-2024,None
+CUST-30309,daniel.gonzalez765@yahoo.com,Daniel,Gonzalez,(943) 953-1394,18908,pa,Opted In,13-May-2022,Silver
+CUST-30319,andrea.blankenship958@outlook.com,Andrea,Blankenship,206.432.1749,73786,PA,yes,07-Mar-2021,Gold
+CUST-30036,erica.mullen880@gmail.com,Erica,Mullen,+1 816 286 5547,64787,il,no,25-Dec-2022,Bronze
+CUST-30009,mark.anderson981@proton.me,Mark,Anderson,(600) 783-6228,2720,New Jersey,Opted In,29-Oct-2023,Silver
+CUST-30022,debra.lee22@gmail.com,Debra,Lee,509.984.7641,51929,ny,granted,02-May-2025,Gold
+CUST-30093,david.mitchell452@gmail.com,David,Mitchell,(448) 638-2541,6752,NJ,no,10-Sep-2024,None
+CUST-30397,joshua.cruz813@yahoo.com,Joshua,Cruz,210.291.7474,30823,ca,Opted Out,05-Feb-2025,None
+CUST-30292,brittany.valentine674@gmail.com,Brittany,Valentine,+1 556 344 9014,9902,nj,no,17-Feb-2026,Silver
+CUST-30258,emily.salazar654@proton.me,Emily,Salazar,+1 527 869 2369,42999-4780,California,granted,10-Jul-2026,Gold
+CUST-30058,,Andrew,Butler,4318105482,14699,pa,no,08-Mar-2021,Silver
+CUST-30006,james.snyder244@outlook.com,James,Snyder,8665594143,49155,CA,granted,20-Sep-2023,None
+CUST-30044,craig.cunningham623@gmial.com,Craig,Cunningham,8403506060,72105,New York,Opted In,02-Nov-2025,None
+CUST-30103,melvin.moss559@proton.me,Melvin,Moss,(228) 968-3947,26433,ca,granted,03-Jul-2025,Gold
+CUST-30419,,Alexis,Long,419-338-5169,04903,MA,yes,16-Jun-2021,None
+CUST-30112,kaitlyn.richardson471@icloud.com,Kaitlyn,Richardson,5628851001,94159,New York,Opted Out,20-Apr-2022,Bronze
+CUST-30362,erin.kim597@outlook.com,Erin,Kim,+1 404 794 2328,08213-1131,Massachusetts,yes,02-Jan-2021,Bronze
+CUST-30411,michael.gordon490@gmail.com,Michael,Gordon,6242069206,1501,New Jersey,no,02-Sep-2025,Silver
+CUST-30023,kelly.grimes675@proton.me,Kelly,Grimes,6625753061,47242,NY,Opted In,26-Aug-2024,None
+CUST-30171,jennifer.vargas215@yahoo.com,Jennifer,Vargas,+1 925 666 3438,59840-2589,California,Opted Out,27-Aug-2024,Bronze
+CUST-30078,joanne.riley657@gmail.com,Joanne,Riley,4039351350,90349-9906,Illinois,granted,29-Oct-2025,None
+CUST-30240,patricia.mcintosh395@icloud.com,Patricia,Mcintosh,3324407963,05824,ct,,06-Aug-2023,Silver
+CUST-30257,anthony.jones311@icloud.com,Anthony,Jones,+1 861 797 9615,92390-3352,Illinois,,28-May-2025,Bronze
+CUST-30024,whitney.allen711@yahoo.com,Whitney,Allen,467-968-4495,7758,MA,denied,24-Jan-2026,Bronze
+CUST-30272,nicole.hancock281@proton.me,Nicole,Hancock,254-356-1346,64719,TX,denied,02-Jan-2026,None
+CUST-30401,kevin.boyer855@gmail.com,Kevin,Boyer,2714437235,72729,Texas,,15-Jan-2024,Silver
+CUST-30033,peter.petty562@proton.me,Peter,Petty,(835) 461-6987,49133,tx,Opted Out,07-Jul-2022,Bronze
+CUST-30267,,Jack,Cervantes,+1 540 979 7092,86737,New York,denied,18-Jul-2022,Bronze
+CUST-30031,brenda.smith351@proton.me,Brenda,Smith,648.735.4264,09358-8800,ct,yes,15-Mar-2023,Silver
+CUST-30260,,James,Bush,+1 746 507 4272,80141,TX,yes,25-Mar-2025,Silver
+CUST-30304,regina.johnson407@gmail.com,Regina,Johnson,2168344285,16170,ca,yes,08-Nov-2021,None
+CUST-30080,frances.walters211@yahoo.com,Frances,Walters,759-318-5959,68876,pa,granted,05-Sep-2023,Gold
+CUST-30300,matthew.rivera45@icloud.com,Matthew,Rivera,+1 804 770 8426,10333,California,Opted In,28-Oct-2022,Gold
+CUST-30372,angela.ramirez34@outlook.com,Angela,Ramirez,9027862069,97817,California,granted,12-Jan-2021,Gold
+CUST-30230,michael.wise665@yahoo.com,Michael,Wise,(371) 829-4688,2240,Massachusetts,yes,22-Nov-2025,Gold
+CUST-30021,tonya.parker719@gmail.com,Tonya,Parker,909.551.5732,54198,NY,Opted In,11-Jun-2025,Silver
+CUST-30247,brandon.bennett236@outlook.com,Brandon,Bennett,555-449-6137,74104,California,granted,28-Apr-2023,Gold
+CUST-30378,adam.thompson334@outlook.com,Adam,Thompson,+1 691 337 5212,3070,MA,yes,27-Oct-2023,Silver
+CUST-30253,lauren.bates202@proton.me,Lauren,Bates,786.593.4052,35143,ny,granted,30-Dec-2022,Bronze
+CUST-30346,christopher.nicholson708@proton.me,Christopher,Nicholson,696-807-4160,5223,MA,yes,30-Aug-2021,Gold
+CUST-30363,lisa.hardin860@gmail.com,Lisa,Hardin,5812915423,01042-1337,New Jersey,denied,09-Oct-2021,Silver
+CUST-30069,suzanne.reid936@proton.me,Suzanne,Reid,(247) 697-7412,17217,pa,yes,07-Feb-2022,Gold
+CUST-30315,sheila.smith473@gmail.com,Sheila,Smith,226.975.2859,71465,TX,granted,13-May-2026,Bronze
+CUST-30308,brent.cohen729@icloud.com,Brent,Cohen,255.797.1915,37212,NY,yes,04-May-2021,Gold
+CUST-30131,allen.hernandez20@outlook.com,Allen,Hernandez,736-823-4452,2150,Massachusetts,denied,13-Dec-2023,Gold
+CUST-30396,,Michael,Griffin,331.712.3361,6301,ma,Opted In,18-Aug-2021,Bronze
+CUST-30048,adam.lee240@gmail.com,Adam,Lee,2619994523,55643,Texas,denied,18-Jul-2025,Silver
+CUST-30332,jesse.wilson29@outlook.com,Jesse,Wilson,+1 952 705 9931,98731,New York,granted,23-Oct-2023,Bronze
+CUST-30395,erik.conner266@icloud.com,Erik,Conner,+1 437 267 1803,26634,il,Opted In,25-Oct-2026,Silver
+CUST-30391,sabrina.frye578@proton.me,Sabrina,Frye,(505) 510-6115,02849-5367,Connecticut,granted,28-Mar-2024,Silver
+CUST-30234,jacob.ayala257@yahoo.com,Jacob,Ayala,321.993.6698,82216-7567,pa,yes,22-Mar-2021,Gold
+CUST-30404,morgan.moore139@outlook.com,Morgan,Moore,3819668594,4210,ct,no,02-May-2026,None
+CUST-30011,jean.johnson56@gmail.com,Jean,Johnson,(377) 555-8279,71060,tx,Opted Out,19-Apr-2021,Silver
+CUST-30168,,Jessica,Anderson,+1 698 593 4926,5751,ma,Opted Out,25-Sep-2022,Silver
+CUST-30157,robert.clark329@gmail.com,Robert,Clark,2488577840,04860,ct,Opted In,06-Nov-2024,Bronze
+CUST-30410,sonya.turner108@gmail.com,Sonya,Turner,+1 413 748 7201,5265,CT,yes,25-Jun-2023,Gold
+CUST-30042,debra.owens195@gmail.com,Debra,Owens,472-898-3194,22141,California,granted,03-Dec-2025,None
+CUST-30046,bryan.pearson394@icloud.com,Bryan,Pearson,595.526.6731,33308,Illinois,denied,06-Mar-2021,None
+CUST-30412,william.calderon507@yahoo.com,William,Calderon,(436) 209-8757,2807,NJ,Opted In,12-Feb-2022,None
+CUST-30350,jeffrey.gomez615@proton.me,Jeffrey,Gomez,846-511-7755,42323,ca,Opted In,20-May-2021,Silver
+CUST-30429,melissa.carroll7@yahoo.com,Melissa,Carroll,7837964014,9433,Connecticut,yes,06-Oct-2024,None
+CUST-30196,brian.sweeney149@icloud.com,Brian,Sweeney,314.789.8341,52669,IL,,19-Oct-2022,Bronze
+CUST-30428,charles.guerra416@outlook.com,Charles,Guerra,940.217.1207,67326,pa,Opted In,22-Sep-2023,Silver
+CUST-30026,james.cruz345@yahoo.com,James,Cruz,(266) 737-4859,53587-1524,Illinois,granted,29-Mar-2024,Bronze
+CUST-30108,sergio.rowe536@yahoo.com,Sergio,Rowe,2572147796,23759,NY,denied,24-Jan-2021,Silver
+CUST-30256,linda.hawkins984@yahoo.com,Linda,Hawkins,+1 655 876 7504,52165,ny,granted,14-Jun-2024,None
+CUST-30279,,Brett,Ward,2758518826,25653,pa,denied,01-Jan-2024,Silver
+CUST-30186,joseph.cox291@yahoo.com,Joseph,Cox,734.665.2103,04281,CT,yes,27-Apr-2026,Silver
+CUST-30370,charles.guerra416@outlook.com,Charles,Guerra,(940) 217-1207,67326,PA,Opted In,22-Sep-2023,Silver
+CUST-30383,miguel.garcia818@icloud.com,Miguel,Garcia,612.410.7306,99037,TX,Opted In,15-Jan-2021,Bronze
+CUST-30101,michelle.mckinney300@outlook.com,Michelle,Mckinney,+1 830 239 8501,69960,ny,Opted In,07-Mar-2026,None
+CUST-30297,melody.nguyen915@icloud.com,Melody,Nguyen,6934832181,04623,New Jersey,Opted Out,09-Oct-2022,None
+CUST-30402,anne.gordon231@proton.me,Anne,Gordon,434.868.9920,8372,CT,granted,05-Oct-2025,Gold
+CUST-30248,amber.gilbert184@proton.me,Amber,Gilbert,4305984418,3604,Connecticut,no,04-Jan-2026,None
+CUST-30215,julie.franklin69@outlook.com,Julie,Franklin,4804397291,15264-4846,tx,granted,15-Aug-2024,Bronze
+CUST-30394,elizabeth.baker282@icloud.com,Elizabeth,Baker,937.532.4324,54615,CA,no,01-May-2026,Gold
+CUST-30018,robyn.martinez562@gmail.com,Robyn,Martinez,+1 829 916 5563,38907,tx,Opted In,21-Mar-2026,None
+CUST-30338,ryan.hill971@outlook.com,Ryan,Hill,676-903-3097,27286,tx,yes,13-Aug-2021,None
+CUST-30424,MATTHEW.BROWN331@OUTLOOK.COM,Matthew,Brown,5688505479,43857,ny,denied,13-Mar-2021,Gold
+CUST-30305,kevin.lewis170@yahoo.com,Kevin,Lewis,8906672546,35879,Pennsylvania,granted,11-Apr-2023,Silver
+CUST-30032,susan.booker656@icloud.com,Susan,Booker,2177163484,11887,Illinois,granted,15-Nov-2025,Silver
+CUST-30403,donald.phillips279@yahoo.com,Donald,Phillips,+1 409 958 8764,9661,Connecticut,granted,13-Jun-2023,Gold
+CUST-30386,nancy.richmond577@yahoo.com,Nancy,Richmond,+1 420 600 5471,09848,New Jersey,Opted In,23-Sep-2024,None
+CUST-30178,kim.williams702@outlook.com,Kim,Williams,348-468-9930,64564,ca,denied,10-Mar-2022,Silver
+CUST-30223,carol.valdez984@yahoo.com,Carol,Valdez,420-568-9795,08568,MA,granted,25-Feb-2025,Gold
+CUST-30163,william.ortiz492@icloud.com,William,Ortiz,5307816257,40366-1258,Texas,yes,01-Apr-2026,Silver
+CUST-30307,alicia.stephens127@gmail.com,Alicia,Stephens,+1 897 240 3307,88690,New York,Opted In,17-May-2024,Bronze
+CUST-30070,kevin.vasquez692@gmail.com,Kevin,Vasquez,+1 440 303 8007,05233,ct,yes,30-Jun-2026,None
+CUST-30179,erica.johnson474@icloud.com,Erica,Johnson,(556) 206-8638,87403,California,yes,08-Feb-2023,None
+CUST-30039,jacob.hawkins895@outlook.com,Jacob,Hawkins,(207) 217-7748,41443-2750,California,granted,24-Aug-2022,Gold
+CUST-30231,kimberly.irwin437@gmail.com,Kimberly,Irwin,(709) 225-1152,4648,MA,denied,15-Jun-2023,None
+CUST-30270,kimberly.hall333@gmail.com,Kimberly,Hall,6547332026,6644,ma,Opted In,16-Dec-2021,Bronze
+CUST-30358,jenna.carter850@proton.me,Jenna,Carter,544.289.3219,34747,California,Opted In,19-Sep-2026,Silver
+CUST-30088,andrew.turner940@proton.me,Andrew,Turner,4376002708,4057,NJ,granted,10-Feb-2021,Bronze
+CUST-30416,stephen.miller660@gmail.com,Stephen,Miller,(962) 373-4716,90771,Pennsylvania,no,08-Sep-2023,Bronze
+CUST-30161,john.young162@yahoo.com,John,Young,(527) 576-7996,45474,CA,Opted In,28-Jan-2023,Bronze
+CUST-30124,jose.johnson470@yahoo.com,Jose,Johnson,327.457.4343,68335,IL,Opted Out,03-Sep-2025,None
+CUST-30254,jason.morris673@gmail.com,Jason,Morris,(705) 473-1884,6137,ma,yes,11-Aug-2023,Silver
+CUST-30336,,Riley,Hammond,462.870.2049,7152,Massachusetts,Opted In,31-Jan-2025,None
+CUST-30311,derrick.hall250@proton.me,Derrick,Hall,7286025258,5920,ma,,15-Jun-2026,None
+CUST-30303,joshua.west255@yahoo.com,Joshua,West,(569) 813-1039,08410,CT,yes,19-May-2024,None
+CUST-30368,sherry.flores398@yahoo.com,Sherry,Flores,(530) 706-9807,57094-7221,IL,yes,25-Apr-2025,Bronze
+CUST-30184,taylor.henderson642@gmail.com,Taylor,Henderson,(880) 961-3476,70334,New York,granted,14-Mar-2024,None
+CUST-30083,scott.haynes625@outlook.com,Scott,Haynes,+1 626 566 7647,20180-7218,New York,Opted In,28-Jun-2026,Silver
+CUST-30082,james.hull445@proton.me,James,Hull,4837297643,6680,MA,granted,26-Jan-2022,Silver
+CUST-30220,craig.schmitt120@gmail.com,Craig,Schmitt,411-526-7586,8007,ct,Opted In,11-Aug-2026,Bronze
+CUST-30314,jessica.mcintosh422@outlook.com,Jessica,Mcintosh,896-379-7254,02296,Connecticut,granted,28-Aug-2021,Silver
+CUST-30388,jason.bauer977@proton.me,Jason,Bauer,+1 395 526 6440,35085,il,yes,19-Jul-2023,Bronze
+CUST-30007,cheryl.chase788@gmail.com,Cheryl,Chase,(828) 399-7290,61318,Illinois,Opted In,02-Dec-2024,Bronze
+CUST-30169,jonathan.martinez589@icloud.com,Jonathan,Martinez,3644962693,2106,Massachusetts,Opted Out,28-Oct-2026,Gold
+CUST-30197,karen.lucas431@yahoo.com,Karen,Lucas,(357) 213-8464,89765,IL,granted,07-Dec-2022,Gold
+CUST-30252,stephanie.santiago460@proton.me,Stephanie,Santiago,(661) 912-5363,10013,Illinois,Opted In,18-Jan-2026,Gold
+CUST-30287,anthony.hall380@outlook.com,Anthony,Hall,224-920-1617,01652,Massachusetts,,16-Nov-2022,Silver
+CUST-30107,cindy.jackson880@outlook.com,Cindy,Jackson,+1 533 612 6064,06570,Massachusetts,yes,14-Jun-2022,Bronze
+CUST-30245,,Wendy,Gardner,(890) 861-7155,3039,nj,Opted In,22-Mar-2025,Gold
+CUST-30364,amanda.weiss8@gmail.com,Amanda,Weiss,(768) 526-2259,42706,IL,yes,22-Sep-2022,Bronze
+CUST-30123,april.harris354@yahoo.com,April,Harris,(930) 447-4583,08527,ma,Opted In,24-Oct-2025,None
+CUST-30323,matthew.rodriguez96@yahoo.com,Matthew,Rodriguez,(225) 387-9013,79892,Illinois,Opted Out,24-Sep-2024,Silver
+CUST-30190,mary.grimes493@gmail.com,Mary,Grimes,5862017607,30056,TX,Opted In,23-Aug-2021,Silver
+CUST-30316,jacob.hammond29@gmail.com,Jacob,Hammond,558-572-4240,73614,PA,yes,10-Apr-2021,None
+CUST-30294,melissa.greer140@yahoo.com,Melissa,Greer,382-871-1139,12853,Illinois,Opted In,04-Dec-2021,Silver
+CUST-30034,daniel.sellers340@outlook.com,Daniel,Sellers,791-414-6802,74029,New York,denied,08-Sep-2021,None
+CUST-30269,meghan.james964@proton.me,Meghan,James,202.558.6923,87574,CA,yes,10-Sep-2021,Silver
+CUST-30285,lori.hanna741@proton.me,Lori,Hanna,864.669.6199,04946,ma,no,24-Jan-2023,Silver
+CUST-30207,brent.pratt665@gmail.com,Brent,Pratt,(627) 607-9334,59171,California,Opted In,21-Mar-2024,Bronze
+CUST-30002,,Robert,Gonzalez,237.740.6341,36417,Texas,granted,06-Jul-2025,Silver
+CUST-30243,robert.collins330@icloud.com,Robert,Collins,(897) 556-8506,97389,Illinois,granted,31-Jul-2025,Bronze
+CUST-30125,michael.valenzuela322@icloud.com,Michael,Valenzuela,7245642913,05835,ct,yes,05-Apr-2025,Silver
+CUST-30164,gary.rivera755@proton.me,Gary,Rivera,(432) 534-5872,3126,NJ,,27-Feb-2024,Bronze
+CUST-30290,diana.scott559@gmail.com,Diana,Scott,681.284.6378,8882,ma,granted,18-Apr-2024,Bronze
+CUST-30379,mary.dickerson214@yahoo.com,Mary,Dickerson,+1 734 852 5339,9565,CT,yes,12-Aug-2023,Gold
+CUST-30241,,Willie,Padilla,797-225-4997,83119,New York,,07-Dec-2023,Bronze
+CUST-30233,natalie.cook351@icloud.com,Natalie,Cook,884-983-7688,82336,il,Opted In,05-May-2026,None
+CUST-30277,bruce.jimenez602@gmial.com,Bruce,Jimenez,+1 758 424 1630,89831,TX,granted,01-Apr-2021,Silver
+CUST-30037,kevin.valdez238@proton.me,Kevin,Valdez,9439262774,02030,ma,no,14-Apr-2021,Bronze
+CUST-30299,marcus.wilson490@yahoo.com,Marcus,Wilson,686-691-8546,50050-5801,pa,Opted Out,31-Mar-2024,Bronze
+CUST-30347,claire.nelson929@gmail.com,Claire,Nelson,6842607290,97598,Texas,granted,25-Jul-2022,Bronze
+CUST-30289,thomas.nelson757@outlook.com,Thomas,Nelson,898-930-3713,08901,ct,yes,03-Apr-2026,Silver
+CUST-30035,,Gary,Shields,359.840.4935,26822,CA,granted,27-Jun-2022,Bronze
+CUST-30367,michael.khan368@gmail.com,Michael,Khan,234.665.7511,3392,ma,Opted In,23-Feb-2025,Gold
+CUST-30146,nicole.wolf485@icloud.com,Nicole,Wolf,+1 391 292 3320,33044,New York,yes,05-Nov-2022,None
+CUST-30222,,Monique,Evans,4518395608,96687,ca,Opted In,19-Feb-2024,Bronze
+CUST-30271,david.williams515@outlook.com,David,Williams,+1 507 816 6793,03065,CT,yes,28-Nov-2023,None
+CUST-30293,lisa.reed483@proton.me,Lisa,Reed,487-538-2050,54602-6095,il,granted,10-Dec-2021,Bronze
+CUST-30324,stacey.smith834@outlook.com,Stacey,Smith,2705556561,23584,Pennsylvania,granted,20-Sep-2025,Silver
+CUST-30086,sydney.taylor137@outlook.com,Sydney,Taylor,6858737395,9659,NJ,Opted In,18-Apr-2024,None
+CUST-30318,bryan.nguyen833@icloud.com,Bryan,Nguyen,716-457-6325,88434-5650,IL,no,09-May-2023,None
+CUST-30028,michael.moore80@gmail.com,Michael,Moore,+1 578 426 4618,3871,ct,denied,16-Sep-2025,Silver
+CUST-30214,mary.bowman579@icloud.com,Mary,Bowman,386.216.1510,86573-7776,PA,yes,20-Mar-2025,Silver
+CUST-30249,eric.gibson304@icloud.com,Eric,Gibson,626.225.4994,38337,California,denied,14-Mar-2021,Bronze
+CUST-30357,travis.schmidt529@yahoo.com,Travis,Schmidt,403.833.9890,53077-3850,Illinois,denied,30-Apr-2021,Gold
+CUST-30176,mercedes.kim839@yahoo.com,Mercedes,Kim,(827) 703-9950,36023,Texas,granted,19-Oct-2024,Silver
+CUST-30312,christopher.buckley983@outlook.com,Christopher,Buckley,(609) 279-8009,07292,MA,,16-Nov-2021,Bronze
+CUST-30422,WILLIAM.CALDERON507@YAHOO.COM,William,Calderon,436.209.8757,02807,New Jersey,yes,12-Feb-2022,None
+CUST-30091,brandon.armstrong154@gmail.com,Brandon,Armstrong,9252053886,34429,Texas,,16-Sep-2025,Gold
+CUST-30353,lisa.kennedy906@icloud.com,Lisa,Kennedy,4688404031,1306,New Jersey,granted,19-Oct-2023,None
+CUST-30060,william.pitts50@icloud.com,William,Pitts,(973) 752-5559,90674,NY,Opted In,15-Jan-2024,None
+CUST-30062,nicholas.russo331@yahoo.com,Nicholas,Russo,940.726.1283,14118,tx,yes,08-Feb-2021,Gold
+CUST-30054,elizabeth.ruiz941@icloud.com,Elizabeth,Ruiz,(244) 450-8566,05903,New Jersey,granted,18-Aug-2024,Bronze
+CUST-30045,eric.smith527@icloud.com,Eric,Smith,(254) 632-2926,03301,NJ,no,05-Dec-2022,Bronze
+CUST-30382,heather.kane221@gmail.com,Heather,Kane,515-603-6746,76391,TX,yes,04-Feb-2026,Silver
+CUST-30244,calvin.hensley930@gmail.com,Calvin,Hensley,586.644.5156,37940-6701,tx,Opted Out,04-Jan-2025,Silver
+CUST-30193,jennifer.wilson334@yahoo.com,Jennifer,Wilson,(875) 968-6288,88991,CA,denied,25-Aug-2023,Silver
+CUST-30109,parker.hamilton447@outlook.com,Parker,Hamilton,(236) 351-1575,19771,CA,Opted Out,04-Nov-2025,None
+CUST-30375,james.warner59@gmail.com,James,Warner,368-661-6888,9754,MA,granted,28-Oct-2021,Gold
+CUST-30366,,Tammy,Ward,8483572458,5083,MA,granted,05-Jan-2023,Silver
+CUST-30102,robin.stephens610@gmail.com,Robin,Stephens,526.602.9270,07822,nj,Opted In,18-Feb-2021,None
+CUST-30251,jessica.mack714@icloud.com,Jessica,Mack,(630) 441-3433,07567,ct,granted,04-Jul-2021,Bronze
+CUST-30057,jim.spencer884@gmail.com,Jim,Spencer,319.567.6443,50482-9638,California,yes,12-Oct-2022,Silver
+CUST-30159,deborah.smith199@proton.me,Deborah,Smith,886-595-8314,26189,tx,Opted Out,19-Mar-2025,Bronze
+CUST-30262,jessica.garcia549@icloud.com,Jessica,Garcia,9336803311,85342-1066,California,granted,02-May-2024,Silver
+CUST-30138,michael.krueger182@icloud.com,Michael,Krueger,+1 748 969 2396,28705,ny,Opted In,19-Feb-2025,Gold
+CUST-30354,peter.chang277@yahoo.com,Peter,Chang,7856924559,67164,Illinois,,27-Jul-2024,Gold
+CUST-30051,barry.fernandez683@proton.me,Barry,Fernandez,683.222.9402,86222,TX,Opted Out,10-May-2024,None
+CUST-30301,catherine.hernandez381@gmail.com,Catherine,Hernandez,959.388.4625,35131,ca,yes,10-Jul-2024,None
+CUST-30144,nancy.anderson862@outlook.com,Nancy,Anderson,763.917.6178,66383,PA,yes,26-Oct-2022,None
+CUST-30025,michael.brown293@yahoo.com,Michael,Brown,(223) 842-9493,08390-1227,ct,Opted Out,18-Mar-2021,Silver
+CUST-30408,danielle.morgan115@proton.me,Danielle,Morgan,529-878-9484,87548,CA,,05-May-2024,Bronze
+CUST-30073,lindsay.richardson118@gmail.com,Lindsay,Richardson,5525379367,29615,Illinois,yes,30-Sep-2021,Bronze
+CUST-30133,michele.macias34@gmail.com,Michele,Macias,(692) 515-5910,04070,Massachusetts,yes,25-Mar-2024,Bronze
+CUST-30276,angela.meyer348@icloud.com,Angela,Meyer,(914) 630-8567,97148,PA,granted,21-Oct-2024,Bronze
+CUST-30250,matthew.brown331@outlook.com,Matthew,Brown,5688505479,43857,New York,Opted Out,13-Mar-2021,Gold
+CUST-30099,judith.mitchell306@outlook.com,Judith,Mitchell,+1 391 855 6539,32745,tx,yes,25-May-2021,Bronze
+CUST-30074,robert.marshall286@gmail.com,Robert,Marshall,+1 514 856 4509,87921,Texas,no,26-Jul-2021,Bronze
+CUST-30327,gabriella.bell210@outlook.com,Gabriella,Bell,215.657.2930,53771,il,no,22-Sep-2026,Gold
+CUST-30090,donald.jones182@outlook.com,Donald,Jones,+1 467 449 7389,04308,Connecticut,Opted Out,13-Feb-2024,None
+CUST-30050,jamie.mcdonald890@yahoo.com,Jamie,Mcdonald,(742) 633-8971,61385,CA,Opted In,23-Nov-2023,Gold
+CUST-30430,todd.smith384@outlook.com,Todd,Smith,5679262128,03099,Connecticut,yes,22-Nov-2025,Bronze
+CUST-30189,gregory.guerra61@proton.me,Gregory,Guerra,699.494.1991,54970,New York,yes,27-Aug-2024,None
+CUST-30356,patricia.martinez698@gmail.com,Patricia,Martinez,(856) 546-5635,8790,NJ,Opted In,23-Sep-2024,None
+CUST-30232,colton.howard943@proton.me,Colton,Howard,+1 314 490 4363,26739-7412,NY,granted,28-Oct-2022,Bronze
+CUST-30047,susan.crawford714@yahoo.com,Susan,Crawford,644-936-2881,92866,il,granted,10-Apr-2024,Gold
+CUST-30075,brett.vargas701@gmail.com,Brett,Vargas,(772) 403-3241,40510,NY,granted,28-Mar-2026,None
+CUST-30077,matthew.rowland933@proton.me,Matthew,Rowland,244-529-3892,68017,Illinois,granted,07-Jul-2022,Bronze
+CUST-30066,amanda.hampton121@gmail.com,Amanda,Hampton,(281) 578-2687,76156,Pennsylvania,yes,23-Mar-2025,None
+CUST-30143,thomas.garrett104@yahoo.com,Thomas,Garrett,7566835136,79841,CA,,27-Jul-2023,Gold
+CUST-30331,jennifer.torres729@yahoo.com,Jennifer,Torres,(340) 748-8214,14551,TX,yes,07-Jan-2025,Bronze
+CUST-30373,gregory.diaz671@outlook.com,Gregory,Diaz,440.848.8368,51499,California,Opted In,20-Oct-2022,Bronze
+CUST-30264,melissa.hartman877@gmail.com,Melissa,Hartman,+1 218 886 2363,49216,California,Opted Out,17-Jan-2026,Silver
+CUST-30339,tara.sullivan801@proton.me,Tara,Sullivan,578.304.3539,07414,ct,Opted In,20-Feb-2025,None
+CUST-30141,zachary.garza199@outlook.com,Zachary,Garza,+1 428 466 3090,79359,CA,denied,25-May-2022,Silver
+CUST-30203,jennifer.andrews932@icloud.com,Jennifer,Andrews,693.528.6500,09151,nj,no,11-Feb-2025,Bronze
+CUST-30371,kathleen.harmon875@outlook.com,Kathleen,Harmon,+1 548 303 3326,5484,NJ,yes,28-Mar-2025,Bronze
+CUST-30100,melissa.burton310@outlook.com,Melissa,Burton,5727159423,76392,Pennsylvania,granted,01-Dec-2023,None
+CUST-30130,danielle.holland6@outlook.com,Danielle,Holland,+1 746 896 9958,81987,New York,granted,26-Feb-2023,Bronze
+CUST-30120,mary.crawford229@proton.me,Mary,Crawford,541.747.4719,27508,New York,yes,08-Mar-2022,Gold
+CUST-30418,robert.wilson186@yahoo.com,Robert,Wilson,3026611721,1000,NJ,yes,16-Feb-2022,Gold
+CUST-30213,alan.davis495@yahoo.com,Alan,Davis,+1 973 725 8047,02811,New Jersey,yes,13-Aug-2024,Silver
+CUST-30255,james.palmer290@yahoo.com,James,Palmer,558.261.1121,7825,NJ,granted,18-Aug-2024,Bronze
+CUST-30010,steven.espinoza982@outlook.com,Steven,Espinoza,+1 870 866 3111,83347,TX,Opted In,02-Jul-2022,None
+CUST-30209,melinda.hunt613@outlook.com,Melinda,Hunt,775.483.1429,05003-5373,New Jersey,Opted In,18-Aug-2025,Silver
+CUST-30224,,Jennifer,Adams,958.281.2641,8859,New Jersey,Opted Out,10-Jun-2024,Silver
+CUST-30421,robert.jones357@gmail.com,Robert,Jones,+1 880 364 2351,22722,il,no,25-Sep-2022,Bronze
+CUST-30185,rhonda.hurley668@icloud.com,Rhonda,Hurley,(289) 405-9150,08268,CT,granted,18-Nov-2024,Bronze
+CUST-30405,brenda.baker280@icloud.com,Brenda,Baker,712.285.9257,03229,New Jersey,Opted Out,27-Mar-2021,Silver
+CUST-30265,jessica.calhoun33@icloud.com,Jessica,Calhoun,+1 830 281 7431,38723,ny,Opted Out,08-Jul-2023,Gold
+CUST-30387,steven.allen662@proton.me,Steven,Allen,2365893252,08082,Massachusetts,Opted In,03-Dec-2023,None
+CUST-30413,stephen.green263@gmail.com,Stephen,Green,311-760-3247,67579,Pennsylvania,Opted In,15-Jun-2022,Bronze
+CUST-30365,lindsay.gay8@outlook.com,Lindsay,Gay,+1 352 336 5802,22521-9482,New York,yes,20-Mar-2025,Bronze
+CUST-30113,jennifer.mckay373@yahoo.com,Jennifer,Mckay,778.208.8299,07552,Massachusetts,,09-Jan-2021,Gold
+CUST-30246,lauren.lam534@icloud.com,Lauren,Lam,831.314.6904,3524,CT,denied,29-Oct-2022,None
+CUST-30005,barry.rose12@yahoo.com,Barry,Rose,419-406-3044,56904,PA,yes,23-Mar-2023,Silver
+CUST-30278,michael.johnson584@proton.me,Michael,Johnson,8596563897,66449,PA,yes,25-Oct-2024,None
+CUST-30105,jennifer.jacobs645@outlook.com,Jennifer,Jacobs,+1 823 370 2527,7509,ma,yes,09-Jan-2023,None
+CUST-30238,barbara.carlson833@proton.me,Barbara,Carlson,986-684-9947,79915-5929,Texas,yes,24-May-2024,Gold
+CUST-30068,angela.king65@gmail.com,Angela,King,340.253.9205,57226,il,denied,17-Mar-2022,None
+CUST-30063,anne.freeman277@yahoo.com,Anne,Freeman,+1 937 921 5555,42409,Texas,no,10-Feb-2022,Gold
+CUST-30288,ronald.campbell342@proton.me,Ronald,Campbell,+1 550 852 8306,89395,ca,,09-Feb-2023,Gold
+CUST-30273,sue.wagner407@proton.me,Sue,Wagner,910.235.7456,20869,Illinois,Opted In,01-Sep-2026,Bronze
+CUST-30400,richard.price186@outlook.com,Richard,Price,326.915.5225,03491,ct,Opted In,17-Jan-2021,Silver
+CUST-30296,david.martinez52@icloud.com,David,Martinez,+1 821 283 2975,55240-4766,pa,yes,03-Jun-2026,Bronze
+CUST-30385,adam.patterson764@gmail.com,Adam,Patterson,+1 439 227 5028,3658,CT,no,18-Dec-2024,Bronze
+CUST-30089,katie.sullivan967@outlook.com,Katie,Sullivan,410.579.2181,07716,CT,Opted Out,12-Feb-2024,Bronze
+CUST-30334,david.williams35@icloud.com,David,Williams,(631) 661-3317,3725,CT,yes,26-Jul-2026,None
+CUST-30355,mary.boyle102@outlook.com,Mary,Boyle,(724) 368-3244,6962,CT,Opted In,22-Sep-2024,Silver
+CUST-30118,todd.smith384@outlook.com,Todd,Smith,5679262128,3099,CT,yes,22-Nov-2025,Bronze
+CUST-30345,george.vazquez569@icloud.com,George,Vazquez,634.997.4345,48145,ny,yes,05-Mar-2022,Bronze
+CUST-30337,james.page210@outlook.com,James,Page,8969822658,82284,Pennsylvania,Opted In,13-Dec-2021,Silver
+CUST-30423,deborah.smith199@proton.me,Deborah,Smith,8865958314,26189,tx,no,19-Mar-2025,Bronze
+CUST-30139,jason.freeman128@icloud.com,Jason,Freeman,356.528.4747,56361,tx,granted,12-Jan-2025,Bronze
+CUST-30008,alexandra.melton162@yahoo.com,Alexandra,Melton,(770) 557-6654,24559,CA,no,03-Mar-2021,Bronze
+CUST-30154,mary.jones707@icloud.com,Mary,Jones,(564) 209-9985,22732-3096,tx,Opted Out,11-Feb-2024,Gold
+CUST-30313,tiffany.alexander875@gmail.com,Tiffany,Alexander,490.283.6126,6979,NJ,,06-Jul-2025,Gold
+CUST-30081,james.gonzalez691@icloud.com,James,Gonzalez,+1 790 591 7929,63579,New York,Opted In,13-May-2025,Silver
+CUST-30306,brooke.burch550@gmail.com,Brooke,Burch,+1 348 898 9074,2615,New Jersey,Opted In,02-Nov-2025,Silver
+CUST-30071,mary.tapia938@outlook.com,Mary,Tapia,631.679.9982,22903,pa,yes,18-Nov-2024,None
+CUST-30236,linda.wise214@yahoo.com,Linda,Wise,3476066361,59277-6100,pa,granted,03-Feb-2026,None
+CUST-30040,dennis.brown523@outlook.com,Dennis,Brown,6203721849,53251,NY,yes,11-Dec-2024,Silver
+CUST-30117,john.silva230@yahoo.com,John,Silva,4065581442,04930,nj,Opted In,04-Sep-2024,Gold
+CUST-30017,jose.thompson508@icloud.com,Jose,Thompson,7527682950,42936,tx,Opted Out,16-May-2024,Silver
+CUST-30129,mary.gonzalez442@outlook.com,Mary,Gonzalez,364-569-2401,93845,PA,denied,02-Jan-2026,Gold
+CUST-30343,robert.sullivan78@proton.me,Robert,Sullivan,+1 925 497 9675,18845,tx,denied,22-Aug-2021,Gold
+CUST-30121,lauren.pacheco367@gmail.com,Lauren,Pacheco,+1 395 349 8489,53891-1879,TX,granted,01-Jan-2021,None
+CUST-30295,sean.small739@outlook.com,Sean,Small,373.279.4479,34390,NY,Opted In,29-Nov-2023,Silver
+CUST-30170,betty.rios121@yahoo.com,Betty,Rios,+1 820 354 7863,83500,IL,,29-Mar-2026,Silver
+CUST-30335,patrick.reyes204@proton.me,Patrick,Reyes,377.266.9879,50359-3197,CA,granted,11-Apr-2022,None
+CUST-30407,scott.flores26@yahoo.com,Scott,Flores,+1 663 574 6242,80410,ca,Opted In,05-Aug-2025,Silver
+CUST-30067,shane.cruz543@yahoo.com,Shane,Cruz,695.767.9532,5286,MA,granted,14-Aug-2024,None
+CUST-30274,katrina.reyes91@outlook.com,Katrina,Reyes,372-212-1264,5705,NJ,yes,07-Jan-2021,Silver
+CUST-30092,michael.byrd848@proton.me,Michael,Byrd,490-644-3530,29732,il,Opted In,19-Jan-2022,Gold
+CUST-30181,dwayne.wells549@yahoo.com,Dwayne,Wells,5747785449,01406,CT,granted,01-Sep-2021,Bronze
+CUST-30317,megan.turner584@proton.me,Megan,Turner,(233) 451-3569,60297,California,denied,15-Aug-2024,Silver
+CUST-30202,william.larson283@yahoo.com,William,Larson,357-684-2723,80319,California,yes,03-Sep-2023,Gold
+CUST-30188,sonya.callahan988@icloud.com,Sonya,Callahan,2464882147,64640,NY,Opted In,18-Jan-2023,None
+CUST-30015,rachael.booth635@yahoo.com,Rachael,Booth,+1 285 767 4402,12578,Texas,yes,06-Jul-2024,Gold
+CUST-30116,gregory.williams623@icloud.com,Gregory,Williams,825-792-2752,97072,TX,yes,09-Jan-2021,None
+CUST-30398,garrett.barrett815@proton.me,Garrett,Barrett,+1 660 307 8334,89544,New York,yes,31-May-2026,Gold
+CUST-30406,jeffrey.warren56@yahoo.com,Jeffrey,Warren,202.253.5947,89676,TX,granted,04-Mar-2026,Silver
+CUST-30076,andrea.cobb550@gmail.com,Andrea,Cobb,770.390.5554,97758,Texas,granted,25-Dec-2024,Gold
+CUST-30344,chris.orozco819@gmail.com,Chris,Orozco,8112542073,6252,CT,granted,03-Feb-2024,None
+CUST-30393,jennifer.turner483@yahoo.com,Jennifer,Turner,301.911.6979,4239,nj,granted,24-Nov-2025,Bronze
+CUST-30096,karen.alvarado71@icloud.com,Karen,Alvarado,(481) 594-1173,31828,il,denied,15-Aug-2023,Gold
+CUST-30111,amber.lee546@proton.me,Amber,Lee,4247786204,01203,CT,yes,13-Dec-2023,Gold
+CUST-30160,angela.raymond960@outlook.com,Angela,Raymond,913-835-1990,98487,PA,Opted Out,15-Oct-2025,Bronze
+CUST-30145,kayla.anderson236@outlook.com,Kayla,Anderson,+1 336 838 5010,55687,IL,yes,19-Apr-2024,Bronze
+CUST-30155,jonathan.james933@yahoo.com,Jonathan,James,583-909-4156,11563,il,yes,08-Jan-2023,Silver
+CUST-30167,wanda.moore507@proton.me,Wanda,Moore,+1 977 931 8879,39921,IL,,20-Feb-2023,None
+CUST-30329,michael.rojas928@gmail.com,Michael,Rojas,4377957440,01758,CT,denied,25-Mar-2022,Bronze
+CUST-30162,kelsey.thomas272@outlook.com,Kelsey,Thomas,458.563.5618,9302,NJ,yes,14-Nov-2022,None
+CUST-30415,jon.williams660@yahoo.com,Jon,Williams,(577) 720-3423,6401,ct,yes,14-Aug-2024,Silver
+CUST-30104,sara.warren501@outlook.com,Sara,Warren,844.819.9196,2253,New Jersey,Opted In,19-Aug-2026,Bronze
+CUST-30114,,Marie,Walker,+1 270 601 2297,8893,New Jersey,denied,24-Jan-2023,Gold
+CUST-30016,kelli.williams920@icloud.com,Kelli,Williams,+1 778 699 7085,50713,ca,,14-Feb-2022,Silver
+CUST-30029,angela.bailey497@yahoo.com,Angela,Bailey,205.268.2502,75084,Pennsylvania,Opted In,17-Jul-2024,Gold
+CUST-30049,erin.sparks174@yahoo.com,Erin,Sparks,(779) 510-4763,09300-9557,New Jersey,denied,25-Apr-2026,Silver
+CUST-30126,jennifer.brown532@proton.me,Jennifer,Brown,415-459-9020,20525,ca,denied,05-Nov-2024,Silver
+CUST-30140,brian.brown329@outlook.com,Brian,Brown,4556156510,78929,California,granted,27-Apr-2026,None
+CUST-30158,brianna.barnes697@outlook.com,Brianna,Barnes,+1 365 910 7261,61758,Texas,yes,16-Feb-2024,None
+CUST-30237,jennifer.mitchell605@icloud.com,Jennifer,Mitchell,(812) 889-1239,54328-8656,Illinois,yes,23-Sep-2022,Silver
+CUST-30043,cassandra.johnson449@proton.me,Cassandra,Johnson,5039555045,97865,NY,Opted In,30-Apr-2021,Gold
+CUST-30409,brandon.roberts446@proton.me,Brandon,Roberts,2189344125,38980-5736,ca,granted,21-Aug-2024,Gold
+CUST-30149,robert.jones357@gmail.com,Robert,Jones,(880) 364-2351,22722,il,Opted Out,25-Sep-2022,Bronze
+CUST-30384,susan.garcia49@outlook.com,Susan,Garcia,+1 344 921 3252,58320,New York,yes,25-Jul-2022,Gold
+CUST-30132,david.jensen387@yahoo.com,David,Jensen,(844) 767-7683,77889,California,granted,04-Aug-2022,Bronze
+CUST-30369,sonya.peters695@icloud.com,Sonya,Peters,222-810-3522,01367,nj,Opted Out,06-May-2021,None
+CUST-30122,heather.gray672@gmial.com,Heather,Gray,+1 269 935 1694,43783,tx,no,25-Jul-2024,Gold
+CUST-30115,,Sarah,Wade,5669812139,93806,pa,granted,14-Jun-2026,None
+CUST-30325,joshua.hanna565@yahoo.com,Joshua,Hanna,707-351-8499,4422,ma,no,06-Feb-2024,Bronze
+CUST-30283,brian.fuentes722@outlook.com,Brian,Fuentes,6392967878,69561,Pennsylvania,,21-Jul-2024,Silver
+CUST-30173,joseph.anderson902@proton.me,Joseph,Anderson,224.541.3952,06937,MA,Opted Out,03-Nov-2025,None
+CUST-30165,,Lauren,Chen,+1 439 615 6403,1866,New Jersey,no,13-Jul-2023,Silver
+CUST-30137,dennis.rivera636@outlook.com,Dennis,Rivera,650-718-3154,01669,Massachusetts,no,22-Oct-2023,Silver
+CUST-30055,cassandra.jones275@proton.me,Cassandra,Jones,395-468-4340,04376,CT,Opted In,19-Sep-2025,None
+CUST-30298,harold.daniel576@icloud.com,Harold,Daniel,950.774.3288,07780,ct,Opted Out,21-Aug-2022,None
+CUST-30426,willie.padilla625@icloud.com,Willie,Padilla,7972254997,83119,ny,denied,07-Dec-2023,Bronze
+CUST-30310,,Courtney,Grant,(448) 273-3734,8604,ct,no,07-Mar-2023,None
+CUST-30359,edwin.washington622@icloud.com,Edwin,Washington,269-739-9763,06681,ct,granted,31-Mar-2021,None
+CUST-30098,michael.knapp630@outlook.com,Michael,Knapp,760.362.4796,05354,ma,Opted Out,01-Jan-2024,Gold
+CUST-30041,alexis.reed162@outlook.com,Alexis,Reed,947-224-3197,43935-7349,PA,Opted In,05-Jan-2025,Silver
+CUST-30349,adam.murray835@outlook.com,Adam,Murray,314.718.2437,9445,MA,Opted In,23-Jan-2021,None
+CUST-30191,robert.smith470@outlook.com,Robert,Smith,7715062341,39835,Texas,yes,01-Oct-2023,None
+CUST-30348,ronald.kelley26@icloud.com,Ronald,Kelley,8263937621,17295,Pennsylvania,Opted In,03-Jun-2025,Bronze
+CUST-30291,taylor.garcia973@icloud.com,Taylor,Garcia,(781) 462-5153,63113,Texas,yes,16-Aug-2026,Silver
+CUST-30087,yvonne.foster156@outlook.com,Yvonne,Foster,6972641377,07132-3619,CT,Opted Out,08-Feb-2026,None
+CUST-30030,michael.mcpherson352@proton.me,Michael,Mcpherson,(495) 408-5303,12935,California,no,13-Sep-2021,Silver
+CUST-30286,kerri.sanchez647@outlook.com,Kerri,Sanchez,(715) 969-1910,28276,Texas,no,24-Sep-2023,Bronze
+CUST-30079,jeremy.villa413@outlook.com,Jeremy,Villa,(494) 821-5711,6897,ct,granted,17-May-2021,Bronze
+CUST-30052,katelyn.porter952@icloud.com,Katelyn,Porter,+1 936 908 1130,2551,nj,Opted In,06-Oct-2022,None
+CUST-30199,ashley.walker493@proton.me,Ashley,Walker,(577) 609-8525,99636,ca,no,21-Oct-2022,Silver
+CUST-30351,shelly.brown252@outlook.com,Shelly,Brown,+1 825 501 7294,01979,Connecticut,yes,03-Sep-2025,None
+CUST-30177,sheri.rojas3@proton.me,Sheri,Rojas,+1 617 599 6862,14599,NY,denied,06-Aug-2024,None
+CUST-30226,michael.moyer44@yahoo.com,Michael,Moyer,+1 611 508 4544,6869,ct,yes,23-Sep-2026,Gold
+CUST-30200,felicia.rodriguez338@icloud.com,Felicia,Rodriguez,3335451876,12660,tx,denied,30-Jul-2025,Silver
+CUST-30012,john.king104@yahoo.com,John,King,+1 779 360 1210,18076,tx,,26-Jul-2026,Gold
+CUST-30281,kyle.jacobs17@proton.me,Kyle,Jacobs,606-491-4299,61677,CA,granted,26-Nov-2025,None
+CUST-30282,susan.washington101@yahoo.com,Susan,Washington,+1 487 692 6646,11844,New York,yes,22-Aug-2024,None
+CUST-30381,laura.rasmussen152@proton.me,Laura,Rasmussen,+1 214 219 3190,06067,NJ,denied,16-Feb-2024,None
+CUST-30275,eddie.wright463@gmail.com,Eddie,Wright,9748424133,4343,Connecticut,no,18-Nov-2021,Bronze
+CUST-30352,michael.garcia518@icloud.com,Michael,Garcia,859.236.9450,56651-5890,il,Opted In,29-Sep-2024,None
+CUST-30229,phillip.arroyo397@outlook.com,Phillip,Arroyo,628-665-1692,5789,New Jersey,,29-Dec-2022,Silver
+CUST-30187,stephen.flores732@yahoo.com,Stephen,Flores,9317887217,2532,Connecticut,Opted In,03-Jul-2022,None
+CUST-30201,evan.turner564@outlook.com,Evan,Turner,5757771437,16153-2143,New York,Opted Out,06-Aug-2025,None
+CUST-30085,keith.harris474@yahoo.com,Keith,Harris,429-534-6807,56740-5249,California,no,22-Dec-2024,Gold
+CUST-30166,john.garza416@yahoo.com,John,Garza,+1 702 706 2425,53038,tx,no,11-Jun-2024,Gold
+CUST-30417,stephanie.sandoval208@gmial.com,Stephanie,Sandoval,9608585387,62123,ca,granted,28-Mar-2025,Gold
+CUST-30136,kenneth.washington900@outlook.com,Kenneth,Washington,5816601985,05351,NJ,denied,12-Sep-2023,Gold
+CUST-30151,jesse.hardy334@outlook.com,Jesse,Hardy,302.750.7127,65122,Texas,granted,30-Jun-2023,Bronze
+CUST-30218,tracey.griffin885@proton.me,Tracey,Griffin,216-930-5732,73646,ny,yes,29-Jan-2021,Silver
+CUST-30341,dennis.weber175@yahoo.com,Dennis,Weber,587.377.4533,97736,ca,no,25-Feb-2023,Bronze
+CUST-30198,michael.powell983@outlook.com,Michael,Powell,5038125530,68764,CA,no,30-Dec-2025,Gold
+CUST-30235,jamie.ortega737@proton.me,Jamie,Ortega,214-216-8244,01797,NJ,denied,09-Aug-2021,None
+CUST-30059,,Shelly,Holland,217.517.7704,2064,CT,denied,29-Jul-2026,None
+CUST-30330,jenny.walters687@proton.me,Jenny,Walters,+1 877 893 3416,10271-7689,tx,Opted In,14-Nov-2025,None
+CUST-30182,kyle.kennedy99@gmail.com,Kyle,Kennedy,(779) 383-8774,30578,pa,Opted In,10-Apr-2025,Gold
+CUST-30228,virginia.moore806@proton.me,Virginia,Moore,+1 789 324 4231,17214,Illinois,granted,10-Oct-2026,None
+CUST-30420,robert.nelson229@outlook.com,Robert,Nelson,9017416696,84884,IL,granted,14-Jan-2023,Bronze
+CUST-30194,ashley.davis182@yahoo.com,Ashley,Davis,9056596109,01777,New Jersey,no,18-Aug-2025,None
+CUST-30142,alice.mcneil658@yahoo.com,Alice,Mcneil,814-620-1165,50550,New York,granted,05-Mar-2021,None
+CUST-30302,sonya.hudson396@outlook.com,Sonya,Hudson,6808624512,12411,ny,no,20-Apr-2022,Gold
+CUST-30320,brad.morris724@yahoo.com,Brad,Morris,793-564-9833,08066,MA,yes,01-Aug-2026,Silver
+CUST-30135,christine.alvarado242@outlook.com,Christine,Alvarado,893-473-6616,4031,ct,,06-Dec-2022,Silver
+CUST-30053,kristen.young503@proton.me,Kristen,Young,+1 972 784 8327,34450,New York,granted,13-Jun-2026,Gold
+CUST-30333,kevin.elliott739@icloud.com,Kevin,Elliott,884-460-8858,6714,Connecticut,Opted In,01-Nov-2024,Silver
+CUST-30389,russell.lopez280@proton.me,Russell,Lopez,599-202-5773,49560,TX,yes,02-Jun-2026,Silver
+CUST-30380,robert.carey153@yahoo.com,Robert,Carey,(923) 642-3395,21366,NY,Opted In,05-Apr-2025,Gold

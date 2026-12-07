@@ -1,0 +1,116 @@
+[
+  {
+    "source_column": "Customer ID",
+    "target_field": "source_ids",
+    "confidence": "high",
+    "reason": "Every row has a unique code like CUST-30308 or CUST-30193, which is the customer's record ID in their own system, so it is kept for traceability (not used as the platform's profile ID).",
+    "value_issues": [
+      "Keep the original CUST- prefix exactly as given, and tag it with this source system's name"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "column": "E-mail",
+    "source_column": "E-mail",
+    "target_field": "email",
+    "confidence": "high",
+    "reason": "Values look like robert.jones357@gmail.com and adam.lee240@gmail.com, which are email addresses, and this is the only email column.",
+    "value_issues": [
+      "About 6% of rows are blank, so those people cannot be matched by email",
+      "A few addresses appear on more than one row, so these may be duplicate people to merge",
+      "Convert all addresses to lowercase and trim spaces"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "First Name",
+    "target_field": "first_name",
+    "confidence": "high",
+    "reason": "Values are single given names like Gary and Melissa.",
+    "value_issues": [
+      "Trim spaces and apply title case"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Last Name",
+    "target_field": "last_name",
+    "confidence": "high",
+    "reason": "Values are family names like Gardner and Guerra.",
+    "value_issues": [
+      "Trim spaces and apply title case"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Mobile #",
+    "target_field": "phone",
+    "confidence": "high",
+    "reason": "Values are phone numbers written many ways, such as (233) 451-3569, 825-792-2752 and +1 214 219 3190.",
+    "value_issues": [
+      "Formats are mixed (dots, dashes, brackets, spaces, with or without +1), so all must be converted to the +1XXXXXXXXXX style",
+      "Numbers without a country code are assumed to be US; confirm with the customer",
+      "A couple of numbers appear on more than one row, which may indicate duplicate people",
+      "Some numbers may not be valid US numbers (e.g. 255.797.1915) and should be checked after conversion"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Zip/Postal",
+    "target_field": "postal_code",
+    "confidence": "high",
+    "reason": "Values are 5-digit US ZIP codes like 04315 and 07552, with a few longer ones like 34110-1966.",
+    "value_issues": [
+      "Some ZIPs have lost their leading zero (7758 and 5789 should be 07758 and 05789); pad to 5 digits and store as text",
+      "Some values include the 4-digit extension (34110-1966); keep only the first 5 digits",
+      "Check any value that is still not 5 digits after fixing"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "State/Province",
+    "target_field": "state",
+    "confidence": "high",
+    "reason": "Values are US states, written as codes like MA and IL or full names like Pennsylvania and Connecticut.",
+    "value_issues": [
+      "Mixed formats: convert full names (Pennsylvania, Connecticut) to 2-letter codes",
+      "Some codes are lowercase (nj, il, ct); change to uppercase",
+      "The column name mentions Province, so check for any non-US values after conversion"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Marketing Consent",
+    "target_field": "marketing_opt_in",
+    "confidence": "high",
+    "reason": "Values like Opted In, granted, yes, Opted Out, denied and no are all ways of saying whether the person agreed to marketing.",
+    "value_issues": [
+      "Six different wordings must be mapped: yes, granted and Opted In become true; no, denied and Opted Out become false",
+      "About 6% of rows are blank; do not assume consent, leave them unset or treat as false until the customer confirms",
+      "This is consent data, so mapping errors have compliance risk and should be reviewed"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Signup Date",
+    "target_field": "created_at",
+    "confidence": "medium",
+    "reason": "Every value is a date like 07-Feb-2022 or 10-Apr-2025, which fits when the person was first created, though it may be the signup date rather than the true first record date.",
+    "value_issues": [
+      "Dates are written as day-month name-year and must be converted to a standard date and time",
+      "No time or time zone is given; one must be assumed (e.g. midnight UTC)",
+      "Some dates, such as 14-Jun-2026 and 16-Aug-2026, may be in the future and should be checked against today's date"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Loyalty Tier",
+    "target_field": "loyalty_tier",
+    "confidence": "high",
+    "reason": "Values are Gold, Silver and Bronze, plus None, which matches the client's loyalty tier field.",
+    "value_issues": [
+      "The value None means no tier; leave it blank instead of loading the word None"
+    ],
+    "suggested_custom_field": null
+  }
+]

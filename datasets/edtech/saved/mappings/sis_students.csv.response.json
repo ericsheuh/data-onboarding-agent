@@ -1,0 +1,130 @@
+[
+  {
+    "source_column": "StudentID",
+    "target_field": "source_ids",
+    "confidence": "high",
+    "reason": "Every row has a different ID like S10024 or S10256, which is the school system's own record number, so it is kept for traceability and not used as the platform's person ID.",
+    "value_issues": ["Keep the source system name with the ID so it can be traced back"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Stu_First",
+    "target_field": "first_name",
+    "confidence": "high",
+    "reason": "Values are first names such as Nathan and Katelyn, and the column name says student first name.",
+    "value_issues": ["Trim spaces and convert to title case"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Stu_Last",
+    "target_field": "last_name",
+    "confidence": "high",
+    "reason": "Values are surnames such as Thomas and Whitney, and the column name says student last name.",
+    "value_issues": ["Trim spaces and convert to title case"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Birthdate",
+    "target_field": "birth_date",
+    "confidence": "high",
+    "reason": "Every value is a date like 04/17/2009 or 08/28/2013, and the years fit school-age children.",
+    "value_issues": [
+      "Convert from MM/DD/YYYY to YYYY-MM-DD (the samples show month first, but confirm that no rows use day first)",
+      "Sensitive data about minors: handle according to the customer's privacy rules"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Grade_Lvl",
+    "target_field": "grade_level",
+    "confidence": "high",
+    "reason": "Values are school grades written in several styles, such as 7th, 2 and Grade 12, which matches the student grade field.",
+    "value_issues": [
+      "Mixed styles (7th, 2, Grade 12, Grade 2) need to be standardized to one form such as K-12",
+      "There are about 33 different spellings, so check for kindergarten (K) or other unusual entries"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "School_Name",
+    "target_field": "school",
+    "confidence": "high",
+    "reason": "Only three values appear, Jefferson High, Roosevelt Middle and Lincoln Elementary, which are the schools students attend.",
+    "value_issues": [],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Student_Email",
+    "target_field": "email",
+    "confidence": "medium",
+    "reason": "Values like brian.powell508@lincolnusd.org are the student's own school email, so it fits the person's main email, but Guardian_Email also competes for email-type fields.",
+    "value_issues": [
+      "About 9% are blank, so those students will have no match key",
+      "Roughly 1% of filled values do not look like a valid email",
+      "Some addresses are repeated across rows, so check for duplicate students",
+      "Convert to lowercase"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Guardian_Phone",
+    "target_field": "phone",
+    "confidence": "medium",
+    "reason": "Values are phone numbers like 9316272780 or (702) 613-6701, and it is the only phone column, but it belongs to the guardian and not the student.",
+    "value_issues": [
+      "Numbers are written in many styles (digits only, brackets, dots, +1 with spaces) and need to be converted to +1XXXXXXXXXX",
+      "About 20% do not look like standard phone numbers and need checking",
+      "This is the guardian's number, so confirm with the customer that it should sit on the student's profile",
+      "Some numbers are shared by siblings, so do not use it to merge people"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Guardian_Email",
+    "target_field": "alternate_emails",
+    "confidence": "low",
+    "reason": "Every value is an email like keith.walker312@yahoo.com, but it is the parent or guardian's address and not the student's, so putting it in other emails for the student is a guess.",
+    "value_issues": [
+      "Many guardians appear on several rows (about 200 different addresses for 312 students), so using it as a match key could wrongly merge siblings",
+      "Convert to lowercase",
+      "Needs a human decision: store as an alternate email or as a separate guardian email custom field"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Enroll_Status",
+    "target_field": "lifecycle_status",
+    "confidence": "medium",
+    "reason": "Values like Enrolled, Withdrawn and Pre-Reg describe where a student is in their time at the school, which matches lead, active or churned, but some values are single letters.",
+    "value_issues": [
+      "Suggested mapping: E, Active, Enrolled = active; W, Withdrawn = churned; Pre-Reg, Pending = lead",
+      "The codes E and W are ambiguous and should be confirmed with the customer",
+      "Pending could mean something other than a new applicant, so confirm it"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Entry_Date",
+    "target_field": "created_at",
+    "confidence": "low",
+    "reason": "Every value is a date like 2018-06-10 or 2024-06-29 for when a student entered the school, which is close to but not the same as when the record was created.",
+    "value_issues": [
+      "Dates have no time of day, so one needs to be added to make a full UTC timestamp",
+      "Some dates, such as 2026-04-03, may be in the future (for example pre-registered students) and could fail the not-in-the-future rule",
+      "Confirm with the customer that entry date is acceptable as the creation date"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Comms_Consent",
+    "target_field": "marketing_opt_in",
+    "confidence": "high",
+    "reason": "The column holds only Y or N and its name says consent for communications, which matches the marketing opt-in yes/no field.",
+    "value_issues": [
+      "Convert Y to true and N to false",
+      "About 7% are blank, so do not assume consent; treat blanks as false or unknown",
+      "Confirm who gave the consent (student or guardian), since these are minors"
+    ],
+    "suggested_custom_field": null
+  }
+]

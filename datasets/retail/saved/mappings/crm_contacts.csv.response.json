@@ -1,0 +1,139 @@
+[
+  {
+    "source_column": "Contact_ID",
+    "target_field": "source_ids",
+    "confidence": "high",
+    "reason": "Every row has a unique code like C-10112 or C-10213, which is the customer's own record number, so it is kept for traceability rather than used as the platform's person ID.",
+    "value_issues": ["Must not be used as profile_id; the platform assigns that after duplicates are merged"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "First",
+    "target_field": "first_name",
+    "confidence": "high",
+    "reason": "Holds first names such as Candace or Benjamin, and the file has a separate last-name column.",
+    "value_issues": ["Trim spaces and apply title case"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Last",
+    "target_field": "last_name",
+    "confidence": "high",
+    "reason": "Holds family names such as Lucas or Gutierrez, next to a separate first-name column.",
+    "value_issues": ["Trim spaces and apply title case"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Email_Address",
+    "target_field": "email",
+    "confidence": "high",
+    "reason": "Values look like email addresses, for example lindsey.lee117@gmail.com, and this is the only email column in the file.",
+    "value_issues": [
+      "About 16% of rows are blank, so those people cannot be matched by email",
+      "About 1% of filled values do not look like valid emails and need review or removal",
+      "Some addresses appear on more than one row, which may mean duplicate people to merge",
+      "Convert to lowercase"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Mobile",
+    "target_field": "phone",
+    "confidence": "high",
+    "reason": "Every value is a US-style phone number, such as (362) 461-2685 or 1-814-531-9005.",
+    "value_issues": [
+      "Mixed formats: plain digits, parentheses, dashes, leading 1",
+      "Convert all to +1 followed by 10 digits, assuming US numbers",
+      "A few numbers are shared by more than one row, possible duplicates"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "DOB",
+    "target_field": "birth_date",
+    "confidence": "high",
+    "reason": "Every value is a full date like 06/30/1977 or 11/25/1997, which fits a date of birth.",
+    "value_issues": [
+      "Sensitive personal data, handle accordingly",
+      "Dates are month/day/year (06/30/1977 can only be read that way); convert to YYYY-MM-DD",
+      "Check for implausible birth years after conversion"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "City",
+    "target_field": "city",
+    "confidence": "high",
+    "reason": "Holds place names such as Joneston or Susanmouth, next to a state column.",
+    "value_issues": ["Apply title case", "Trim spaces"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "State",
+    "target_field": "state",
+    "confidence": "high",
+    "reason": "Values are US states, but written inconsistently, like nj, IL and FL alongside full names like Texas and Florida.",
+    "value_issues": [
+      "Mixed lowercase, uppercase and full state names",
+      "Convert everything to 2-letter uppercase codes (Texas to TX, Florida to FL)",
+      "About 30 different values were found, so check for misspellings or non-state entries"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Field_7",
+    "target_field": "postal_code",
+    "confidence": "medium",
+    "reason": "Every value is a 5-digit number like 03112 or 70332, which is what US ZIP codes look like, but the column name says nothing about it.",
+    "value_issues": [
+      "Keep as text so leading zeros are preserved (e.g. 03112, 08041)",
+      "Confirm with the customer that this column is ZIP code"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Status",
+    "target_field": "lifecycle_status",
+    "confidence": "medium",
+    "reason": "Only 5 values (Lead, Active, Former, A, 1) that describe where a person is in their relationship, but A and 1 are unclear codes.",
+    "value_issues": [
+      "Lead maps to lead, Active to active, Former to churned",
+      "A is probably active but needs confirmation",
+      "1 is ambiguous (could mean active or lead) and needs confirmation from the customer",
+      "Do not guess on unclear codes; hold those rows for review"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Opt_In",
+    "target_field": "marketing_opt_in",
+    "confidence": "high",
+    "reason": "Yes/no style answers written many ways, like yes, N, 1, 0 and TRUE, which fits marketing consent.",
+    "value_issues": [
+      "Convert yes/Y/TRUE/1 to true and no/N/FALSE/0 to false",
+      "About 5% are blank; do not assume consent, treat as false until confirmed",
+      "Consent data, so confirm that the customer's 1/0 means opted in/out"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Created",
+    "target_field": "created_at",
+    "confidence": "high",
+    "reason": "Every value is a date and time like 06/06/2023 07:15 showing when the record was first made.",
+    "value_issues": [
+      "Dates are month/day/year (e.g. 06/15/2024); convert to ISO 8601",
+      "No time zone given; confirm the customer's time zone before converting to UTC",
+      "Check that no dates fall in the future"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Last_Modified",
+    "target_field": "ignore",
+    "confidence": "high",
+    "reason": "Date and time of the last edit, like 01/21/2026 05:31, which is an internal record timestamp and not when the person was created (that is the Created column).",
+    "value_issues": [],
+    "suggested_custom_field": null
+  }
+]

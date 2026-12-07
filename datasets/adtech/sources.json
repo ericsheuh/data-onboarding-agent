@@ -1,0 +1,18 @@
+{
+  "name": "Ad tech: advertiser audience (sample)",
+  "description": "Northwind Outdoor: CRM audience list, online conversions with hashed emails, and in-store sales.",
+  "files": [
+    {
+      "file": "crm_audience.csv",
+      "role": "people"
+    },
+    {
+      "file": "conversions.csv",
+      "role": "events"
+    },
+    {
+      "file": "store_sales.csv",
+      "role": "events"
+    }
+  ]
+}

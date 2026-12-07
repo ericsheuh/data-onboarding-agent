@@ -1,0 +1,14 @@
+```json
+[
+  {"pair_id":"PAIR-001","decision":"merge","confidence":"high","reason":"Same last name, birth date, phone and address; Kate is short for Katherine, and one record simply has no email."},
+  {"pair_id":"PAIR-002","decision":"merge","confidence":"high","reason":"Same last name, birth date, phone and address; Bob is short for Robert, and one record simply has no email."},
+  {"pair_id":"PAIR-004","decision":"merge","confidence":"high","reason":"Same last name, birth date, phone and address; Bill is short for William, and one record simply has no email."},
+  {"pair_id":"PAIR-005","decision":"merge","confidence":"high","reason":"Same last name, birth date, phone and address; Chris is short for Christopher, and the two different emails could both be his."},
+  {"pair_id":"PAIR-006","decision":"merge","confidence":"high","reason":"Same last name, birth date, phone and address; Mike is short for Michael, and the two different emails could both be his."},
+  {"pair_id":"PAIR-007","decision":"merge","confidence":"high","reason":"Same last name, birth date, phone and address; Jon is short for Jonathan, and one record simply has no email."},
+  {"pair_id":"PAIR-011","decision":"merge","confidence":"high","reason":"Same last name, birth date, phone and address; Dan is short for Daniel, and the two different emails could both be his."},
+  {"pair_id":"PAIR-013","decision":"merge","confidence":"high","reason":"Same last name, birth date, phone and address; Peggy is a common nickname for Margaret, and the two different emails could both be hers."},
+  {"pair_id":"PAIR-014","decision":"merge","confidence":"high","reason":"Same last name, birth date, phone and address; Liz is short for Elizabeth, and one record simply has no email."},
+  {"pair_id":"PAIR-015","decision":"merge","confidence":"high","reason":"Same last name, birth date, phone and address; Jen is short for Jennifer, and the two different emails could both be hers."}
+]
+```

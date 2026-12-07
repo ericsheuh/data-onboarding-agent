@@ -1,0 +1,22 @@
+source_file,source_column,target_field
+crm_audience.csv,Customer ID,source_ids
+crm_audience.csv,E-mail,email
+crm_audience.csv,First Name,first_name
+crm_audience.csv,Last Name,last_name
+crm_audience.csv,Mobile #,phone
+crm_audience.csv,Zip/Postal,postal_code
+crm_audience.csv,State/Province,state
+crm_audience.csv,Marketing Consent,marketing_opt_in
+crm_audience.csv,Signup Date,created_at
+crm_audience.csv,Loyalty Tier,loyalty_tier
+conversions.csv,conversion_id,event_id
+conversions.csv,hashed_email,email_sha256
+conversions.csv,event_name,event_type
+conversions.csv,event_time,event_timestamp
+conversions.csv,value,revenue
+conversions.csv,device,device
+store_sales.csv,receipt_no,event_id
+store_sales.csv,customer_phone,phone
+store_sales.csv,store,ignore
+store_sales.csv,total,revenue
+store_sales.csv,sold_at,event_timestamp

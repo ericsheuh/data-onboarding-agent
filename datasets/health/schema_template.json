@@ -1,0 +1,16 @@
+{
+  "fields": [
+    {
+      "name": "plan_type",
+      "table": "profiles",
+      "type": "text",
+      "description": "Insurance plan"
+    },
+    {
+      "name": "copay_amount",
+      "table": "events",
+      "type": "number",
+      "description": "Patient copay for the visit"
+    }
+  ]
+}

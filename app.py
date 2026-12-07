@@ -21,6 +21,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+import paths
 import readiness
 import review_store
 import json
@@ -60,7 +61,6 @@ except Exception:
 LIVE_PASSCODE = LIVE_PASSCODE or os.environ.get("LIVE_PASSCODE", "")
 
 FULL_RUN = [
-    ("Generate sample customer files", "generate_data.py", False),
     ("Map columns to the target schema (Claude)", "mapper.py", True),
     ("Clean values and check quality", "checks.py", False),
     ("Match duplicates and link events (Claude)", "match.py", True),
@@ -92,9 +92,64 @@ def run_steps(steps, live):
 
 
 def outputs_exist():
-    needed = ["mappings/proposed_mapping.csv", "matched/profiles.csv", "matched/events.csv",
-              "matched/pair_decisions.csv", "staged/events_held_back.csv"]
-    return all((ROOT / p).exists() for p in needed)
+    needed = [("mappings", "proposed_mapping.csv"), ("matched", "profiles.csv"), ("matched", "events.csv"),
+              ("matched", "pair_decisions.csv"), ("staged", "events_held_back.csv")]
+    return all((paths.out(sub) / f).exists() for sub, f in needed)
+
+
+def has_saved_answers():
+    """Saved AI mapping answers exist for every file, so Saved mode can run."""
+    return bool(paths.sources()) and all(
+        (paths.out("mappings") / f"{s['file']}.response.json").exists() for s in paths.sources())
+
+
+def render_data_sources():
+    """Load a sample dataset into a new client, or upload this client's own files."""
+    st.subheader("Start from a sample dataset")
+    st.caption("Each sample is a different industry's messy data, with planted problems and an answer key, "
+               "so the Scorecard can show how the agent did.")
+    samples = paths.list_datasets()
+    if samples:
+        names = {f"{n}: {d}": k for k, n, d in samples}
+        c1, c2 = st.columns([3, 2])
+        choice = c1.selectbox("Sample dataset", list(names))
+        new_client = c2.text_input("New client name", value=choice.split(":")[0].replace(" (sample)", "") + " demo")
+        if st.button("Load sample into this new client", type="primary") and new_client.strip():
+            paths.create_client_from_dataset(new_client.strip(), names[choice])
+            if not has_saved_answers() and not live:
+                st.warning("This sample has no saved AI answers yet. Run it once in Live mode to create them.")
+            elif run_steps(FULL_RUN, live):
+                st.rerun()
+
+    st.subheader(f"Files for {schema.active_client()}")
+    srcs = paths.sources()
+    if not srcs:
+        st.info("No files yet. Upload CSV exports below.")
+    for s in srcs:
+        f = paths.files_dir() / s["file"]
+        n = len(pd.read_csv(f, dtype=str)) if f.exists() else 0
+        x, y = st.columns([5, 1])
+        x.markdown(f"**{s['file']}** · {s['role']} · {n:,} rows")
+        if (paths.client_root() / "sources.json").exists() and y.button("Remove", key=f"rmfile_{s['file']}"):
+            paths.remove_file(s["file"])
+            st.rerun()
+
+    with st.expander("Upload files for this client"):
+        st.caption("CSV exports from any system. Say what each file holds: **people** (one row per person, "
+                   "like contacts, students or patients) or **events** (one row per action, like orders, "
+                   "logins or appointments). Uploads are saved only for this client. Don't upload real "
+                   "customer data to a public demo.")
+        uploads = st.file_uploader("CSV files", type=["csv"], accept_multiple_files=True)
+        roles = {}
+        for up in uploads or []:
+            roles[up.name] = st.radio(f"{up.name} holds", ["people", "events"], horizontal=True, key=f"role_{up.name}")
+        if uploads and st.button("Add files"):
+            if not (paths.client_root() / "sources.json").exists():
+                (paths.client_root() / "sources.json").write_text('{"files": []}')
+            for up in uploads:
+                paths.add_file(up.name, up.getvalue(), roles[up.name])
+            st.success("Files added. Run the full pipeline in Live mode to map them (needs an API key).")
+            st.rerun()
 
 
 # ---------------------------------------------------------------------------
@@ -132,13 +187,12 @@ with st.sidebar:
     if pick == NEW:
         new_name = st.text_input("New client name", placeholder="e.g. Acme Retail")
         if st.button("Create client", **WIDE) and new_name.strip():
-            schema.set_active_client(new_name.strip())
-            if run_steps(APPLY_REVIEWS, live):
-                st.rerun()
-    elif pick != current:
-        schema.set_active_client(pick)
-        if run_steps(APPLY_REVIEWS, live):
+            schema.set_active_client(schema.clean_client_name(new_name))
+            (paths.client_root() / "sources.json").write_text('{"files": []}')
             st.rerun()
+    elif pick != current:
+        schema.set_active_client(pick)  # each client keeps its own files and results
+        st.rerun()
     if st.button("▶ Run full pipeline", type="primary", **WIDE):
         if run_steps(FULL_RUN, live):
             st.rerun()
@@ -175,19 +229,26 @@ label = lambda f: f"{f} (custom field)" if f in CUSTOM_NAMES else FIELD_LABELS.g
 #   applied  = decided and already reflected in the data
 # ---------------------------------------------------------------------------
 st.title("Customer data readiness")
+st.caption(f"Client: **{schema.active_client()}**" + (f" · sample dataset: {paths.dataset_key()}" if paths.dataset_key() else ""))
+paths.seed_saved_answers()
 if not outputs_exist():
-    st.info("No results yet. Click **Run full pipeline** in the sidebar to start.")
+    if has_saved_answers() and not st.session_state.get("auto_ran"):
+        st.session_state["auto_ran"] = True  # first visit: replay the saved AI answers (free)
+        if run_steps(FULL_RUN, live=False):
+            st.rerun()
+    st.info("No results yet for this client. Add files below, then click **Run full pipeline** in the sidebar.")
+    render_data_sources()
     st.stop()
 
 reviews = review_store.load()
-mapping = pd.read_csv(ROOT / "mappings" / "proposed_mapping.csv", keep_default_na=False)
+mapping = pd.read_csv(paths.out("mappings") / "proposed_mapping.csv", keep_default_na=False)
 if "flagged_for_review" not in mapping:
     mapping["flagged_for_review"] = mapping.status == "needs_review"
 for col in ("guardrail", "samples", "suggested_custom"):
     if col not in mapping:
         mapping[col] = ""
 mapping["flagged_for_review"] = mapping.flagged_for_review.astype(str) == "True"
-pairs = pd.read_csv(ROOT / "matched" / "pair_decisions.csv", keep_default_na=False)
+pairs = pd.read_csv(paths.out("matched") / "pair_decisions.csv", keep_default_na=False)
 
 mapping["key"] = mapping.source_file + "::" + mapping.source_column
 map_items = mapping[mapping.flagged_for_review | (mapping.status == "approved")
@@ -229,7 +290,7 @@ elif to_apply:
         if run_steps(APPLY_REVIEWS, live):
             st.rerun()
 else:
-    report_file = ROOT / "staged" / "quality_report.md"
+    report_file = paths.out("staged") / "quality_report.md"
     stale = (review_store.path().exists() and report_file.exists()
              and review_store.path().stat().st_mtime > report_file.stat().st_mtime)
     st.success("All decisions are made and applied." + (
@@ -248,10 +309,12 @@ with b.expander("What's behind this score?"):
     for c in r["components"]:
         st.progress(c["share"], text=f"{c['component']}: {c['points']}/{c['weight']} · {c['gap']}")
 
-tab_review, tab_schema, tab_report, tab_data, tab_score = st.tabs(
+tab_review, tab_schema, tab_report, tab_data, tab_sources, tab_score = st.tabs(
     [f"📝 Review queue ({to_decide} to decide)", f"🧩 Target schema ({len(CUSTOM_FIELDS)} custom)",
-     "📄 Readiness report",
-     "🔍 Before / after", "📊 Scorecard (demo)"])
+     "📄 Readiness report", "🔍 Before / after", "📁 Data sources", "📊 Scorecard"])
+
+with tab_sources:
+    render_data_sources()
 
 # ---------------------------------------------------------------------------
 # Review queue
@@ -273,13 +336,13 @@ def suggestion_for(row):
         sug = {}
     return {"name": schema.clean_field_name(sug.get("name") or row.source_column),
             "table": sug.get("table") if sug.get("table") in ("profiles", "events")
-            else ("profiles" if row.source_file == "crm_contacts.csv" else "events"),
+            else ("profiles" if getattr(row, "role", "people") == "people" else "events"),
             "type": sug.get("type") if sug.get("type") in schema.FIELD_TYPES else "text"}
 
 
 # Columns where the quality checks found personal data: never offered as a custom field
 try:
-    _iss = pd.read_csv(ROOT / "staged" / "issues.csv", usecols=["source_file", "column", "check"])
+    _iss = pd.read_csv(paths.out("staged") / "issues.csv", usecols=["source_file", "column", "check"])
     SENSITIVE = set((_iss[_iss.check == "sensitive_in_notes"].source_file + "::"
                      + _iss[_iss.check == "sensitive_in_notes"].column).unique())
 except (FileNotFoundError, ValueError):
@@ -316,10 +379,13 @@ with tab_review:
                 st.markdown(f"**Is `{m.source_column}` the {label(m.target_field)}?**  \n*from {m.source_file}*")
             if m.samples:
                 st.markdown(f"Values look like: `{m.samples}`")
-            if m.guardrail:  # e.g. "competes with Last_Modified (same value type: slash_datetime)"
+            if m.guardrail.startswith("competes with"):  # e.g. "competes with Last_Modified (same value type: ...)"
                 rivals = m.guardrail.split(" (")[0].replace("competes with ", "")
                 why = (f"`{m.source_column}` and `{rivals}` hold the same kind of value, "
                        "so a person confirms which is which.")
+            elif "must-review field:" in m.guardrail:
+                why = ("This field always gets a person's sign-off, because it "
+                       + m.guardrail.split("must-review field: ")[-1] + ".")
             else:
                 why = f"Claude wasn't fully sure ({m.confidence} confidence)."
             st.markdown(f"**Why you're seeing this:** {why}  \n**Claude's reasoning:** {m.reason}")
@@ -357,7 +423,7 @@ with tab_review:
     st.subheader("Possible duplicates")
     if pair_items.empty:
         st.success("No duplicate pairs need review.")
-    staged = pd.read_csv(ROOT / "staged" / "profiles_staged.csv", dtype=str, keep_default_na=False)
+    staged = pd.read_csv(paths.out("staged") / "profiles_staged.csv", dtype=str, keep_default_na=False)
     staged = staged.set_index("source_ids")
     fields = [("first_name", "First name"), ("last_name", "Last name"), ("email", "Email"),
               ("phone", "Phone"), ("birth_date", "Date of birth"), ("city", "City"),
@@ -408,8 +474,8 @@ with tab_schema:
                "extra fields this client cares about. Add them here; changes take effect when you click **Apply**.")
 
     st.subheader("Custom fields for this client")
-    profiles_out = pd.read_csv(ROOT / "matched" / "profiles.csv", keep_default_na=False)
-    events_out = pd.read_csv(ROOT / "matched" / "events.csv", keep_default_na=False)
+    profiles_out = pd.read_csv(paths.out("matched") / "profiles.csv", keep_default_na=False)
+    events_out = pd.read_csv(paths.out("matched") / "events.csv", keep_default_na=False)
     if not CUSTOM_FIELDS:
         st.info("None yet. Add one from the left-out columns below, or create one by hand.")
     for f in CUSTOM_FIELDS:
@@ -474,7 +540,7 @@ with tab_schema:
 # Readiness report
 # ---------------------------------------------------------------------------
 with tab_report:
-    report = ROOT / "staged" / "quality_report.md"
+    report = paths.out("staged") / "quality_report.md"
     if report.exists():
         if review_store.path().exists() and review_store.path().stat().st_mtime > report.stat().st_mtime:
             st.caption("Review decisions changed after this report was written. "
@@ -489,32 +555,33 @@ with tab_report:
 with tab_data:
     st.caption("Each row on the right is the cleaned version of the same row on the left, matched by "
                "record ID, with columns in the same order. Highlighted cells are values the agent changed.")
-    VIEWS = {
-        "People (crm_contacts.csv)": ("crm_contacts.csv", "Contact_ID", "people"),
-        "Web events (web_events.csv)": ("web_events.csv", "event_id", "events"),
-        "Support tickets (support_tickets.csv)": ("support_tickets.csv", "ticket_id", "events"),
-    }
+    VIEWS = {f"{s['file']} ({s['role']})": (s["file"], s["role"]) for s in paths.sources()}
     c1, c2, c3 = st.columns([2, 2, 1])
     view = c1.selectbox("File", list(VIEWS))
     find = c2.text_input("Find a record", placeholder="name, email or ID")
     n_rows = c3.number_input("Rows", 5, 500, 25, step=5)
-    src_file, id_col, kind = VIEWS[view]
+    src_file, kind = VIEWS[view]
+    file_map = mapping[mapping.source_file == src_file]
+    id_target = "source_ids" if kind == "people" else "event_id"
+    id_col = next((c for c, t in zip(file_map.source_column, file_map.target_field) if t == id_target), None)
 
-    before = pd.read_csv(ROOT / "data" / "messy" / src_file, dtype=str, keep_default_na=False)
+    before = pd.read_csv(paths.files_dir() / src_file, dtype=str, keep_default_na=False)
+    row_key = (before[id_col].str.strip() if id_col else
+               pd.Series([f"{src_file}#{i + 1}" for i in range(len(before))], index=before.index))
     if find:
         before = before[before.apply(lambda r: r.str.contains(find, case=False, regex=False).any(), axis=1)]
     before = before.head(int(n_rows))
 
-    profiles_all = pd.read_csv(ROOT / "matched" / "profiles.csv", dtype=str, keep_default_na=False)
+    profiles_all = pd.read_csv(paths.out("matched") / "profiles.csv", dtype=str, keep_default_na=False)
     by_source = {s: p for p in profiles_all.to_dict("records") for s in p["source_ids"].split("|")}
     by_profile = {p["profile_id"]: p for p in profiles_all.to_dict("records")}
-    events_all = pd.read_csv(ROOT / "matched" / "events.csv", dtype=str, keep_default_na=False)
+    events_all = pd.read_csv(paths.out("matched") / "events.csv", dtype=str, keep_default_na=False)
     # each event's OWN cleaned values (email, phone, name), so a row is checked against itself,
     # not against the merged profile's chosen email
-    staged_ev = pd.read_csv(ROOT / "staged" / "events_staged.csv", dtype=str, keep_default_na=False)
+    staged_ev = pd.read_csv(paths.out("staged") / "events_staged.csv", dtype=str, keep_default_na=False)
     staged_by_id = {e["event_id"]: e for e in staged_ev.to_dict("records")}
     by_event = {e["event_id"]: {**staged_by_id.get(e["event_id"], {}), **e} for e in events_all.to_dict("records")}
-    held_ids = set(pd.read_csv(ROOT / "staged" / "events_held_back.csv", dtype=str, keep_default_na=False)
+    held_ids = set(pd.read_csv(paths.out("staged") / "events_held_back.csv", dtype=str, keep_default_na=False)
                    .get("event_id", pd.Series(dtype=str)))
     targets = dict(zip(mapping[mapping.source_file == src_file].source_column,
                        mapping[mapping.source_file == src_file].target_field))
@@ -533,8 +600,8 @@ with tab_data:
         return ""
 
     after_rows = []
-    for _, r in before.iterrows():
-        rid = r[id_col]
+    for idx, r in before.iterrows():
+        rid = row_key[idx]
         if kind == "people":
             rec = prof = by_source.get(rid)
             extra = {"→ profile_id": prof["profile_id"] if prof else "",
@@ -566,7 +633,7 @@ with tab_data:
     left.dataframe(before, hide_index=True, **WIDE)
     right.markdown("**After:** cleaned, in the same row and column order")
     right.dataframe(after.style.apply(highlight), hide_index=True, **WIDE)
-    log_file = ROOT / "matched" / "merge_log.csv"
+    log_file = paths.out("matched") / "merge_log.csv"
     if log_file.exists():
         log = pd.read_csv(log_file, dtype=str, keep_default_na=False)
         with st.expander(f"Merge log: what was kept when records were combined ({len(log)} decisions)"):
@@ -581,12 +648,13 @@ with tab_data:
 # Scorecard (demo only)
 # ---------------------------------------------------------------------------
 with tab_score:
-    st.caption("Demo only. The sample data was generated with 20 planted problems and a hidden "
-               "answer key, so we can measure how well the agent did. A real customer has no answer key.")
-    if st.button("Run scorecard"):
-        for title, script in [("Field mapping", "score_mapping.py"),
-                              ("Quality checks", "score_quality.py"),
-                              ("Duplicates and event linking", "score_matching.py")]:
-            out = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True)
-            st.markdown(f"**{title}**")
+    if paths.truth_dir() is None:
+        st.info("This client's data was uploaded, so there's no answer key to score against. For real "
+                "data, the review queue and readiness score are how quality is judged.")
+    else:
+        st.caption("Sample datasets were generated with planted problems and a hidden answer key, so we can "
+                   "measure how well the agent did. A real customer has no answer key.")
+        if st.button("Run scorecard"):
+            out = subprocess.run([sys.executable, "score.py"], cwd=ROOT, capture_output=True, text=True,
+                                 env=os.environ.copy())
             st.code(out.stdout or out.stderr)

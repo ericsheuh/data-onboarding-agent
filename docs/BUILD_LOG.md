@@ -210,3 +210,53 @@ When duplicate records are merged and disagree, nothing is silently dropped:
 - **`alternate_emails`** (core profile field) keeps the other addresses, separated by `|`. It also captures a different email found on a support ticket for someone who already has one.
 - **First name** keeps the full form (Jonathan over Jon); **created date** keeps the earliest; **conflicting consent** becomes unknown until the customer confirms.
 - **`matched/merge_log.csv`** records every disagreement: profile, field, value kept, values set aside, and the rule that decided it. It's viewable in the app under Before / after → Merge log.
+
+
+---
+
+## Any client's files, and three more industries
+
+The pipeline was first built around three retail practice files, with shortcuts that assumed
+their names and formats. To onboard any data:
+
+- **Per-client files and results.** Each client has its own folder (`clients/<client>/`) with
+  its files, which file holds people vs. events, custom fields, review decisions and results.
+  Switching clients no longer re-runs anything.
+- **Cleaning driven by the mapping.** If a column maps to `phone`, the phone rules apply,
+  whatever the file is called. Date formats are detected from the values (ISO, US slashes,
+  two-digit years, "05-Mar-2026", Unix time, time zones). A two-digit birth year that reads as
+  the future is moved back 100 years and logged.
+- **More ways to link events to people:** an ID that points to a person record (student ID,
+  MRN), a SHA-256 hashed email (common in ad tech), or a phone number alone (in-store sales).
+- **A siblings rule:** pairs with a different first name *and* a different birth date are
+  separated without asking Claude; twins and nicknames still go to Claude. Ed tech went from
+  178 pairs sent to Claude to 60.
+- **Three new sample datasets** with planted problems and answer keys: ed tech, ad tech and
+  health tech. Health tech was chosen over finance because "two patients must never be merged"
+  is the hardest identity case.
+- **One scorecard (`score.py`)** for any sample; uploaded data has no answer key, so the review
+  queue and readiness score judge it.
+
+Tested end to end with test-only stand-in answers built from each answer key: mapping,
+issue detection and linking all score correctly, with no false merges. The new samples'
+saved AI answers come from their first real Live run.
+
+
+---
+
+## Real runs on the three new industries, and what changed
+
+- **Results:** no false merges, no confident mistakes, and no event linked to the wrong person
+  in any industry. Planted problems were caught across the board.
+- **Must-review guardrail:** Claude mapped person IDs, hashed emails and consent columns
+  correctly but with high confidence, so none reached a person. Those are the costliest
+  mistakes, so any column mapped to `person_ref`, `email_sha256`, `alternate_emails` or
+  `marketing_opt_in` now always goes to review.
+- **The answer key was wrong, not the agent:** health tech's key said `copay` maps to revenue.
+  Claude left it out ("copays are not purchases"), and the reviewer kept it as a custom
+  field, `copay_amount`. The schema defines revenue as purchases only, so the key was fixed.
+- **Stricter scorer:** a custom field now counts as correct only where no core field was
+  expected; before, any custom-field mapping counted as correct.
+- **Safe client names:** a suggested name with "/" ("Retail / CDP demo") created nested
+  folders and duplicate "Retail" clients. Names are now cleaned, and the original default
+  client was renamed "Retail demo".

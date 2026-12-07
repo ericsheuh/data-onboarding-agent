@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 CLIENTS = ROOT / "clients"
-DEFAULT_CLIENT = "Default (core schema)"
+DEFAULT_CLIENT = "Retail demo"
 FIELD_TYPES = ["text", "number", "true/false", "date"]
 
 CORE_PROFILES = {
@@ -36,7 +36,7 @@ CORE_PROFILES = {
     "city": "Title case",
     "state": "2-letter code, e.g. NY",
     "postal_code": "5 digits as text, keep leading zeros",
-    "lifecycle_status": "One of: lead, active, churned",
+    "lifecycle_status": "One of: lead, active, churned (e.g. prospect/applicant = lead; enrolled/current = active; withdrawn/inactive/former = churned)",
     "marketing_opt_in": "true / false (consent)",
     "created_at": "When the person was first created, ISO 8601 UTC",
     "source_ids": "Original record IDs from each source system, kept for traceability",
@@ -44,14 +44,16 @@ CORE_PROFILES = {
 
 CORE_EVENTS = {
     "event_id": "Unique ID per action",
-    "event_type": "One of: page_view, purchase, email_open, support_ticket",
+    "event_type": "Type of action in snake_case; standard values include page_view, purchase, email_open, support_ticket, login, appointment",
     "event_timestamp": "When the action happened, ISO 8601 UTC, not in the future",
     "revenue": "USD decimal, 2 places, only on purchases",
     "channel": "One of: web, email, app, support",
 }
 
 SPECIAL_TARGETS = {
-    "split:first_name,last_name": "A full-name column that must be split into first_name and last_name",
+    "split:first_name,last_name": "A full-name column ('First Last' or 'Last, First') that must be split into first_name and last_name",
+    "person_ref": "On an events file: an ID that points to a person record in another file (e.g. student_id or MRN on an activity row); used to link the event to that person",
+    "email_sha256": "On an events file: a SHA-256 hash of a person's lowercase email, used to link the event to that person without the raw email (common in ad tech)",
     "ignore": "Not needed in the target schema (keep out of the load)",
 }
 
@@ -69,14 +71,21 @@ def active_client() -> str:
         return DEFAULT_CLIENT
 
 
+def clean_client_name(name: str) -> str:
+    """Client names become folder names, so characters like / can't be allowed to create sub-folders."""
+    name = re.sub(r'[\\/:*?"<>|]+', "-", name)
+    return re.sub(r"\s+", " ", name).strip(" .-") or DEFAULT_CLIENT
+
+
 def set_active_client(name: str) -> None:
+    name = clean_client_name(name)
     CLIENTS.mkdir(exist_ok=True)
     (CLIENTS / "active.txt").write_text(name)
     client_dir(name)
 
 
 def client_dir(name: str = None) -> Path:
-    d = CLIENTS / (name or active_client())
+    d = CLIENTS / clean_client_name(name or active_client())
     d.mkdir(parents=True, exist_ok=True)
     return d
 

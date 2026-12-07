@@ -1,0 +1,88 @@
+[
+  {
+    "source_column": "ticket_id",
+    "target_field": "event_id",
+    "confidence": "high",
+    "reason": "Every row has its own ticket number like T-5395 or T-5124, so each ticket is one unique action.",
+    "value_issues": [
+      "Values have a 'T-' prefix; keep them as text and do not strip or convert to numbers",
+      "This file has no event type column, so event_type should be set to support_ticket and channel to support for every row at load time"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "requester",
+    "target_field": "email",
+    "confidence": "medium",
+    "reason": "Almost every value is an email address like tara.jones778@yahoo.com, which links each ticket to a person, but support tickets sometimes use a different address than the one a person uses most.",
+    "value_issues": [
+      "Mixed capitalization (e.g. JASON.CARR164@ICLOUD.COM, Melissa.flynn584@yahoo.com); convert to lowercase",
+      "About 2% of values are not valid email addresses; review and do not use them to match people",
+      "If an address does not match an existing profile's main email, check phone and name before creating a new person; a confirmed match should store it in alternate_emails",
+      "The same requester appears on several tickets, so the same person will be linked to multiple events"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "requester_name",
+    "target_field": "split:first_name,last_name",
+    "confidence": "high",
+    "reason": "Each value is a full name in 'First Last' order, like Cynthia Poole or Danielle Johnson, which needs splitting into first and last name.",
+    "value_issues": [
+      "Trim extra spaces and convert to title case",
+      "Names with multiple parts (e.g. suffixes or two-word last names) may split incorrectly; spot-check",
+      "Name may not match the person's profile name exactly; use it only to support matching"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "requester_phone",
+    "target_field": "phone",
+    "confidence": "high",
+    "reason": "All values are US phone numbers in mixed styles like (615) 597-1578 and 9329587870, so this is the requester's phone.",
+    "value_issues": [
+      "Mixed formats (parentheses, dashes, spaces, digits only); convert to +1XXXXXXXXXX",
+      "Some values have a leading 1- or +1 country code (e.g. 1-468-382-5349); make sure it is not doubled",
+      "Reject numbers that do not have exactly 10 digits after removing the country code"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "created",
+    "target_field": "event_timestamp",
+    "confidence": "medium",
+    "reason": "Values like 'Dec 25, 2023 01:00 AM' are the date and time each ticket was opened, which is when the action happened.",
+    "value_issues": [
+      "Written as text with 12-hour AM/PM time; convert to standard UTC date-time format",
+      "Time zone is not stated; confirm with the customer before converting to UTC",
+      "Several dates look to be in the future (e.g. Oct 04, 2026, Dec 02, 2026); events cannot be in the future, so check against today's date and confirm the export's date settings",
+      "This is the ticket's time, not when the person was first created, so do not use it as the profile created_at"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "category",
+    "target_field": "ignore",
+    "confidence": "medium",
+    "reason": "Only four topic labels appear (Product question, Account, Shipping, Billing), which describe what the ticket was about and do not fit event type or channel.",
+    "value_issues": [
+      "Not the same as channel (web, email, app, support); every ticket here should get channel support instead",
+      "Not the same as event_type; every ticket here should be support_ticket"
+    ],
+    "suggested_custom_field": {
+      "name": "ticket_category",
+      "table": "events",
+      "type": "text"
+    }
+  },
+  {
+    "source_column": "notes",
+    "target_field": "ignore",
+    "confidence": "high",
+    "reason": "Long free-text sentences like 'Speak court work the key tree body player bag.' are agent comments with no matching field.",
+    "value_issues": [
+      "Free text may contain personal or sensitive details; keep out of the load"
+    ],
+    "suggested_custom_field": null
+  }
+]

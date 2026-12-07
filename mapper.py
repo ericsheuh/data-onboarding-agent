@@ -32,10 +32,9 @@ except ImportError:
     pass
 
 ROOT = Path(__file__).parent
-MESSY = ROOT / "data" / "messy"
-OUT = ROOT / "mappings"
-OUT.mkdir(exist_ok=True)
-FILES = ["crm_contacts.csv", "web_events.csv", "support_tickets.csv"]
+import paths
+
+OUT = paths.out("mappings")   # this client's results folder
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
 MAX_TOKENS = 16000  # room for Claude to think AND write the answer
 
@@ -55,6 +54,11 @@ PATTERNS = {
     "email_like": r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$",
     "phone_like": r"^[\d\s\-\+\(\)]{10,16}$",
     "slash_date": r"^\d{1,2}/\d{1,2}/\d{4}$",
+    "slash_date_2digit": r"^\d{1,2}/\d{1,2}/\d{2}$",
+    "iso_date": r"^\d{4}-\d{2}-\d{2}$",
+    "iso_datetime": r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}",
+    "day_mon_year": r"^\d{1,2}-[A-Za-z]{3}-\d{4}$",
+    "sha256_hex": r"^[0-9a-f]{64}$",
     "slash_datetime": r"^\d{1,2}/\d{1,2}/\d{4} \d{1,2}:\d{2}",
     "text_date": r"^[A-Z][a-z]{2} \d{1,2}, \d{4}",
     "unix_epoch": r"^1\d{9}$",
@@ -98,10 +102,11 @@ mapping silently corrupts data, so when a choice is not clear, lower your confid
 so a human reviews it."""
 
 
-def build_prompt(profile: dict) -> str:
+def build_prompt(profile: dict, role: str = "people") -> str:
     schema_lines = ["PROFILES table (one row per person):"]
     schema_lines += [f"  - {k}: {v}" for k, v in PROFILES.items()]
-    schema_lines += ["EVENTS table (one row per action; events link to profiles by email):"]
+    schema_lines += ["EVENTS table (one row per action; an event links to a person by email, "
+                     "by a hashed email, or by an ID that points to a person record):"]
     schema_lines += [f"  - {k}: {v}" for k, v in EVENTS.items()]
     schema_lines += ["Special answers:"]
     schema_lines += [f"  - {k}: {v}" for k, v in SPECIAL_TARGETS.items()]
@@ -113,6 +118,7 @@ ALLOWED target_field VALUES
 {json.dumps(ALLOWED_TARGETS)}
 
 SOURCE FILE PROFILE ({profile['file']}, {profile['rows']} rows)
+This file holds {"PEOPLE records (one row per person): map to PROFILES fields" if role == "people" else "EVENTS (one row per action): map to EVENTS fields, plus the person fields (email, phone, name) or person_ref / email_sha256 that link each event to a person"}.
 {json.dumps(profile['columns'], indent=2)}
 
 INSTRUCTIONS
@@ -164,8 +170,9 @@ def parse_mapping(text: str) -> list:
 # Guardrail - don't rely only on the model's own confidence
 # ---------------------------------------------------------------------------
 # Most specific value type first: a Unix timestamp is also all digits, but "unix_epoch" says more.
-TYPE_PRIORITY = ["unix_epoch", "slash_datetime", "slash_date", "text_date", "email_like",
-                 "money_text", "phone_like", "digits_only"]
+TYPE_PRIORITY = ["sha256_hex", "unix_epoch", "iso_datetime", "slash_datetime", "iso_date", "slash_date",
+                 "slash_date_2digit", "day_mon_year", "text_date", "email_like", "money_text",
+                 "phone_like", "digits_only"]
 
 
 def value_type(col_profile):
@@ -198,6 +205,28 @@ def apply_guardrail(profile, mapping):
     return overridden
 
 
+# Fields where a wrong mapping is costly even if the model is sure: these always get a person's sign-off
+MUST_REVIEW = {
+    "person_ref": "links each event to a person; a wrong pick puts one person's activity on someone else",
+    "email_sha256": "links each event to a person by hashed email; a wrong pick mislinks activity",
+    "alternate_emails": "adds emails used for matching; a shared address (like a guardian's) would mislink people",
+    "marketing_opt_in": "decides who can be messaged; a wrong pick misstates consent",
+}
+
+
+def apply_must_review(mapping):
+    """Send every column mapped to a must-review field to a person. Returns how many it overrode."""
+    overridden = 0
+    for m in mapping:
+        why = MUST_REVIEW.get(m["target_field"])
+        if why:
+            if m["status"] == "accepted":
+                overridden += 1
+            m["status"] = "needs_review"
+            m["guardrail"] = (m["guardrail"] + "; " if m["guardrail"] else "") + f"must-review field: {why}"
+    return overridden
+
+
 # ---------------------------------------------------------------------------
 # Step 3 - Route: accept high confidence, send the rest to human review
 # ---------------------------------------------------------------------------
@@ -209,16 +238,22 @@ def main():
     rows = []
     guardrail_overrides = 0
     reviews = review_store.load()
-    for name in FILES:
-        profile = profile_file(MESSY / name)
-        prompt = build_prompt(profile)
+    srcs = paths.sources()
+    if not srcs:
+        raise SystemExit("This client has no files yet. Add files in the app's Data sources tab.")
+    for src in srcs:
+        name, role = src["file"], src["role"]
+        profile = profile_file(paths.files_dir() / name)
+        prompt = build_prompt(profile, role)
         (OUT / f"{name}.prompt.txt").write_text(SYSTEM + "\n\n" + prompt)
         saved = OUT / f"{name}.response.json"
         if args.offline:
+            if not saved.exists():
+                raise SystemExit(f"No saved AI answers for {name} yet. Run once in Live mode (needs an API key).")
             text = saved.read_text()
         else:
             text = call_claude(prompt)
-            saved.write_text(text)
+            paths.save_ai_answer("mappings", saved.name, text)
         mapping = parse_mapping(text)
         # show every value for small code lists (e.g. Status), otherwise 4 examples
         samples = {c["column"]: ", ".join(map(str, c["samples"] if c["distinct_values"] <= 8 else c["samples"][:4]))
@@ -228,10 +263,12 @@ def main():
             sug = m.get("suggested_custom_field")
             m["suggested_custom"] = json.dumps(sug) if isinstance(sug, dict) and sug.get("name") else ""
             m["source_file"] = name
+            m["role"] = role
             m["status"] = "accepted" if m["confidence"] == "high" else "needs_review"
             m["guardrail"] = ""
             m["value_issues"] = "; ".join(m.get("value_issues", []))
         guardrail_overrides += apply_guardrail(profile, mapping)
+        guardrail_overrides += apply_must_review(mapping)
         for m in mapping:  # a person's decision always wins over the model and the guardrail
             m["flagged_for_review"] = m["status"] == "needs_review"
             decision = reviews["mappings"].get(f"{name}::{m['source_column']}")
@@ -240,11 +277,11 @@ def main():
                 m["status"] = "approved"
         rows.extend(mapping)
 
-    result = pd.DataFrame(rows)[["source_file", "source_column", "target_field", "confidence",
+    result = pd.DataFrame(rows)[["source_file", "role", "source_column", "target_field", "confidence",
                                  "status", "flagged_for_review", "guardrail", "reason", "samples", "suggested_custom", "value_issues"]]
     result.to_csv(OUT / "proposed_mapping.csv", index=False)
 
-    print(f"Mapped {len(result)} columns across {len(FILES)} files")
+    print(f"Mapped {len(result)} columns across {len(srcs)} files")
     print(result["status"].value_counts().to_string())
     print(f"Guardrail overrode the model's confidence on {guardrail_overrides} column(s)")
     review = result[result["status"] == "needs_review"]

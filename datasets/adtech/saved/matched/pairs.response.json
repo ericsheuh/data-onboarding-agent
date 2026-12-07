@@ -1,0 +1,14 @@
+```json
+[
+  {"pair_id":"PAIR-001","decision":"merge","confidence":"high","reason":"Same name, email, phone, state and postal code; birth date is blank on both, so it can't confirm or conflict, but nothing differs."},
+  {"pair_id":"PAIR-002","decision":"merge","confidence":"high","reason":"Same name, email, phone, state and postal code; birth date is blank on both, and nothing conflicts."},
+  {"pair_id":"PAIR-003","decision":"merge","confidence":"high","reason":"Same name, email, phone, state and postal code; birth date is blank on both, and nothing conflicts."},
+  {"pair_id":"PAIR-004","decision":"merge","confidence":"high","reason":"Same name, email, phone, state and postal code; birth date is blank on both, and nothing conflicts."},
+  {"pair_id":"PAIR-005","decision":"merge","confidence":"medium","reason":"Same name, phone, state and postal code; one record has no email, which is a gap rather than a conflict, but a phone alone could be shared in a household."},
+  {"pair_id":"PAIR-006","decision":"merge","confidence":"high","reason":"Same name, email, phone, state and postal code; birth date is blank on both, and nothing conflicts."},
+  {"pair_id":"PAIR-007","decision":"merge","confidence":"high","reason":"Same name, email, phone, state and postal code; birth date is blank on both, and nothing conflicts."},
+  {"pair_id":"PAIR-008","decision":"merge","confidence":"high","reason":"Same name, email, phone, state and postal code; birth date is blank on both, and nothing conflicts."},
+  {"pair_id":"PAIR-009","decision":"merge","confidence":"high","reason":"Same name, email, phone, state and postal code; birth date is blank on both, and nothing conflicts."},
+  {"pair_id":"PAIR-010","decision":"merge","confidence":"high","reason":"Same name, email, phone, state and postal code; birth date is blank on both, and nothing conflicts."}
+]
+```

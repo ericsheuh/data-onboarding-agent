@@ -1,0 +1,4 @@
+source_file,source_column
+clinic_a_patients.csv,Pt_Name
+clinic_b_patients.csv,Notes
+appointments.csv,patient_ref

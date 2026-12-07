@@ -1,0 +1,66 @@
+[
+  {
+    "source_column": "conversion_id",
+    "target_field": "event_id",
+    "confidence": "high",
+    "reason": "Every row has its own ID like CNV-800961 or CNV-801075, which fits a unique ID for each action.",
+    "value_issues": [],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "hashed_email",
+    "target_field": "email_sha256",
+    "confidence": "high",
+    "reason": "Values are long scrambled strings like 6cab696d91d1...5616, which look like hashed email addresses used to link an event to a person without showing the email.",
+    "value_issues": [
+      "About 1% of values do not look like a valid hash and will not match any person; review or drop them",
+      "Matching only works if the hash was made from the lowercase email; confirm this with the customer",
+      "Only 585 different hashes across 1920 rows, so many events belong to the same person (expected)"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "event_name",
+    "target_field": "event_type",
+    "confidence": "high",
+    "reason": "Values name the action taken, such as AddToCart, Purchase or Lead, which is what the event type holds.",
+    "value_issues": [
+      "Mixed styles for the same action (Purchase vs purchase, AddToCart vs add_to_cart); convert all to lowercase snake_case",
+      "add_to_cart and lead are not standard event types; confirm they should be added as new types",
+      "A Lead event may describe a new sign-up rather than a purchase-type action; confirm the meaning with the customer"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "event_time",
+    "target_field": "event_timestamp",
+    "confidence": "high",
+    "reason": "Every row has a date and time of day like 2026-10-31 11:06:23, which is when the action happened.",
+    "value_issues": [
+      "No time zone given; confirm which one is used before converting to UTC",
+      "Convert to the standard format with a T and Z (e.g. 2026-10-31T11:06:23Z)",
+      "Some dates (e.g. 2026-11-16) may be in the future, which is not allowed; check and fix or exclude those rows"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "value",
+    "target_field": "revenue",
+    "confidence": "high",
+    "reason": "Values are money amounts with a currency label, like USD 318.19 or USD 529.43, and only about a third of rows have one, as expected for purchases.",
+    "value_issues": [
+      "Remove the 'USD ' prefix and keep a number with 2 decimal places",
+      "Revenue should only be on purchases; check that no add-to-cart or lead rows carry an amount",
+      "Check that purchase rows are not missing an amount, and that all amounts are really in USD"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "device",
+    "target_field": "device",
+    "confidence": "high",
+    "reason": "Values are device types like mobile, desktop and tablet, which matches the client's custom device field.",
+    "value_issues": [],
+    "suggested_custom_field": null
+  }
+]

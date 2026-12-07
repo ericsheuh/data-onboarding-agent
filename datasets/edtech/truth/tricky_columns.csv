@@ -1,0 +1,5 @@
+source_file,source_column
+sis_students.csv,Guardian_Phone
+sis_students.csv,Guardian_Email
+lms_users.csv,display_name
+lms_activity.csv,user_ref

@@ -17,19 +17,17 @@ Usage:
     python readiness.py
 """
 
-from pathlib import Path
-
 import pandas as pd
 
-ROOT = Path(__file__).parent
+import paths
 
 
-def compute(root: Path = ROOT) -> dict:
-    mapping = pd.read_csv(root / "mappings" / "proposed_mapping.csv")
-    profiles = pd.read_csv(root / "matched" / "profiles.csv", keep_default_na=False)
-    events = pd.read_csv(root / "matched" / "events.csv", keep_default_na=False)
-    held = pd.read_csv(root / "staged" / "events_held_back.csv")
-    pairs = pd.read_csv(root / "matched" / "pair_decisions.csv")
+def compute(root=None) -> dict:
+    mapping = pd.read_csv(paths.out("mappings") / "proposed_mapping.csv")
+    profiles = pd.read_csv(paths.out("matched") / "profiles.csv", keep_default_na=False)
+    events = pd.read_csv(paths.out("matched") / "events.csv", keep_default_na=False)
+    held = pd.read_csv(paths.out("staged") / "events_held_back.csv")
+    pairs = pd.read_csv(paths.out("matched") / "pair_decisions.csv")
 
     pending_cols = int((mapping.status == "needs_review").sum())
     with_email = int((profiles.email != "").sum())

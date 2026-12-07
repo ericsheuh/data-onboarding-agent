@@ -1,0 +1,52 @@
+```json
+[
+  {
+    "pair_id": "PAIR-001",
+    "decision": "separate",
+    "confidence": "high",
+    "reason": "Same name and phone, but birth dates are 34 years apart (2012 vs 1978), which points to different people, likely a child and a parent sharing a phone."
+  },
+  {
+    "pair_id": "PAIR-002",
+    "decision": "separate",
+    "confidence": "high",
+    "reason": "Same name and phone, but birth dates differ by decades (2011 vs 1975) and the emails differ, so this looks like a child and parent on a shared phone."
+  },
+  {
+    "pair_id": "PAIR-003",
+    "decision": "separate",
+    "confidence": "high",
+    "reason": "Same name and phone, but birth dates differ by 40 years (1950 vs 1990) and the emails are different, so these are likely two people sharing a phone."
+  },
+  {
+    "pair_id": "PAIR-004",
+    "decision": "separate",
+    "confidence": "high",
+    "reason": "Same name and phone, but birth dates are 36 years apart (1972 vs 1936) and the emails differ, which suggests two relatives sharing a phone."
+  },
+  {
+    "pair_id": "PAIR-012",
+    "decision": "merge",
+    "confidence": "high",
+    "reason": "Same email, phone, last name and birth date; Chris is a common short form of Christopher."
+  },
+  {
+    "pair_id": "PAIR-053",
+    "decision": "merge",
+    "confidence": "high",
+    "reason": "Same email, phone, last name and birth date; Chris is a common short form of Christopher."
+  },
+  {
+    "pair_id": "PAIR-078",
+    "decision": "separate",
+    "confidence": "high",
+    "reason": "Same name and phone, but birth dates are 35 years apart (1973 vs 1938) and the emails differ, so these are likely different people sharing a phone."
+  },
+  {
+    "pair_id": "PAIR-079",
+    "decision": "separate",
+    "confidence": "high",
+    "reason": "Same name and phone, but birth dates are 37 years apart (1973 vs 1936) and the emails differ, so these are likely different people sharing a phone."
+  }
+]
+```

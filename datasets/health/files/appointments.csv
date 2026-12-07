@@ -1,0 +1,1521 @@
+appt_id,patient_ref,appt_type,scheduled_for,visit_status,copay
+APT900421,B-20128,Annual Physical,"Jul 27, 2025 03:09 PM",Completed,$25.00
+APT900796,A100214,Annual Physical,"Jan 13, 2026 12:58 PM",Completed,$40.00
+APT900515,B-20120,Vaccination,"May 03, 2025 07:57 AM",Completed,$25.00
+APT901081,A100135,Annual Physical,"Jun 17, 2025 09:18 PM",Completed,$40.00
+APT900814,B-20122,Annual Physical,"Feb 25, 2026 01:09 AM",Completed,$25.00
+APT900337,A100118,Annual Physical,"Jan 31, 2025 09:14 PM",Completed,$40.00
+APT901002,B-20060,Follow-up,"Sep 10, 2026 07:34 AM",Completed,$15.00
+APT900474,A100026,Vaccination,"Aug 19, 2025 09:32 PM",Completed,$40.00
+APT901503,A375163,Lab Work,"Apr 27, 2026 07:09 PM",Completed,$0.00
+APT901153,B-20177,Annual Physical,"Jan 28, 2026 08:35 PM",Completed,$25.00
+APT900906,A100187,Telehealth Visit,"May 23, 2025 07:33 AM",Completed,$40.00
+APT900092,B-20096,Annual Physical,"Sep 26, 2026 04:57 AM",Completed,$25.00
+APT901088,B-20180,Annual Physical,"Sep 05, 2025 05:48 AM",Completed,$15.00
+APT901038,B-20025,Follow-up,"Nov 21, 2025 08:54 AM",Completed,$40.00
+APT901430,A100163,Lab Work,"Feb 12, 2025 09:47 PM",Completed,$15.00
+APT900086,B-20104,Follow-up,"Feb 16, 2025 08:35 AM",Completed,$40.00
+APT901035,B-20161,Vaccination,"Sep 15, 2026 05:57 PM",Completed,$0.00
+APT900263,B-20109,Vaccination,"Jul 27, 2025 05:11 AM",Completed,$25.00
+APT900010,B-20085,Follow-up,"Oct 18, 2026 08:44 PM",Completed,$15.00
+APT900265,B-20040,Telehealth Visit,"Jan 06, 2025 12:12 PM",Completed,$40.00
+APT900237,B-20178,Annual Physical,"Mar 01, 2026 09:40 PM",Completed,$15.00
+APT900974,A100231,Follow-up,"Nov 24, 2025 01:22 PM",Completed,$15.00
+APT901402,A100026,Annual Physical,"Mar 02, 2025 07:25 AM",Completed,$40.00
+APT900526,B-20118,Annual Physical,"Dec 30, 2025 06:30 PM",Completed,$25.00
+APT900420,A100133,Annual Physical,"Aug 16, 2025 09:55 AM",Completed,$0.00
+APT901249,A100100,Follow-up,"Jun 27, 2026 10:05 PM",Completed,$15.00
+APT901404,B-20040,Annual Physical,"Jun 05, 2025 05:42 PM",Completed,$25.00
+APT901192,B-20162,Telehealth Visit,"Jun 13, 2026 12:36 AM",Completed,$25.00
+APT900155,B-20093,Telehealth Visit,"Aug 08, 2026 01:43 PM",Completed,$25.00
+APT901508,A352125,Lab Work,"Nov 22, 2026 06:13 PM",Completed,$0.00
+APT900567,A100009,Vaccination,"Dec 26, 2025 11:30 PM",Completed,$15.00
+APT900668,B-20097,Annual Physical,"Jun 02, 2025 06:40 AM",Completed,$25.00
+APT901386,B-20184,Telehealth Visit,"Jan 22, 2026 07:28 AM",Completed,$25.00
+APT900021,A100031,Telehealth Visit,"Jan 10, 2026 06:32 AM",Completed,$15.00
+APT900540,A100077,Annual Physical,"Aug 25, 2025 06:33 AM",Completed,$0.00
+APT900864,B-20185,Follow-up,"Mar 19, 2026 01:15 PM",Completed,$40.00
+APT900803,A100074,Telehealth Visit,"Feb 26, 2025 05:24 PM",Completed,$15.00
+APT901196,A100236,Follow-up,"Jan 16, 2026 03:31 PM",Completed,$40.00
+APT900517,B-20094,Follow-up,"Nov 27, 2026 01:04 PM",Completed,$15.00
+APT901396,B-20042,Telehealth Visit,"May 31, 2025 09:10 AM",Completed,$25.00
+APT900573,A100057,Lab Work,"Oct 17, 2025 12:59 PM",Completed,$25.00
+APT900180,B-20091,Annual Physical,"Apr 27, 2025 10:13 AM",Completed,$25.00
+APT900596,B-20097,Annual Physical,"Jan 28, 2026 09:37 PM",Completed,$40.00
+APT901349,A100121,Vaccination,"Jul 11, 2025 04:19 PM",Completed,$0.00
+APT900286,A100126,Annual Physical,"Feb 01, 2026 06:40 PM",Completed,$15.00
+APT900876,A100117,Vaccination,"Nov 08, 2025 09:03 PM",Completed,$40.00
+APT900605,B-20179,Follow-up,"Mar 12, 2025 05:32 PM",Completed,$25.00
+APT900176,A100093,Vaccination,"May 26, 2026 07:07 AM",Completed,$15.00
+APT900941,A100067,Lab Work,"May 20, 2025 10:30 PM",Completed,$0.00
+APT900856,A100135,Vaccination,"Aug 05, 2025 06:38 PM",Completed,$15.00
+APT900302,B-20190,Lab Work,"Dec 13, 2025 01:45 AM",Completed,$40.00
+APT901482,B-20180,Vaccination,"Oct 04, 2025 03:30 PM",Completed,$0.00
+APT901003,A100097,Vaccination,"Jan 10, 2026 03:31 AM",Completed,$40.00
+APT900120,A100088,Telehealth Visit,"Nov 02, 2025 09:51 PM",Completed,$25.00
+APT901455,A100123,Lab Work,"Jun 07, 2026 04:08 AM",Completed,$15.00
+APT900140,A100131,Follow-up,"Jun 04, 2026 12:32 AM",Completed,$25.00
+APT900433,B-20182,Telehealth Visit,"Apr 10, 2026 03:38 PM",Completed,$0.00
+APT901376,A100081,Lab Work,"Mar 30, 2026 05:38 PM",Completed,$40.00
+APT900882,B-20156,Telehealth Visit,"Apr 24, 2025 10:09 PM",Completed,$25.00
+APT901120,A100082,Lab Work,"Sep 10, 2026 05:22 AM",Completed,$40.00
+APT900523,B-20091,Vaccination,"Mar 29, 2025 08:00 AM",Completed,$40.00
+APT901042,A100076,Telehealth Visit,"Feb 06, 2026 09:14 AM",Completed,$25.00
+APT900968,A100020,Annual Physical,"Apr 21, 2026 04:34 AM",Completed,$25.00
+APT900416,B-20138,Telehealth Visit,"Sep 26, 2026 07:44 PM",Completed,$0.00
+APT901041,B-20143,Annual Physical,"Nov 13, 2026 04:36 AM",Completed,$25.00
+APT900568,A100083,Follow-up,"Jan 30, 2026 07:43 PM",Completed,$0.00
+APT900368,B-20200,Telehealth Visit,"Oct 01, 2025 07:32 PM",Completed,$15.00
+APT900192,A100202,Telehealth Visit,"May 03, 2025 07:00 AM",Completed,$25.00
+APT900311,B-20183,Vaccination,"Jul 25, 2025 08:27 PM",Completed,$25.00
+APT900676,A100012,Vaccination,"Feb 25, 2025 01:37 PM",Completed,$40.00
+APT901056,B-20156,Annual Physical,"Mar 12, 2025 10:01 PM",Completed,$40.00
+APT901427,A100037,Follow-up,"Apr 29, 2025 12:48 AM",Completed,$40.00
+APT901152,A100112,Annual Physical,"Jan 04, 2025 05:28 PM",Completed,$40.00
+APT901094,A100056,Follow-up,"Oct 01, 2026 04:50 AM",Completed,$0.00
+APT900408,A100195,Follow-up,"Mar 18, 2025 01:23 AM",Completed,$0.00
+APT900866,B-20035,Annual Physical,"Mar 07, 2026 12:48 PM",Completed,$0.00
+APT900018,B-20187,Annual Physical,"Jun 02, 2025 08:21 PM",Completed,$0.00
+APT900476,B-20201,Lab Work,"Jul 08, 2026 12:08 PM",Completed,$40.00
+APT901520,A375133,Lab Work,"May 08, 2026 12:09 AM",Completed,$0.00
+APT900488,A100151,Follow-up,"Aug 22, 2025 01:06 AM",Completed,$25.00
+APT901324,A100150,Follow-up,"Sep 29, 2026 12:58 AM",Completed,$25.00
+APT900029,B-20144,Follow-up,"Dec 23, 2025 12:54 PM",Completed,$0.00
+APT900520,B-20151,Follow-up,"Aug 22, 2026 03:50 AM",Completed,$0.00
+APT900874,A100151,Telehealth Visit,"Jul 11, 2025 01:17 PM",Completed,$0.00
+APT900751,B-20174,Telehealth Visit,"Jun 25, 2026 07:00 PM",Completed,$40.00
+APT900188,B-20187,Telehealth Visit,"Mar 24, 2025 11:17 PM",Completed,$15.00
+APT900647,A100075,Telehealth Visit,"Jun 14, 2026 05:25 AM",Completed,$25.00
+APT900713,A100021,Annual Physical,"Mar 05, 2026 06:18 AM",Completed,$0.00
+APT901236,A100000,Lab Work,"Apr 03, 2025 07:34 PM",Completed,$40.00
+APT901123,B-20086,Telehealth Visit,"Apr 15, 2026 12:37 PM",Completed,$15.00
+APT900119,B-20194,Follow-up,"Feb 07, 2026 01:16 PM",Completed,$25.00
+APT901060,A100116,Lab Work,"Aug 06, 2026 07:15 PM",Completed,$0.00
+APT901420,A100101,Lab Work,"Apr 26, 2025 06:33 AM",Completed,$25.00
+APT901257,B-20132,Telehealth Visit,"Jan 05, 2026 03:12 AM",Completed,$15.00
+APT900049,B-20199,Lab Work,"May 14, 2026 11:32 PM",Completed,$0.00
+APT900548,B-20130,Lab Work,"Feb 14, 2026 07:14 AM",Completed,$25.00
+APT901475,A100078,Annual Physical,"Oct 01, 2026 01:30 AM",Completed,$15.00
+APT900810,A100110,Follow-up,"Sep 04, 2026 09:12 PM",Completed,$40.00
+APT900440,B-20152,Follow-up,"Apr 14, 2025 11:09 PM",Completed,$40.00
+APT900291,A100021,Telehealth Visit,"Feb 25, 2025 09:24 AM",Completed,$25.00
+APT901090,B-20155,Follow-up,"Jan 24, 2025 04:21 AM",Completed,$15.00
+APT900544,B-20143,Annual Physical,"May 16, 2026 05:08 PM",Completed,$15.00
+APT901239,A100210,Telehealth Visit,"Sep 17, 2025 08:24 PM",Completed,$40.00
+APT901401,B-20073,Lab Work,"Sep 25, 2025 12:02 AM",Completed,$40.00
+APT900740,B-20182,Vaccination,"Jun 26, 2025 07:15 AM",Completed,$40.00
+APT901397,B-20095,Lab Work,"Feb 10, 2026 10:24 PM",Completed,$25.00
+APT901328,A100108,Follow-up,"Oct 12, 2026 09:41 PM",Completed,$40.00
+APT901051,B-20132,Vaccination,"May 27, 2026 08:43 PM",Completed,$25.00
+APT900448,B-20090,Telehealth Visit,"May 04, 2025 05:38 PM",Completed,$15.00
+APT901069,B-20145,Vaccination,"Jun 04, 2026 09:18 AM",Completed,$15.00
+APT901113,B-20076,Vaccination,"Nov 15, 2026 01:54 AM",Completed,$15.00
+APT901163,A100053,Follow-up,"Dec 07, 2025 03:58 AM",Completed,$15.00
+APT900028,B-20165,Annual Physical,"Mar 21, 2026 02:43 AM",Completed,$0.00
+APT901013,B-20127,Lab Work,"Aug 26, 2026 05:16 AM",Completed,$0.00
+APT900264,B-20002,Follow-up,"Sep 20, 2026 05:00 AM",Completed,$0.00
+APT900722,A100055,Vaccination,"May 13, 2026 02:39 PM",Completed,$25.00
+APT901486,A100089,Telehealth Visit,"Oct 29, 2026 07:33 PM",Completed,$15.00
+APT900191,A100024,Telehealth Visit,"Apr 18, 2026 11:26 PM",Completed,$15.00
+APT900706,A100013,Annual Physical,"Apr 16, 2026 03:37 PM",Completed,$0.00
+APT901018,B-20008,Annual Physical,"Jan 18, 2026 11:31 PM",Completed,$15.00
+APT901114,A100119,Lab Work,"Jun 24, 2026 09:16 AM",Completed,$25.00
+APT900153,A100049,Annual Physical,"Jun 15, 2025 09:27 PM",Completed,$40.00
+APT901137,A100004,Annual Physical,"Apr 04, 2026 04:42 PM",Completed,$15.00
+APT901285,A100153,Vaccination,"Oct 09, 2025 08:55 PM",Completed,$40.00
+APT901242,B-20027,Lab Work,"Aug 01, 2026 03:56 PM",Completed,$40.00
+APT901305,B-20124,Follow-up,"Feb 15, 2026 01:38 AM",Completed,$25.00
+APT901200,A100083,Annual Physical,"Jul 06, 2026 04:50 PM",Completed,$40.00
+APT900929,A100102,Annual Physical,"Sep 15, 2026 04:16 PM",Completed,$25.00
+APT900726,A100094,Lab Work,"Sep 29, 2026 04:44 PM",Completed,$15.00
+APT900007,A100050,Telehealth Visit,"Mar 24, 2025 09:27 PM",Completed,$15.00
+APT900681,A100162,Vaccination,"Aug 17, 2026 05:04 PM",Completed,$0.00
+APT901360,B-20097,Lab Work,"Oct 27, 2025 05:57 AM",Completed,$40.00
+APT900083,B-20137,Lab Work,"Nov 18, 2025 03:50 PM",Completed,$40.00
+APT900341,A100132,Telehealth Visit,"Aug 13, 2025 06:03 AM",Completed,$25.00
+APT900825,B-20102,Vaccination,"Apr 03, 2025 07:27 AM",Completed,$25.00
+APT901274,A100054,Follow-up,"Feb 22, 2026 04:52 AM",Completed,$15.00
+APT900347,B-20069,Follow-up,"Sep 12, 2026 11:05 PM",Completed,$25.00
+APT900479,B-20174,Follow-up,"Oct 01, 2025 09:40 AM",Completed,$25.00
+APT900060,B-20158,Annual Physical,"Dec 28, 2025 03:13 PM",Completed,$0.00
+APT900742,A100116,Vaccination,"Jun 26, 2026 02:16 PM",Completed,$25.00
+APT900767,B-20183,Telehealth Visit,"Mar 26, 2026 12:57 PM",Completed,$0.00
+APT900212,B-20106,Follow-up,"Apr 11, 2026 05:39 AM",Completed,$15.00
+APT901024,A100160,Annual Physical,"Nov 01, 2025 11:59 AM",Completed,$15.00
+APT900076,A100095,Annual Physical,"Jun 26, 2026 05:59 PM",Completed,$15.00
+APT900601,A100230,Follow-up,"Sep 06, 2025 08:11 PM",Completed,$0.00
+APT900091,A100099,Telehealth Visit,"Jun 26, 2026 11:21 PM",Completed,$15.00
+APT901480,A100119,Follow-up,"Dec 10, 2025 02:56 PM",Completed,$15.00
+APT900835,B-20047,Lab Work,"Mar 01, 2025 12:18 AM",Completed,$0.00
+APT900003,A100170,Telehealth Visit,"May 09, 2026 02:05 PM",Completed,$15.00
+APT901126,A100035,Telehealth Visit,"Jan 02, 2026 11:23 AM",Completed,$15.00
+APT901415,A100156,Follow-up,"Jan 26, 2025 10:06 AM",Completed,$15.00
+APT901361,B-20158,Vaccination,"Aug 13, 2025 02:53 PM",Completed,$40.00
+APT900598,B-20075,Follow-up,"Jan 15, 2025 12:13 AM",Completed,$15.00
+APT900151,B-20125,Lab Work,"May 28, 2025 01:39 AM",Completed,$15.00
+APT900717,B-20179,Vaccination,"Feb 26, 2026 09:11 PM",Completed,$40.00
+APT900592,A100155,Lab Work,"Jul 17, 2025 08:57 AM",Completed,$25.00
+APT901021,B-20030,Vaccination,"Jan 13, 2025 09:59 AM",Completed,$0.00
+APT901399,B-20114,Follow-up,"Mar 25, 2026 11:25 AM",Completed,$40.00
+APT901136,A100136,Telehealth Visit,"Feb 16, 2026 09:21 AM",Completed,$40.00
+APT901365,B-20145,Annual Physical,"Nov 02, 2026 04:05 AM",Completed,$0.00
+APT900107,B-20134,Follow-up,"May 26, 2025 02:22 AM",Completed,$25.00
+APT900797,B-20142,Annual Physical,"Nov 10, 2026 01:46 PM",Completed,$40.00
+APT901310,A100004,Lab Work,"Jun 25, 2026 02:02 AM",Completed,$0.00
+APT901219,B-20124,Lab Work,"Jun 01, 2025 11:33 PM",Completed,$0.00
+APT901321,A100108,Lab Work,"Oct 06, 2025 07:40 AM",Completed,$40.00
+APT900327,A100131,Vaccination,"May 20, 2026 05:12 AM",Completed,$25.00
+APT900174,B-20142,Lab Work,"Feb 03, 2025 09:57 AM",Completed,$40.00
+APT900663,B-20074,Vaccination,"Jun 10, 2026 12:55 AM",Completed,$25.00
+APT900126,B-20171,Telehealth Visit,"Jun 20, 2026 10:58 PM",Completed,$0.00
+APT901370,B-20083,Follow-up,"Aug 04, 2026 03:48 AM",Completed,$15.00
+APT900769,B-20030,Telehealth Visit,"Nov 17, 2025 01:28 AM",Completed,$15.00
+APT901335,B-20077,Annual Physical,"Jun 10, 2025 06:09 PM",Completed,$25.00
+APT901145,B-20185,Follow-up,"Nov 13, 2025 04:13 PM",Completed,$0.00
+APT900250,B-20014,Telehealth Visit,"May 29, 2025 10:54 PM",Completed,$15.00
+APT901412,B-20111,Vaccination,"Sep 03, 2026 09:11 PM",Completed,$15.00
+APT900551,A100151,Follow-up,"Nov 02, 2025 05:26 PM",Completed,$0.00
+APT901487,A100121,Lab Work,"Jun 22, 2026 06:55 PM",Completed,$40.00
+APT900072,B-20080,Annual Physical,"Mar 23, 2026 05:58 AM",Completed,$25.00
+APT901513,A336479,Lab Work,"May 16, 2026 01:39 PM",Completed,$0.00
+APT900788,A100128,Vaccination,"Sep 18, 2025 03:22 AM",Completed,$0.00
+APT900741,B-20155,Lab Work,"Apr 24, 2025 08:48 PM",Completed,$40.00
+APT901326,B-20139,Lab Work,"Apr 29, 2026 12:18 PM",Completed,$0.00
+APT901512,A354903,Lab Work,"Jul 05, 2026 12:11 AM",Completed,$0.00
+APT900556,A100011,Lab Work,"Nov 30, 2025 05:48 PM",Completed,$40.00
+APT900972,A100092,Follow-up,"Apr 23, 2026 03:18 AM",Completed,$15.00
+APT901314,A100057,Telehealth Visit,"Aug 22, 2025 05:00 PM",Completed,$15.00
+APT900297,B-20201,Vaccination,"Jan 31, 2025 10:19 AM",Completed,$25.00
+APT900891,A100201,Annual Physical,"Sep 15, 2025 08:12 AM",Completed,$25.00
+APT901146,A100140,Vaccination,"Oct 10, 2026 10:34 PM",Completed,$40.00
+APT901269,A100101,Lab Work,"Apr 30, 2025 11:28 PM",Completed,$40.00
+APT901173,A100150,Vaccination,"Oct 22, 2026 02:07 PM",Completed,$0.00
+APT900644,B-20095,Annual Physical,"Jul 09, 2025 01:29 AM",Completed,$25.00
+APT900415,A100036,Telehealth Visit,"Oct 31, 2026 09:01 AM",Completed,$15.00
+APT900143,B-20106,Lab Work,"Nov 05, 2026 03:50 PM",Completed,$0.00
+APT900168,A100112,Telehealth Visit,"Aug 25, 2025 05:07 PM",Completed,$15.00
+APT900209,A100103,Follow-up,"Feb 08, 2026 01:40 PM",Completed,$15.00
+APT901073,B-20194,Follow-up,"Aug 13, 2026 03:04 AM",Completed,$0.00
+APT901135,B-20142,Annual Physical,"May 26, 2026 07:24 PM",Completed,$25.00
+APT901432,A100129,Follow-up,"Sep 27, 2026 03:34 PM",Completed,$0.00
+APT900147,A100025,Vaccination,"Apr 05, 2026 02:53 PM",Completed,$25.00
+APT900848,B-20095,Telehealth Visit,"Oct 11, 2026 06:44 AM",Completed,$25.00
+APT900612,A100174,Follow-up,"Sep 02, 2026 03:40 PM",Completed,$15.00
+APT900737,A100006,Annual Physical,"Jul 24, 2025 02:41 PM",Completed,$25.00
+APT901454,B-20073,Telehealth Visit,"Oct 14, 2025 08:59 PM",Completed,$40.00
+APT901096,B-20081,Lab Work,"Apr 13, 2025 04:03 AM",Completed,$0.00
+APT900711,B-20196,Telehealth Visit,"Aug 31, 2025 01:54 AM",Completed,$40.00
+APT900426,A100112,Telehealth Visit,"Jun 12, 2026 02:26 AM",Completed,$40.00
+APT901288,B-20007,Vaccination,"May 09, 2025 10:21 PM",Completed,$15.00
+APT900989,A100198,Annual Physical,"Nov 27, 2026 09:05 AM",Completed,$0.00
+APT901089,B-20179,Vaccination,"Nov 08, 2026 04:01 PM",Completed,$25.00
+APT900529,B-20159,Follow-up,"Oct 06, 2026 03:26 PM",Completed,$25.00
+APT900820,A100099,Follow-up,"Dec 31, 2025 06:25 PM",Completed,$0.00
+APT900977,A100104,Lab Work,"Mar 05, 2026 04:23 AM",Completed,$25.00
+APT900118,B-20196,Telehealth Visit,"Aug 31, 2025 03:37 PM",Completed,$15.00
+APT900642,B-20118,Annual Physical,"Feb 10, 2026 12:19 PM",Completed,$40.00
+APT900678,A100022,Lab Work,"Oct 11, 2025 04:16 PM",Completed,$15.00
+APT900564,B-20099,Lab Work,"Jun 23, 2025 03:03 PM",Completed,$40.00
+APT901247,B-20077,Lab Work,"Aug 12, 2025 10:17 PM",Completed,$25.00
+APT900457,B-20005,Telehealth Visit,"Jan 03, 2025 08:02 PM",Completed,$25.00
+APT900608,A100027,Follow-up,"Nov 21, 2026 05:38 PM",Completed,$40.00
+APT900938,A100142,Lab Work,"Jul 30, 2026 04:46 AM",Completed,$40.00
+APT901380,B-20158,Follow-up,"Jun 20, 2025 12:14 AM",Completed,$15.00
+APT901306,A100093,Annual Physical,"Apr 27, 2025 06:29 AM",Completed,$15.00
+APT900343,B-20115,Follow-up,"Oct 26, 2026 06:10 AM",Completed,$40.00
+APT901501,A303781,Lab Work,"Jun 20, 2026 03:01 PM",Completed,$0.00
+APT901150,A100046,Follow-up,"Nov 30, 2025 07:45 AM",Completed,$15.00
+APT901209,A100135,Follow-up,"May 18, 2025 02:54 PM",Completed,$25.00
+APT900652,A100113,Annual Physical,"Sep 10, 2025 03:08 PM",Completed,$25.00
+APT900494,B-20152,Vaccination,"Oct 28, 2025 11:08 AM",Completed,$15.00
+APT900552,A100231,Vaccination,"Aug 02, 2025 07:27 PM",Completed,$40.00
+APT900610,A100002,Annual Physical,"Nov 27, 2025 02:30 PM",Completed,$15.00
+APT900365,B-20153,Annual Physical,"Sep 07, 2025 04:51 AM",Completed,$0.00
+APT901366,A100047,Follow-up,"Dec 22, 2025 02:39 AM",Completed,$0.00
+APT900272,B-20013,Vaccination,"Aug 10, 2026 11:05 PM",Completed,$40.00
+APT900454,B-20161,Annual Physical,"Sep 17, 2026 09:07 PM",Completed,$15.00
+APT900338,B-20116,Follow-up,"Feb 17, 2025 07:16 AM",Completed,$25.00
+APT900111,A100005,Vaccination,"Sep 15, 2026 04:38 AM",Completed,$25.00
+APT900804,B-20115,Lab Work,"Oct 09, 2025 08:49 PM",Completed,$25.00
+APT901450,B-20178,Annual Physical,"Feb 15, 2026 09:26 AM",Completed,$0.00
+APT900081,B-20133,Annual Physical,"Jan 15, 2026 11:47 AM",Completed,$25.00
+APT901059,B-20089,Vaccination,"May 13, 2026 01:04 AM",Completed,$40.00
+APT901303,B-20168,Lab Work,"Jul 05, 2025 12:02 AM",Completed,$15.00
+APT900439,A100026,Annual Physical,"Oct 19, 2026 11:46 PM",Completed,$15.00
+APT900585,B-20073,Lab Work,"Feb 02, 2025 08:24 PM",Completed,$40.00
+APT901417,A100163,Telehealth Visit,"May 02, 2026 06:23 PM",Completed,$0.00
+APT900466,A100214,Vaccination,"May 09, 2025 12:45 AM",Completed,$15.00
+APT900935,A100099,Annual Physical,"Aug 10, 2025 03:02 PM",Completed,$0.00
+APT901032,B-20091,Annual Physical,"Jul 06, 2026 08:53 AM",Completed,$15.00
+APT901212,A100120,Follow-up,"Nov 02, 2026 09:48 AM",Completed,$15.00
+APT901392,A100136,Telehealth Visit,"May 27, 2026 04:31 PM",Completed,$15.00
+APT900351,A100034,Follow-up,"Jan 15, 2026 04:10 AM",Completed,$15.00
+APT900333,B-20113,Telehealth Visit,"Feb 23, 2026 04:35 PM",Completed,$25.00
+APT900934,A100054,Telehealth Visit,"Feb 17, 2025 10:28 AM",Completed,$0.00
+APT900293,A100118,Annual Physical,"Feb 10, 2026 04:47 PM",Completed,$15.00
+APT901416,B-20146,Annual Physical,"Oct 20, 2025 06:45 PM",Completed,$0.00
+APT900826,B-20094,Lab Work,"Jul 03, 2026 09:04 AM",Completed,$0.00
+APT900299,A100019,Vaccination,"Oct 21, 2025 07:58 PM",Completed,$0.00
+APT900535,A100062,Follow-up,"Jan 08, 2025 02:54 PM",Completed,$0.00
+APT900782,B-20084,Lab Work,"Apr 15, 2025 04:28 PM",Completed,$25.00
+APT901206,A100001,Follow-up,"Sep 29, 2025 02:28 PM",Completed,$15.00
+APT900274,B-20154,Follow-up,"Sep 09, 2025 10:14 AM",Completed,$25.00
+APT901471,A100021,Telehealth Visit,"Apr 14, 2026 08:31 PM",Completed,$0.00
+APT901097,A100125,Lab Work,"Aug 21, 2027 12:00 AM",Completed,$40.00
+APT900971,A100143,Follow-up,"Jun 24, 2025 12:47 PM",Completed,$15.00
+APT900430,B-20075,Lab Work,"Dec 21, 2025 09:53 AM",Completed,$25.00
+APT901518,A307493,Lab Work,"Apr 25, 2026 12:11 AM",Completed,$0.00
+APT900816,A100118,Lab Work,"Apr 13, 2025 12:40 PM",Completed,$0.00
+APT900109,B-20199,Annual Physical,"Dec 16, 2025 09:48 AM",Completed,$25.00
+APT900183,B-20028,Annual Physical,"Nov 20, 2025 03:19 PM",Completed,$25.00
+APT900980,B-20011,Annual Physical,"Mar 03, 2026 02:22 PM",Completed,$0.00
+APT901022,A100051,Lab Work,"Apr 23, 2026 10:04 AM",Completed,$15.00
+APT900851,A100064,Lab Work,"Jul 07, 2025 10:02 AM",Completed,$0.00
+APT900240,A100014,Vaccination,"Nov 17, 2025 10:28 AM",Completed,$25.00
+APT900789,A100034,Annual Physical,"Jul 30, 2026 10:20 AM",Completed,$0.00
+APT900427,A100213,Annual Physical,"Mar 01, 2026 06:50 PM",Completed,$40.00
+APT900947,A100032,Vaccination,"Oct 17, 2026 10:08 PM",Completed,$15.00
+APT900883,A100036,Annual Physical,"Mar 11, 2025 12:14 PM",Completed,$40.00
+APT900422,A100003,Lab Work,"Oct 25, 2026 09:10 PM",Completed,$0.00
+APT900983,B-20164,Follow-up,"May 17, 2026 01:25 AM",Completed,$25.00
+APT900397,B-20118,Annual Physical,"Jun 02, 2026 09:37 AM",Completed,$40.00
+APT901099,A100108,Telehealth Visit,"Mar 30, 2025 07:31 PM",Completed,$40.00
+APT901165,A100057,Telehealth Visit,"Oct 27, 2026 03:19 PM",Completed,$25.00
+APT900468,A100076,Telehealth Visit,"Feb 27, 2025 12:26 AM",Completed,$25.00
+APT900639,A100069,Telehealth Visit,"Jun 21, 2025 06:16 PM",Completed,$40.00
+APT900142,A100161,Annual Physical,"Nov 29, 2026 08:31 AM",Completed,$40.00
+APT900670,A100158,Telehealth Visit,"Apr 08, 2025 02:23 AM",Completed,$0.00
+APT900332,A100132,Annual Physical,"Nov 22, 2026 03:23 PM",Completed,$40.00
+APT901138,B-20125,Telehealth Visit,"May 07, 2025 06:56 AM",Completed,$40.00
+APT900441,A100006,Annual Physical,"May 21, 2027 12:00 AM",Completed,$25.00
+APT900790,B-20146,Telehealth Visit,"Aug 26, 2025 10:31 AM",Completed,$0.00
+APT900942,A100033,Telehealth Visit,"Feb 15, 2026 10:11 PM",Completed,$0.00
+APT900398,B-20165,Telehealth Visit,"Aug 27, 2025 03:54 PM",Completed,$40.00
+APT901447,A100009,Lab Work,"Sep 10, 2025 12:34 AM",Completed,$0.00
+APT900374,A100120,Telehealth Visit,"Apr 22, 2026 08:13 PM",Completed,$25.00
+APT900770,B-20191,Vaccination,"Mar 03, 2025 10:51 PM",Completed,$40.00
+APT901258,B-20125,Lab Work,"Feb 28, 2026 05:42 AM",Completed,$25.00
+APT901124,A100227,Telehealth Visit,"Sep 21, 2025 07:08 PM",Completed,$0.00
+APT900533,A100128,Annual Physical,"Nov 08, 2025 04:29 PM",Completed,$0.00
+APT900171,A100053,Telehealth Visit,"Apr 01, 2026 04:02 PM",Completed,$25.00
+APT900309,B-20119,Follow-up,"Jan 27, 2025 03:08 PM",Completed,$40.00
+APT900373,A100121,Telehealth Visit,"Jun 29, 2025 06:32 AM",Completed,$25.00
+APT900854,A100017,Follow-up,"Mar 25, 2026 11:41 AM",Completed,$15.00
+APT901072,B-20117,Lab Work,"Aug 11, 2026 02:35 AM",Completed,$40.00
+APT900189,B-20101,Follow-up,"Mar 27, 2026 03:49 PM",Completed,$25.00
+APT900414,A100154,Follow-up,"Sep 22, 2026 04:56 PM",Completed,$25.00
+APT901227,A100205,Vaccination,"Feb 09, 2025 09:57 AM",Completed,$40.00
+APT900099,B-20178,Annual Physical,"Oct 15, 2026 01:46 PM",Completed,$0.00
+APT900182,B-20157,Follow-up,"Aug 15, 2025 03:10 PM",Completed,$25.00
+APT900869,B-20066,Annual Physical,"May 09, 2026 05:28 PM",Completed,$25.00
+APT900417,B-20140,Vaccination,"Apr 26, 2025 11:04 PM",Completed,$25.00
+APT900181,A100091,Follow-up,"May 20, 2026 10:45 AM",Completed,$0.00
+APT900800,A100056,Follow-up,"May 28, 2026 09:30 AM",Completed,$0.00
+APT900927,A100050,Lab Work,"Apr 04, 2025 06:44 PM",Completed,$15.00
+APT900953,A100015,Vaccination,"Jun 03, 2025 05:06 PM",Completed,$15.00
+APT900413,A100029,Vaccination,"Jul 10, 2026 11:06 AM",Completed,$40.00
+APT900667,A100089,Vaccination,"Feb 08, 2025 04:00 PM",Completed,$40.00
+APT900658,B-20148,Follow-up,"Aug 29, 2025 10:35 AM",Completed,$40.00
+APT900005,B-20179,Telehealth Visit,"Apr 27, 2025 02:39 PM",Completed,$40.00
+APT900402,A100007,Lab Work,"Dec 02, 2025 01:59 PM",Completed,$25.00
+APT901031,A100001,Follow-up,"Nov 23, 2026 08:24 AM",Completed,$15.00
+APT901339,B-20183,Telehealth Visit,"Jul 29, 2025 03:35 AM",Completed,$0.00
+APT900053,A100157,Vaccination,"Sep 10, 2025 01:09 PM",Completed,$15.00
+APT900553,B-20160,Follow-up,"Sep 12, 2025 02:54 AM",Completed,$25.00
+APT901084,B-20188,Lab Work,"Oct 22, 2025 09:03 AM",Completed,$40.00
+APT901155,A100019,Vaccination,"Oct 17, 2025 02:33 AM",Completed,$0.00
+APT900063,B-20045,Follow-up,"Mar 30, 2026 04:55 PM",Completed,$25.00
+APT900331,B-20193,Follow-up,"May 03, 2026 03:23 PM",Completed,$25.00
+APT900587,B-20176,Telehealth Visit,"Feb 25, 2026 05:53 PM",Completed,$15.00
+APT901044,B-20121,Lab Work,"Mar 26, 2026 10:19 PM",Completed,$15.00
+APT900055,B-20015,Follow-up,"Jun 05, 2026 11:26 AM",Completed,$40.00
+APT900418,A100008,Vaccination,"Aug 14, 2025 10:56 AM",Completed,$15.00
+APT901080,B-20178,Follow-up,"Mar 17, 2026 10:46 PM",Completed,$0.00
+APT901029,B-20140,Lab Work,"Jul 11, 2025 02:46 PM",Completed,$15.00
+APT900675,B-20079,Lab Work,"Apr 07, 2025 10:21 PM",Completed,$25.00
+APT900609,A100105,Lab Work,"Jan 23, 2026 10:28 AM",Completed,$25.00
+APT901393,B-20076,Follow-up,"Nov 06, 2026 06:52 PM",Completed,$25.00
+APT901381,A100222,Follow-up,"Mar 02, 2025 08:21 PM",Completed,$15.00
+APT900532,A100202,Vaccination,"Aug 15, 2025 10:01 PM",Completed,$25.00
+APT900110,B-20111,Lab Work,"May 07, 2025 04:46 AM",Completed,$0.00
+APT900657,A100170,Telehealth Visit,"Feb 04, 2026 10:03 PM",Completed,$15.00
+APT901428,B-20043,Lab Work,"Dec 10, 2025 05:41 PM",Completed,$40.00
+APT900496,A100156,Follow-up,"Jul 31, 2026 08:01 PM",Completed,$15.00
+APT900164,B-20154,Follow-up,"Dec 16, 2025 04:30 AM",Completed,$0.00
+APT900833,A100140,Vaccination,"Mar 01, 2026 05:29 AM",Completed,$15.00
+APT901505,A337792,Lab Work,"Jul 08, 2026 07:30 PM",Completed,$0.00
+APT900827,B-20141,Follow-up,"Sep 27, 2026 07:51 PM",Completed,$15.00
+APT901108,B-20141,Vaccination,"Apr 07, 2026 04:54 AM",Completed,$15.00
+APT900306,A100021,Vaccination,"Oct 19, 2026 03:17 AM",Completed,$15.00
+APT901170,A100225,Lab Work,"Jan 15, 2026 11:18 PM",Completed,$0.00
+APT900344,A100224,Annual Physical,"Mar 10, 2025 08:51 AM",Completed,$0.00
+APT900924,A100158,Annual Physical,"Nov 16, 2026 10:56 PM",Completed,$40.00
+APT900301,A100158,Vaccination,"Jun 28, 2026 01:37 PM",Completed,$40.00
+APT900561,A100094,Vaccination,"May 08, 2026 04:49 PM",Completed,$0.00
+APT900572,A100115,Follow-up,"Jan 02, 2026 10:36 AM",Completed,$0.00
+APT901179,B-20075,Vaccination,"Mar 23, 2025 07:02 PM",Completed,$40.00
+APT901371,A100070,Lab Work,"Aug 21, 2025 01:27 AM",Completed,$40.00
+APT900325,B-20010,Vaccination,"Jun 27, 2026 05:17 PM",Completed,$0.00
+APT900431,A100136,Vaccination,"Jun 25, 2026 09:15 PM",Completed,$25.00
+APT901112,B-20063,Vaccination,"Sep 12, 2025 11:17 PM",Completed,$15.00
+APT900747,A100041,Lab Work,"Aug 24, 2025 02:10 AM",Completed,$15.00
+APT900031,B-20182,Follow-up,"Sep 17, 2026 04:42 AM",Completed,$25.00
+APT900473,A100085,Telehealth Visit,"Jun 13, 2026 02:16 PM",Completed,$15.00
+APT900719,A100199,Follow-up,"Feb 28, 2026 05:47 PM",Completed,$25.00
+APT900615,A100059,Lab Work,"Apr 19, 2025 11:07 AM",Completed,$15.00
+APT900621,B-20009,Telehealth Visit,"May 17, 2026 01:35 AM",Completed,$25.00
+APT900387,A100134,Follow-up,"Mar 15, 2025 11:13 PM",Completed,$25.00
+APT900009,B-20077,Annual Physical,"Aug 08, 2025 07:50 AM",Completed,$15.00
+APT901001,A100016,Annual Physical,"Jun 30, 2026 01:33 PM",Completed,$25.00
+APT901050,B-20183,Vaccination,"Feb 25, 2026 07:31 PM",Completed,$15.00
+APT901186,B-20103,Vaccination,"Apr 15, 2026 10:46 PM",Completed,$0.00
+APT900884,A100006,Telehealth Visit,"Oct 06, 2025 10:51 AM",Completed,$15.00
+APT901463,A100115,Lab Work,"Sep 18, 2025 05:33 AM",Completed,$40.00
+APT901345,B-20130,Telehealth Visit,"Oct 25, 2026 07:47 AM",Completed,$15.00
+APT900303,B-20140,Follow-up,"Jun 22, 2025 05:50 AM",Completed,$0.00
+APT900122,B-20162,Telehealth Visit,"Jul 12, 2026 09:13 AM",Completed,$25.00
+APT901458,A100163,Vaccination,"Nov 14, 2025 09:16 PM",Completed,$15.00
+APT900765,A100038,Annual Physical,"Apr 06, 2025 05:47 AM",Completed,$0.00
+APT900084,A100175,Follow-up,"Mar 27, 2026 08:47 AM",Completed,$25.00
+APT900651,B-20153,Annual Physical,"Dec 26, 2025 01:51 PM",Completed,$15.00
+APT900384,A100060,Lab Work,"Jun 18, 2025 07:56 PM",Completed,$15.00
+APT901280,A100073,Annual Physical,"Mar 13, 2025 02:21 PM",Completed,$0.00
+APT900666,A100117,Vaccination,"Aug 16, 2026 06:59 AM",Completed,$40.00
+APT900916,B-20195,Annual Physical,"Apr 27, 2026 12:42 PM",Completed,$25.00
+APT901176,A100089,Vaccination,"May 23, 2026 09:46 AM",Completed,$40.00
+APT900320,B-20185,Follow-up,"Jul 27, 2026 03:08 AM",Completed,$40.00
+APT900350,A100073,Vaccination,"Feb 16, 2025 11:57 PM",Completed,$25.00
+APT900560,A100117,Annual Physical,"Aug 13, 2025 11:35 AM",Completed,$0.00
+APT900944,A100044,Vaccination,"Feb 15, 2025 01:12 AM",Completed,$40.00
+APT901263,A100148,Follow-up,"Apr 29, 2025 10:05 PM",Completed,$15.00
+APT901190,B-20041,Lab Work,"Nov 28, 2025 05:08 PM",Completed,$40.00
+APT901511,A369937,Lab Work,"Oct 11, 2026 02:19 AM",Completed,$0.00
+APT900279,A100110,Vaccination,"Jul 11, 2025 03:04 AM",Completed,$40.00
+APT901006,B-20176,Telehealth Visit,"May 01, 2026 07:55 AM",Completed,$40.00
+APT900485,A100081,Annual Physical,"Oct 01, 2026 11:26 AM",Completed,$40.00
+APT900396,A100129,Lab Work,"Mar 20, 2026 02:25 AM",Completed,$25.00
+APT900739,B-20182,Lab Work,"Sep 13, 2025 06:16 PM",Completed,$15.00
+APT900409,A100080,Telehealth Visit,"Oct 20, 2026 03:37 PM",Completed,$0.00
+APT900805,A100196,Follow-up,"Apr 20, 2026 11:00 PM",Completed,$40.00
+APT901037,B-20066,Annual Physical,"May 18, 2026 06:14 AM",Completed,$0.00
+APT900617,B-20124,Follow-up,"May 26, 2025 09:16 PM",Completed,$25.00
+APT900910,B-20064,Follow-up,"Nov 19, 2026 06:11 AM",Completed,$15.00
+APT900463,A100081,Lab Work,"Feb 09, 2025 07:05 PM",Completed,$15.00
+APT901140,A100179,Lab Work,"Sep 09, 2026 10:27 AM",Completed,$15.00
+APT901436,A100075,Telehealth Visit,"Nov 20, 2026 03:22 AM",Completed,$40.00
+APT900102,A100008,Telehealth Visit,"Sep 01, 2025 06:36 PM",Completed,$40.00
+APT900590,B-20004,Annual Physical,"Aug 03, 2025 03:42 AM",Completed,$15.00
+APT900619,A100070,Telehealth Visit,"Mar 01, 2025 01:22 AM",Completed,$40.00
+APT900773,A100154,Vaccination,"Jan 08, 2026 08:58 PM",Completed,$25.00
+APT901207,A100138,Follow-up,"Mar 16, 2025 07:10 PM",Completed,$40.00
+APT900948,A100156,Vaccination,"Dec 27, 2025 05:41 AM",Completed,$40.00
+APT900662,B-20189,Annual Physical,"Mar 29, 2025 06:11 AM",Completed,$15.00
+APT900349,B-20030,Lab Work,"Apr 29, 2025 11:25 AM",Completed,$25.00
+APT900650,B-20133,Telehealth Visit,"Sep 01, 2026 07:13 PM",Completed,$25.00
+APT901464,A100104,Annual Physical,"Apr 11, 2026 10:01 PM",Completed,$40.00
+APT900469,B-20019,Lab Work,"Jan 06, 2026 02:22 PM",Completed,$15.00
+APT900950,B-20166,Vaccination,"Feb 22, 2026 10:19 PM",Completed,$40.00
+APT901331,A100065,Annual Physical,"Jan 01, 2026 12:47 PM",Completed,$40.00
+APT900366,A100063,Lab Work,"Sep 23, 2026 06:30 AM",Completed,$25.00
+APT901291,A100191,Telehealth Visit,"Jan 06, 2025 01:25 AM",Completed,$0.00
+APT900483,A100127,Vaccination,"Jun 14, 2026 04:28 PM",Completed,$15.00
+APT901279,A100100,Vaccination,"May 26, 2025 01:18 AM",Completed,$40.00
+APT901298,A100042,Lab Work,"Oct 11, 2025 07:03 PM",Completed,$0.00
+APT901125,A100040,Vaccination,"Oct 10, 2025 03:01 PM",Completed,$0.00
+APT900547,B-20095,Lab Work,"Mar 19, 2026 04:15 AM",Completed,$40.00
+APT901061,A100056,Lab Work,"Apr 23, 2026 12:36 PM",Completed,$40.00
+APT901019,A100202,Annual Physical,"Mar 11, 2027 12:00 AM",Completed,$0.00
+APT900946,A100105,Annual Physical,"Feb 02, 2025 10:45 PM",Completed,$0.00
+APT900429,B-20160,Lab Work,"May 15, 2025 12:03 PM",Completed,$15.00
+APT901293,A100147,Telehealth Visit,"Feb 28, 2025 05:30 AM",Completed,$40.00
+APT900404,A100041,Vaccination,"Jan 26, 2026 05:08 AM",Completed,$0.00
+APT900677,B-20181,Follow-up,"Nov 23, 2026 08:10 PM",Completed,$0.00
+APT900425,B-20089,Telehealth Visit,"Sep 14, 2026 01:20 AM",Completed,$40.00
+APT901318,B-20080,Vaccination,"Jul 15, 2026 08:12 PM",Completed,$25.00
+APT900892,B-20175,Telehealth Visit,"Mar 27, 2026 05:29 PM",Completed,$40.00
+APT900849,B-20078,Lab Work,"Oct 22, 2025 10:26 PM",Completed,$0.00
+APT901434,B-20200,Telehealth Visit,"Aug 22, 2026 03:47 PM",Completed,$15.00
+APT900731,A100105,Telehealth Visit,"Sep 16, 2026 09:01 AM",Completed,$0.00
+APT901000,B-20196,Telehealth Visit,"Oct 18, 2025 08:19 PM",Completed,$15.00
+APT900167,A100134,Vaccination,"May 20, 2026 12:46 PM",Completed,$15.00
+APT901283,A100101,Annual Physical,"May 19, 2026 06:47 AM",Completed,$40.00
+APT900525,B-20055,Follow-up,"Apr 17, 2026 04:06 AM",Completed,$0.00
+APT900760,B-20183,Telehealth Visit,"Apr 03, 2026 09:12 AM",Completed,$0.00
+APT900437,B-20108,Follow-up,"Oct 11, 2026 03:28 AM",Completed,$15.00
+APT901383,A100138,Follow-up,"Aug 15, 2026 09:39 AM",Completed,$40.00
+APT900276,B-20082,Telehealth Visit,"Mar 02, 2025 05:56 PM",Completed,$40.00
+APT900964,B-20030,Vaccination,"Jun 03, 2025 10:26 PM",Completed,$25.00
+APT900629,B-20168,Telehealth Visit,"Sep 23, 2025 08:18 PM",Completed,$25.00
+APT900738,B-20145,Vaccination,"Sep 03, 2026 03:53 AM",Completed,$25.00
+APT900185,B-20002,Annual Physical,"Feb 21, 2025 09:21 AM",Completed,$40.00
+APT900130,B-20102,Annual Physical,"Feb 23, 2025 06:23 PM",Completed,$15.00
+APT901408,A100223,Telehealth Visit,"Apr 19, 2026 11:03 AM",Completed,$0.00
+APT900201,A100039,Annual Physical,"Apr 15, 2026 01:42 PM",Completed,$15.00
+APT901317,A100024,Lab Work,"Feb 18, 2025 03:01 PM",Completed,$15.00
+APT900458,A100143,Telehealth Visit,"Sep 25, 2026 03:18 PM",Completed,$40.00
+APT901248,A100113,Lab Work,"Dec 27, 2025 10:43 AM",Completed,$15.00
+APT901359,A100130,Lab Work,"May 26, 2026 06:35 AM",Completed,$25.00
+APT900613,B-20176,Lab Work,"Nov 12, 2026 04:23 AM",Completed,$0.00
+APT900123,A100096,Lab Work,"May 21, 2026 12:49 PM",Completed,$40.00
+APT900776,B-20184,Telehealth Visit,"Apr 13, 2025 04:23 AM",Completed,$40.00
+APT900664,B-20040,Lab Work,"Apr 17, 2025 12:43 PM",Completed,$0.00
+APT901026,A100023,Lab Work,"Sep 18, 2026 07:32 AM",Completed,$0.00
+APT900211,A100037,Follow-up,"Jul 16, 2025 03:15 AM",Completed,$0.00
+APT900862,A100071,Telehealth Visit,"Sep 07, 2026 10:59 PM",Completed,$25.00
+APT900137,A100067,Follow-up,"Jan 13, 2026 06:00 AM",Completed,$40.00
+APT900685,A100069,Follow-up,"Jun 27, 2025 04:03 AM",Completed,$15.00
+APT900273,A100163,Lab Work,"Jun 25, 2025 02:47 PM",Completed,$40.00
+APT901039,B-20168,Vaccination,"Jan 21, 2026 09:13 AM",Completed,$0.00
+APT900319,B-20106,Annual Physical,"Jun 01, 2025 10:05 AM",Completed,$40.00
+APT900899,A100077,Vaccination,"May 10, 2026 11:42 PM",Completed,$0.00
+APT900830,B-20085,Follow-up,"May 07, 2026 10:58 PM",Completed,$40.00
+APT901459,B-20139,Annual Physical,"Apr 21, 2025 09:57 PM",Completed,$40.00
+APT900903,B-20113,Vaccination,"Dec 01, 2026 02:42 AM",Completed,$25.00
+APT900371,B-20056,Annual Physical,"Oct 26, 2025 05:50 AM",Completed,$0.00
+APT901507,A326643,Lab Work,"Feb 28, 2026 05:59 PM",Completed,$0.00
+APT901477,A100057,Telehealth Visit,"Jun 22, 2026 08:16 AM",Completed,$15.00
+APT900635,A100070,Lab Work,"Sep 10, 2025 08:45 AM",Completed,$25.00
+APT901172,B-20146,Vaccination,"May 29, 2026 11:59 AM",Completed,$15.00
+APT900744,A100128,Lab Work,"Jul 13, 2026 09:22 PM",Completed,$40.00
+APT900863,A100222,Vaccination,"Aug 01, 2026 02:06 PM",Completed,$15.00
+APT900908,B-20118,Follow-up,"Sep 22, 2026 04:53 AM",Completed,$25.00
+APT900280,B-20027,Follow-up,"Nov 15, 2026 05:01 AM",Completed,$0.00
+APT900996,B-20193,Vaccination,"Aug 06, 2026 11:19 PM",Completed,$40.00
+APT901332,A100050,Lab Work,"Nov 22, 2025 03:56 AM",Completed,$15.00
+APT900569,A100070,Annual Physical,"Jan 05, 2026 10:15 AM",Completed,$15.00
+APT900380,B-20136,Telehealth Visit,"Jul 20, 2025 05:18 PM",Completed,$25.00
+APT901116,A100095,Telehealth Visit,"Oct 22, 2025 11:27 AM",Completed,$0.00
+APT901110,A100184,Follow-up,"Mar 20, 2025 08:50 AM",Completed,$25.00
+APT900951,B-20132,Follow-up,"Jul 31, 2025 01:26 PM",Completed,$25.00
+APT901055,A100130,Telehealth Visit,"Feb 04, 2026 03:56 AM",Completed,$0.00
+APT900784,A100072,Vaccination,"Feb 10, 2026 01:23 AM",Completed,$15.00
+APT900481,A100187,Annual Physical,"Oct 03, 2026 02:35 PM",Completed,$40.00
+APT900459,A100016,Telehealth Visit,"May 01, 2025 01:38 PM",Completed,$40.00
+APT900322,A100151,Telehealth Visit,"Mar 11, 2026 09:49 AM",Completed,$40.00
+APT901406,A100125,Lab Work,"Jun 06, 2026 01:20 PM",Completed,$15.00
+APT900896,B-20191,Telehealth Visit,"Feb 25, 2025 09:16 PM",Completed,$25.00
+APT900889,B-20067,Vaccination,"Mar 28, 2026 05:04 AM",Completed,$40.00
+APT900206,A100191,Telehealth Visit,"Apr 02, 2025 08:49 AM",Completed,$15.00
+APT900048,B-20107,Follow-up,"Aug 28, 2026 09:17 AM",Completed,$25.00
+APT900871,A100095,Follow-up,"Jan 10, 2026 10:42 PM",Completed,$0.00
+APT900673,B-20032,Annual Physical,"Jun 11, 2026 03:42 PM",Completed,$15.00
+APT900643,B-20093,Annual Physical,"Aug 09, 2025 04:55 PM",Completed,$40.00
+APT901292,B-20083,Follow-up,"Nov 28, 2026 01:46 AM",Completed,$15.00
+APT900340,A100209,Follow-up,"Jul 01, 2026 02:57 AM",Completed,$0.00
+APT900375,A100017,Follow-up,"Feb 23, 2025 02:40 AM",Completed,$25.00
+APT900734,B-20125,Lab Work,"Sep 04, 2025 08:17 PM",Completed,$25.00
+APT901453,A100135,Lab Work,"Feb 01, 2025 07:42 PM",Completed,$40.00
+APT901451,A100008,Telehealth Visit,"Mar 04, 2025 05:23 AM",Completed,$40.00
+APT901262,A100112,Follow-up,"Oct 05, 2026 02:46 PM",Completed,$0.00
+APT900780,A100153,Lab Work,"Jan 07, 2026 08:31 AM",Completed,$25.00
+APT900221,A100172,Telehealth Visit,"Oct 21, 2025 10:41 AM",Completed,$15.00
+APT900753,A100018,Vaccination,"Feb 18, 2025 07:26 PM",Completed,$40.00
+APT900098,B-20180,Telehealth Visit,"Jul 12, 2025 03:59 AM",Completed,$40.00
+APT900633,A100039,Annual Physical,"Feb 08, 2025 07:58 PM",Completed,$0.00
+APT901188,A100153,Lab Work,"May 29, 2026 09:12 AM",Completed,$15.00
+APT900261,B-20156,Lab Work,"Feb 14, 2025 08:11 AM",Completed,$0.00
+APT900200,B-20197,Telehealth Visit,"Mar 24, 2025 04:05 AM",Completed,$0.00
+APT900124,A100176,Vaccination,"May 23, 2025 03:05 PM",Completed,$15.00
+APT900156,A100165,Follow-up,"Oct 15, 2025 03:47 PM",Completed,$0.00
+APT900984,A100227,Lab Work,"Nov 25, 2026 10:12 AM",Completed,$0.00
+APT900812,B-20111,Vaccination,"Jan 30, 2026 11:48 AM",Completed,$25.00
+APT900581,A100097,Vaccination,"Jul 10, 2026 04:03 PM",Completed,$15.00
+APT900607,A100112,Telehealth Visit,"May 04, 2026 03:40 AM",Completed,$15.00
+APT900493,A100019,Annual Physical,"Jul 05, 2025 06:00 PM",Completed,$25.00
+APT901148,A100029,Follow-up,"Apr 01, 2026 08:45 PM",Completed,$40.00
+APT900258,A100006,Telehealth Visit,"Oct 02, 2026 01:12 AM",Completed,$40.00
+APT900907,B-20081,Telehealth Visit,"Oct 20, 2026 03:59 PM",Completed,$40.00
+APT900283,B-20190,Lab Work,"Oct 04, 2026 02:09 PM",Completed,$25.00
+APT901211,A100086,Follow-up,"Feb 11, 2025 03:54 PM",Completed,$25.00
+APT900697,A100096,Telehealth Visit,"Sep 27, 2025 09:19 PM",Completed,$0.00
+APT901312,A100130,Lab Work,"Jan 05, 2025 12:53 PM",Completed,$0.00
+APT900881,A100103,Vaccination,"Jul 04, 2026 03:09 PM",Completed,$15.00
+APT900542,B-20146,Annual Physical,"Jun 02, 2026 11:05 PM",Completed,$0.00
+APT900703,A100104,Annual Physical,"Mar 01, 2026 08:23 AM",Completed,$0.00
+APT901027,B-20136,Lab Work,"May 25, 2025 07:34 AM",Completed,$0.00
+APT901161,A100089,Telehealth Visit,"Mar 16, 2026 10:48 AM",Completed,$40.00
+APT901385,B-20046,Telehealth Visit,"May 08, 2026 06:58 AM",Completed,$15.00
+APT901100,A100177,Vaccination,"Jul 26, 2026 09:25 PM",Completed,$15.00
+APT901045,B-20148,Telehealth Visit,"Jan 10, 2025 01:59 AM",Completed,$0.00
+APT900661,A100179,Annual Physical,"May 20, 2026 07:53 PM",Completed,$25.00
+APT900255,A100003,Annual Physical,"Jan 05, 2025 04:40 PM",Completed,$25.00
+APT901398,A100032,Annual Physical,"Aug 09, 2026 12:14 AM",Completed,$15.00
+APT900256,A100145,Annual Physical,"Dec 14, 2025 04:49 AM",Completed,$40.00
+APT900017,A100029,Annual Physical,"Mar 07, 2025 09:22 PM",Completed,$15.00
+APT900579,B-20175,Annual Physical,"Jul 18, 2025 06:27 AM",Completed,$25.00
+APT900047,A100069,Follow-up,"Dec 20, 2025 09:57 AM",Completed,$15.00
+APT901134,A100015,Follow-up,"Apr 02, 2026 09:45 PM",Completed,$40.00
+APT900379,B-20163,Follow-up,"May 06, 2025 03:16 PM",Completed,$25.00
+APT900704,A100086,Follow-up,"Jun 11, 2025 02:53 AM",Completed,$25.00
+APT900885,A100097,Lab Work,"Dec 09, 2025 07:16 AM",Completed,$0.00
+APT900199,B-20115,Telehealth Visit,"Apr 09, 2026 12:42 AM",Completed,$15.00
+APT900795,B-20070,Vaccination,"Nov 09, 2025 03:36 PM",Completed,$0.00
+APT900680,B-20136,Vaccination,"Oct 16, 2025 08:51 AM",Completed,$40.00
+APT900125,A100062,Telehealth Visit,"Jun 26, 2025 08:58 PM",Completed,$40.00
+APT900766,B-20162,Vaccination,"Oct 01, 2026 02:57 AM",Completed,$15.00
+APT900138,B-20035,Follow-up,"Jun 30, 2026 11:05 PM",Completed,$40.00
+APT901040,A100125,Vaccination,"Jun 15, 2025 11:45 AM",Completed,$15.00
+APT900616,B-20077,Follow-up,"Nov 13, 2025 11:08 PM",Completed,$15.00
+APT900599,A100148,Telehealth Visit,"Aug 26, 2025 07:14 PM",Completed,$15.00
+APT900492,A100125,Annual Physical,"Apr 27, 2025 02:16 PM",Completed,$0.00
+APT900919,A100224,Telehealth Visit,"Jun 13, 2025 07:41 AM",Completed,$25.00
+APT900363,A100041,Follow-up,"Mar 18, 2025 09:20 PM",Completed,$40.00
+APT900040,B-20116,Annual Physical,"Apr 05, 2025 02:47 PM",Completed,$40.00
+APT900305,A100126,Vaccination,"May 30, 2025 09:09 AM",Completed,$40.00
+APT900296,B-20167,Telehealth Visit,"Feb 22, 2026 09:40 PM",Completed,$40.00
+APT900108,B-20044,Follow-up,"Oct 26, 2026 08:19 PM",Completed,$25.00
+APT901375,A100116,Annual Physical,"Jan 09, 2026 01:36 AM",Completed,$25.00
+APT901098,B-20035,Follow-up,"Oct 19, 2025 11:52 AM",Completed,$40.00
+APT900923,A100026,Annual Physical,"Dec 22, 2025 09:20 AM",Completed,$15.00
+APT900032,A100011,Vaccination,"Oct 26, 2026 01:05 PM",Completed,$40.00
+APT900684,A100116,Telehealth Visit,"Nov 11, 2026 03:32 AM",Completed,$25.00
+APT901409,A100173,Annual Physical,"Aug 11, 2025 01:38 PM",Completed,$15.00
+APT901224,B-20019,Lab Work,"Aug 10, 2025 02:30 PM",Completed,$15.00
+APT900939,A100119,Lab Work,"Aug 07, 2026 02:26 AM",Completed,$15.00
+APT901162,B-20135,Annual Physical,"Jan 08, 2026 09:05 AM",Completed,$0.00
+APT901519,A368053,Lab Work,"Feb 10, 2026 04:43 AM",Completed,$0.00
+APT900310,A100193,Annual Physical,"Jun 30, 2025 03:28 PM",Completed,$40.00
+APT900352,B-20196,Vaccination,"Nov 21, 2025 04:52 AM",Completed,$15.00
+APT900962,A100161,Lab Work,"Oct 22, 2025 10:43 AM",Completed,$25.00
+APT901082,A100161,Vaccination,"Sep 04, 2026 02:43 AM",Completed,$25.00
+APT900828,A100003,Vaccination,"Nov 29, 2026 04:31 PM",Completed,$0.00
+APT901313,B-20142,Follow-up,"Nov 15, 2026 06:48 PM",Completed,$40.00
+APT901425,A100022,Lab Work,"Jan 27, 2026 03:56 AM",Completed,$0.00
+APT900877,B-20034,Lab Work,"Mar 03, 2025 05:03 PM",Completed,$25.00
+APT901405,A100003,Telehealth Visit,"Feb 20, 2026 01:24 PM",Completed,$25.00
+APT901426,B-20100,Telehealth Visit,"Jul 17, 2025 06:46 AM",Completed,$40.00
+APT901079,A100135,Annual Physical,"May 03, 2026 06:06 AM",Completed,$25.00
+APT900121,A100065,Annual Physical,"Oct 25, 2026 05:01 AM",Completed,$15.00
+APT900655,A100025,Telehealth Visit,"Sep 17, 2026 06:08 PM",Completed,$25.00
+APT900975,A100099,Vaccination,"Apr 08, 2027 12:00 AM",Completed,$40.00
+APT900172,B-20162,Follow-up,"Nov 05, 2025 03:45 AM",Completed,$40.00
+APT901465,B-20003,Lab Work,"Aug 17, 2025 09:49 PM",Completed,$25.00
+APT900563,B-20125,Vaccination,"Feb 11, 2025 01:35 AM",Completed,$0.00
+APT900235,A100014,Telehealth Visit,"Feb 20, 2026 01:35 PM",Completed,$15.00
+APT900195,B-20185,Vaccination,"May 10, 2025 08:02 AM",Completed,$0.00
+APT900699,B-20079,Follow-up,"Nov 09, 2025 03:39 AM",Completed,$15.00
+APT900914,B-20046,Lab Work,"Apr 01, 2025 09:55 AM",Completed,$40.00
+APT901319,B-20071,Telehealth Visit,"Jan 08, 2025 08:30 PM",Completed,$0.00
+APT900249,A100038,Follow-up,"Jun 01, 2026 01:16 PM",Completed,$15.00
+APT900815,B-20121,Follow-up,"Dec 29, 2025 11:26 PM",Completed,$40.00
+APT901422,A100118,Lab Work,"May 05, 2025 12:50 PM",Completed,$15.00
+APT900915,B-20144,Follow-up,"Nov 16, 2026 02:06 PM",Completed,$25.00
+APT900618,B-20176,Annual Physical,"May 26, 2026 05:38 AM",Completed,$40.00
+APT901474,B-20125,Lab Work,"Mar 26, 2026 02:03 PM",Completed,$15.00
+APT900278,B-20099,Annual Physical,"Apr 18, 2025 05:50 AM",Completed,$15.00
+APT900623,B-20172,Follow-up,"Feb 05, 2026 03:17 PM",Completed,$0.00
+APT901142,B-20124,Lab Work,"Sep 16, 2026 06:13 AM",Completed,$25.00
+APT900196,B-20092,Lab Work,"Dec 01, 2026 12:56 AM",Completed,$25.00
+APT900930,A100235,Annual Physical,"May 30, 2026 06:55 AM",Completed,$15.00
+APT901516,A314542,Lab Work,"Sep 14, 2026 07:04 PM",Completed,$0.00
+APT900777,B-20085,Lab Work,"Jul 11, 2026 03:25 PM",Completed,$25.00
+APT900405,A100137,Vaccination,"Feb 16, 2026 03:24 AM",Completed,$15.00
+APT901067,A100130,Vaccination,"Mar 22, 2026 08:19 PM",Completed,$40.00
+APT901014,B-20145,Lab Work,"Apr 18, 2026 10:20 PM",Completed,$40.00
+APT900679,A100158,Telehealth Visit,"Oct 07, 2025 06:18 AM",Completed,$0.00
+APT900768,B-20190,Vaccination,"Mar 25, 2025 11:10 PM",Completed,$40.00
+APT900604,A100208,Telehealth Visit,"Dec 05, 2025 01:42 PM",Completed,$15.00
+APT900774,A100096,Telehealth Visit,"Apr 03, 2025 03:40 AM",Completed,$25.00
+APT901411,A100230,Lab Work,"Apr 03, 2025 05:02 AM",Completed,$15.00
+APT901419,A100002,Telehealth Visit,"Feb 10, 2025 12:51 PM",Completed,$40.00
+APT901220,A100014,Lab Work,"Jun 08, 2026 06:19 PM",Completed,$0.00
+APT900952,A100069,Telehealth Visit,"Nov 19, 2026 06:41 PM",Completed,$25.00
+APT900987,A100057,Annual Physical,"Jan 26, 2026 02:53 AM",Completed,$25.00
+APT901201,B-20195,Annual Physical,"Oct 20, 2025 02:27 AM",Completed,$0.00
+APT900507,A100079,Lab Work,"Jul 13, 2026 01:06 PM",Completed,$25.00
+APT900059,B-20099,Annual Physical,"Mar 06, 2025 08:28 PM",Completed,$0.00
+APT900917,A100015,Annual Physical,"Mar 01, 2025 08:28 AM",Completed,$40.00
+APT900295,B-20048,Annual Physical,"Jun 23, 2025 11:59 AM",Completed,$0.00
+APT900271,A100004,Annual Physical,"Nov 14, 2026 10:05 PM",Completed,$0.00
+APT900288,A100050,Annual Physical,"Mar 09, 2026 12:41 PM",Completed,$25.00
+APT900669,A100023,Telehealth Visit,"Oct 19, 2026 11:20 PM",Completed,$40.00
+APT900290,A100030,Annual Physical,"Feb 10, 2026 08:01 AM",Completed,$25.00
+APT900215,B-20163,Lab Work,"Mar 06, 2026 06:43 PM",Completed,$25.00
+APT900260,B-20142,Telehealth Visit,"Feb 18, 2025 02:13 AM",Completed,$40.00
+APT901289,B-20089,Vaccination,"Apr 02, 2026 08:11 PM",Completed,$15.00
+APT901020,A100152,Vaccination,"Apr 16, 2026 02:56 AM",Completed,$0.00
+APT900329,B-20140,Annual Physical,"Sep 19, 2025 10:02 PM",Completed,$25.00
+APT900061,A100107,Lab Work,"Dec 26, 2025 04:30 AM",Completed,$15.00
+APT900846,B-20066,Vaccination,"Sep 01, 2025 12:31 AM",Completed,$25.00
+APT900001,B-20095,Vaccination,"Jan 23, 2025 01:06 PM",Completed,$40.00
+APT900222,B-20057,Follow-up,"Sep 16, 2026 10:53 AM",Completed,$0.00
+APT900242,B-20099,Annual Physical,"Feb 11, 2025 03:40 AM",Completed,$15.00
+APT901255,A100013,Follow-up,"Aug 03, 2026 11:07 AM",Completed,$0.00
+APT901203,B-20127,Lab Work,"Aug 28, 2025 04:38 PM",Completed,$25.00
+APT901198,A100034,Annual Physical,"Jan 25, 2025 12:53 PM",Completed,$25.00
+APT901238,A100077,Lab Work,"Aug 22, 2026 06:06 PM",Completed,$15.00
+APT901301,B-20092,Lab Work,"May 11, 2025 08:28 AM",Completed,$25.00
+APT900602,A100235,Lab Work,"Jul 09, 2025 10:09 PM",Completed,$25.00
+APT900956,A100182,Follow-up,"Jan 25, 2025 08:19 AM",Completed,$25.00
+APT901048,A100119,Telehealth Visit,"Aug 23, 2026 11:30 AM",Completed,$0.00
+APT901355,A100197,Follow-up,"Sep 03, 2025 07:30 PM",Completed,$15.00
+APT900400,A100014,Vaccination,"Mar 17, 2025 05:22 AM",Completed,$40.00
+APT900335,B-20186,Vaccination,"May 30, 2025 10:48 PM",Completed,$0.00
+APT900521,B-20112,Follow-up,"Mar 24, 2025 04:00 AM",Completed,$0.00
+APT900042,B-20162,Lab Work,"Jun 22, 2025 05:27 AM",Completed,$15.00
+APT900901,A100075,Follow-up,"Sep 16, 2025 09:23 AM",Completed,$40.00
+APT900886,B-20119,Vaccination,"Apr 25, 2025 03:30 PM",Completed,$0.00
+APT901496,A100068,Vaccination,"Aug 25, 2025 08:53 PM",Completed,$15.00
+APT900499,A100071,Follow-up,"Feb 01, 2026 11:21 AM",Completed,$25.00
+APT900484,B-20049,Lab Work,"Feb 01, 2025 11:21 PM",Completed,$15.00
+APT900315,A100158,Annual Physical,"Nov 10, 2026 01:48 AM",Completed,$15.00
+APT900514,A100145,Follow-up,"Nov 21, 2026 06:39 PM",Completed,$25.00
+APT901264,B-20098,Telehealth Visit,"Dec 01, 2026 03:35 AM",Completed,$40.00
+APT901011,B-20013,Vaccination,"Jul 10, 2026 05:59 PM",Completed,$0.00
+APT901213,A100039,Annual Physical,"Feb 11, 2025 02:49 PM",Completed,$15.00
+APT900636,A100064,Telehealth Visit,"Jan 04, 2025 08:41 PM",Completed,$15.00
+APT900388,A100127,Lab Work,"Oct 27, 2026 06:18 AM",Completed,$15.00
+APT901333,A100049,Annual Physical,"Jul 26, 2025 10:33 AM",Completed,$40.00
+APT900631,B-20011,Vaccination,"Jan 04, 2026 02:23 AM",Completed,$0.00
+APT901499,A100059,Vaccination,"Feb 04, 2025 08:26 AM",Completed,$0.00
+APT901438,A100158,Follow-up,"Oct 18, 2026 01:25 PM",Completed,$0.00
+APT901016,B-20110,Lab Work,"Apr 07, 2026 02:41 PM",Completed,$0.00
+APT901467,A100155,Follow-up,"Sep 13, 2025 10:55 AM",Completed,$40.00
+APT901337,B-20155,Lab Work,"Jun 05, 2026 10:12 AM",Completed,$15.00
+APT901223,B-20138,Annual Physical,"Oct 21, 2025 12:02 AM",Completed,$40.00
+APT901066,A100041,Lab Work,"Jul 08, 2026 08:58 PM",Completed,$40.00
+APT900034,A100005,Vaccination,"Jun 02, 2025 09:19 PM",Completed,$0.00
+APT901443,A100080,Vaccination,"Sep 06, 2026 07:16 PM",Completed,$25.00
+APT900890,B-20141,Annual Physical,"Mar 03, 2025 08:59 AM",Completed,$0.00
+APT900165,B-20040,Vaccination,"Oct 17, 2025 05:54 AM",Completed,$0.00
+APT901180,B-20179,Lab Work,"Jan 04, 2026 10:18 AM",Completed,$40.00
+APT900665,A100021,Vaccination,"Oct 19, 2026 06:05 AM",Completed,$40.00
+APT900840,A100054,Follow-up,"Aug 21, 2026 05:47 PM",Completed,$15.00
+APT900683,B-20172,Follow-up,"Aug 04, 2025 10:49 AM",Completed,$0.00
+APT901241,A100147,Lab Work,"Jul 25, 2026 08:17 AM",Completed,$25.00
+APT900595,A100041,Lab Work,"Mar 13, 2026 01:24 AM",Completed,$40.00
+APT901390,A100181,Annual Physical,"Jul 09, 2025 08:45 PM",Completed,$25.00
+APT901353,B-20113,Annual Physical,"Dec 23, 2025 03:51 PM",Completed,$0.00
+APT900077,A100125,Telehealth Visit,"Jan 31, 2026 08:44 PM",Completed,$25.00
+APT900166,A100044,Lab Work,"Jan 08, 2026 12:24 AM",Completed,$0.00
+APT901395,A100108,Vaccination,"Jun 24, 2025 09:23 AM",Completed,$25.00
+APT900267,A100114,Telehealth Visit,"Nov 01, 2026 02:21 PM",Completed,$15.00
+APT901509,A332277,Lab Work,"Apr 06, 2026 08:23 PM",Completed,$0.00
+APT900403,A100152,Telehealth Visit,"Jun 29, 2026 05:22 AM",Completed,$15.00
+APT901469,A100122,Annual Physical,"Jan 09, 2026 12:51 PM",Completed,$25.00
+APT901367,B-20052,Lab Work,"Jul 28, 2025 05:04 PM",Completed,$40.00
+APT901287,A100215,Annual Physical,"Feb 09, 2026 01:32 PM",Completed,$0.00
+APT900149,A100233,Lab Work,"Feb 25, 2025 04:51 AM",Completed,$40.00
+APT901304,A100185,Lab Work,"Jun 30, 2025 10:23 PM",Completed,$40.00
+APT900985,B-20173,Annual Physical,"Apr 17, 2025 11:57 PM",Completed,$25.00
+APT900444,A100075,Vaccination,"Jan 30, 2027 12:00 AM",Completed,$40.00
+APT901259,B-20123,Vaccination,"Sep 04, 2026 12:35 AM",Completed,$25.00
+APT901439,A100147,Annual Physical,"Nov 04, 2025 04:06 AM",Completed,$25.00
+APT900821,B-20024,Lab Work,"May 10, 2026 02:49 PM",Completed,$40.00
+APT900809,A100062,Telehealth Visit,"Aug 25, 2026 06:06 AM",Completed,$15.00
+APT900637,A100157,Lab Work,"Jan 05, 2026 04:33 AM",Completed,$15.00
+APT900580,B-20133,Vaccination,"Nov 06, 2025 06:26 PM",Completed,$0.00
+APT901132,A100086,Annual Physical,"Aug 19, 2025 06:19 AM",Completed,$0.00
+APT901102,B-20059,Vaccination,"Jun 15, 2025 02:40 AM",Completed,$0.00
+APT901449,A100015,Annual Physical,"May 28, 2026 06:54 PM",Completed,$15.00
+APT900480,A100013,Telehealth Visit,"Sep 24, 2025 08:52 PM",Completed,$0.00
+APT900645,A100142,Follow-up,"Dec 27, 2025 08:45 AM",Completed,$25.00
+APT900026,A100231,Vaccination,"Nov 12, 2025 04:04 AM",Completed,$0.00
+APT900847,B-20154,Follow-up,"Sep 19, 2025 05:49 AM",Completed,$15.00
+APT901017,B-20063,Vaccination,"Mar 11, 2025 06:05 AM",Completed,$40.00
+APT900424,B-20123,Telehealth Visit,"Jun 07, 2026 03:59 AM",Completed,$40.00
+APT900346,B-20099,Vaccination,"May 06, 2026 01:54 AM",Completed,$15.00
+APT901364,A100103,Vaccination,"Dec 02, 2025 11:09 PM",Completed,$25.00
+APT900562,A100021,Telehealth Visit,"Nov 11, 2026 08:00 AM",Completed,$25.00
+APT901515,A314277,Lab Work,"Jul 25, 2026 07:06 PM",Completed,$0.00
+APT901296,A100224,Annual Physical,"Sep 11, 2026 05:42 PM",Completed,$0.00
+APT900745,A100139,Vaccination,"Apr 28, 2026 09:19 PM",Completed,$40.00
+APT901344,A100114,Vaccination,"Jul 26, 2025 05:12 PM",Completed,$40.00
+APT900898,B-20093,Vaccination,"Jan 20, 2026 05:05 AM",Completed,$40.00
+APT900194,B-20140,Vaccination,"Apr 26, 2025 06:04 AM",Completed,$25.00
+APT900460,B-20097,Lab Work,"Oct 21, 2025 10:45 PM",Completed,$15.00
+APT900064,A100074,Lab Work,"Dec 19, 2025 02:47 PM",Completed,$15.00
+APT901309,B-20176,Lab Work,"Mar 23, 2025 05:35 PM",Completed,$25.00
+APT901087,A100166,Telehealth Visit,"Aug 09, 2025 05:43 PM",Completed,$15.00
+APT901009,B-20201,Follow-up,"Aug 27, 2025 01:43 AM",Completed,$25.00
+APT901023,B-20096,Lab Work,"Apr 22, 2026 12:46 AM",Completed,$0.00
+APT900364,B-20009,Lab Work,"Feb 09, 2026 04:02 AM",Completed,$15.00
+APT900656,B-20079,Lab Work,"Aug 08, 2025 03:56 PM",Completed,$25.00
+APT900733,B-20094,Follow-up,"Mar 18, 2026 10:20 PM",Completed,$15.00
+APT901330,B-20117,Vaccination,"Aug 26, 2026 01:58 PM",Completed,$15.00
+APT900945,B-20127,Telehealth Visit,"Jun 06, 2025 11:47 AM",Completed,$15.00
+APT900039,A100086,Lab Work,"Aug 20, 2026 08:47 PM",Completed,$40.00
+APT901315,B-20072,Follow-up,"Dec 23, 2025 07:09 PM",Completed,$0.00
+APT900490,B-20085,Follow-up,"Dec 05, 2025 06:02 PM",Completed,$0.00
+APT901281,B-20012,Lab Work,"Sep 16, 2025 02:24 AM",Completed,$40.00
+APT901115,A100198,Annual Physical,"Aug 31, 2026 10:44 PM",Completed,$25.00
+APT901278,A100218,Follow-up,"Dec 29, 2025 12:59 PM",Completed,$15.00
+APT900808,B-20079,Annual Physical,"Sep 13, 2026 04:55 PM",Completed,$15.00
+APT901414,B-20156,Telehealth Visit,"Mar 21, 2026 11:33 AM",Completed,$0.00
+APT900410,B-20002,Lab Work,"May 27, 2025 08:59 AM",Completed,$40.00
+APT900354,A100010,Lab Work,"Mar 25, 2026 08:10 PM",Completed,$15.00
+APT900735,B-20112,Lab Work,"Feb 26, 2026 12:17 AM",Completed,$15.00
+APT900620,B-20092,Follow-up,"Aug 21, 2025 12:55 PM",Completed,$0.00
+APT900822,A100054,Follow-up,"Oct 11, 2026 07:01 AM",Completed,$0.00
+APT901311,B-20159,Follow-up,"Dec 21, 2025 05:21 PM",Completed,$0.00
+APT901246,B-20156,Vaccination,"Jan 09, 2026 09:05 PM",Completed,$15.00
+APT900497,A100028,Vaccination,"Aug 01, 2026 03:32 PM",Completed,$0.00
+APT900541,A100063,Annual Physical,"Dec 02, 2025 06:13 AM",Completed,$40.00
+APT901151,A100082,Annual Physical,"May 09, 2026 07:23 AM",Completed,$15.00
+APT901005,A100125,Annual Physical,"Jul 11, 2026 03:14 AM",Completed,$25.00
+APT901378,B-20080,Vaccination,"May 03, 2025 02:08 PM",Completed,$25.00
+APT901348,B-20023,Vaccination,"Feb 10, 2025 11:00 AM",Completed,$0.00
+APT900660,A100108,Vaccination,"May 13, 2026 11:39 PM",Completed,$15.00
+APT901374,B-20154,Telehealth Visit,"Nov 12, 2025 11:26 PM",Completed,$0.00
+APT900089,A100116,Vaccination,"Apr 12, 2026 05:57 AM",Completed,$15.00
+APT900921,A100178,Follow-up,"Sep 03, 2025 01:51 PM",Completed,$0.00
+APT900399,B-20041,Telehealth Visit,"Dec 24, 2025 01:05 AM",Completed,$40.00
+APT900050,A100067,Follow-up,"Sep 25, 2026 02:12 AM",Completed,$25.00
+APT901025,B-20077,Vaccination,"Oct 02, 2026 05:11 PM",Completed,$0.00
+APT901460,B-20153,Lab Work,"Nov 28, 2025 03:37 PM",Completed,$0.00
+APT901052,A100168,Telehealth Visit,"Feb 26, 2026 09:02 PM",Completed,$15.00
+APT900966,A100221,Telehealth Visit,"Apr 05, 2026 11:41 AM",Completed,$40.00
+APT900462,B-20028,Follow-up,"Jan 01, 2026 07:19 AM",Completed,$15.00
+APT901043,B-20145,Lab Work,"Jul 02, 2026 02:26 AM",Completed,$15.00
+APT901078,A100090,Telehealth Visit,"May 07, 2026 06:04 PM",Completed,$40.00
+APT900262,A100069,Follow-up,"Jan 15, 2026 01:08 AM",Completed,$25.00
+APT900117,A100120,Telehealth Visit,"Feb 12, 2026 10:44 AM",Completed,$25.00
+APT900998,A100076,Vaccination,"Nov 19, 2025 04:55 AM",Completed,$15.00
+APT900245,A100157,Annual Physical,"Sep 01, 2026 09:50 AM",Completed,$15.00
+APT900348,A100090,Lab Work,"Dec 04, 2025 05:50 PM",Completed,$0.00
+APT901149,A100009,Lab Work,"Oct 07, 2025 05:20 PM",Completed,$15.00
+APT900316,B-20154,Follow-up,"Feb 24, 2026 08:32 PM",Completed,$25.00
+APT900940,A100065,Lab Work,"Feb 11, 2025 07:02 PM",Completed,$15.00
+APT901191,B-20107,Annual Physical,"Nov 08, 2026 08:35 PM",Completed,$15.00
+APT900202,A100187,Annual Physical,"Jun 13, 2025 09:47 PM",Completed,$40.00
+APT900025,B-20126,Annual Physical,"Feb 10, 2026 06:03 PM",Completed,$40.00
+APT900624,A100235,Annual Physical,"Aug 04, 2025 10:56 AM",Completed,$15.00
+APT901139,B-20165,Follow-up,"Jul 14, 2025 09:57 AM",Completed,$25.00
+APT900802,A100092,Telehealth Visit,"Feb 27, 2025 02:49 AM",Completed,$25.00
+APT901092,A100186,Annual Physical,"Nov 14, 2025 11:48 AM",Completed,$15.00
+APT901033,B-20080,Annual Physical,"Aug 12, 2026 05:06 PM",Completed,$25.00
+APT901127,B-20187,Telehealth Visit,"Nov 11, 2025 04:57 AM",Completed,$25.00
+APT900696,B-20076,Telehealth Visit,"May 14, 2026 05:14 PM",Completed,$15.00
+APT901121,B-20035,Telehealth Visit,"Jul 14, 2026 02:54 AM",Completed,$40.00
+APT901485,A100073,Annual Physical,"Sep 23, 2026 09:05 AM",Completed,$0.00
+APT900538,A100117,Vaccination,"Sep 11, 2026 03:20 AM",Completed,$0.00
+APT900115,A100140,Annual Physical,"Nov 08, 2026 07:48 AM",Completed,$25.00
+APT900600,A100143,Vaccination,"May 24, 2026 04:10 AM",Completed,$0.00
+APT900758,A100056,Lab Work,"Feb 22, 2025 10:28 AM",Completed,$15.00
+APT900646,B-20191,Annual Physical,"Jul 07, 2025 09:33 AM",Completed,$25.00
+APT900203,B-20133,Vaccination,"Aug 09, 2026 12:46 AM",Completed,$15.00
+APT900443,A100135,Telehealth Visit,"Jan 26, 2026 04:55 AM",Completed,$15.00
+APT900698,A100104,Vaccination,"Jan 19, 2025 02:08 AM",Completed,$40.00
+APT900839,B-20200,Telehealth Visit,"Dec 27, 2025 11:08 AM",Completed,$40.00
+APT900879,A100118,Telehealth Visit,"Jun 20, 2026 02:36 AM",Completed,$25.00
+APT901275,B-20073,Annual Physical,"Aug 05, 2026 08:03 AM",Completed,$15.00
+APT900294,A100091,Telehealth Visit,"Jan 15, 2026 03:23 PM",Completed,$0.00
+APT901433,A100033,Lab Work,"Mar 16, 2026 02:41 AM",Completed,$0.00
+APT900870,A100215,Vaccination,"Sep 13, 2026 02:40 AM",Completed,$40.00
+APT900419,A100104,Follow-up,"Dec 12, 2025 06:56 AM",Completed,$40.00
+APT901341,A100124,Follow-up,"Nov 13, 2026 06:37 PM",Completed,$15.00
+APT901299,B-20138,Annual Physical,"Mar 05, 2025 08:22 PM",Completed,$40.00
+APT900710,B-20147,Vaccination,"Aug 21, 2026 06:26 PM",Completed,$15.00
+APT900988,B-20073,Follow-up,"Jul 20, 2025 09:09 PM",Completed,$40.00
+APT900314,A100039,Lab Work,"Jul 04, 2026 10:49 AM",Completed,$25.00
+APT901057,B-20164,Lab Work,"Sep 10, 2025 12:02 PM",Completed,$15.00
+APT900313,A100064,Lab Work,"Jun 03, 2025 07:30 AM",Completed,$25.00
+APT900787,B-20096,Follow-up,"Nov 05, 2026 11:59 PM",Completed,$40.00
+APT900175,A100066,Annual Physical,"Jun 16, 2025 05:49 AM",Completed,$40.00
+APT900394,B-20108,Follow-up,"Jul 21, 2026 10:51 PM",Completed,$15.00
+APT900819,B-20138,Vaccination,"Nov 17, 2025 09:43 PM",Completed,$25.00
+APT901205,B-20115,Annual Physical,"Mar 15, 2026 05:54 AM",Completed,$40.00
+APT900230,A100108,Annual Physical,"Mar 16, 2025 01:44 PM",Completed,$40.00
+APT900834,A100056,Lab Work,"Dec 27, 2025 08:09 AM",Completed,$25.00
+APT901473,B-20102,Follow-up,"Jul 04, 2025 04:34 AM",Completed,$0.00
+APT901004,A100158,Follow-up,"Dec 26, 2025 03:26 PM",Completed,$15.00
+APT901160,B-20168,Telehealth Visit,"Aug 14, 2025 09:59 PM",Completed,$40.00
+APT901189,A100107,Lab Work,"Feb 24, 2025 04:14 AM",Completed,$40.00
+APT900136,A100205,Annual Physical,"Dec 20, 2025 12:11 PM",Completed,$40.00
+APT900277,A100199,Lab Work,"Jul 24, 2025 02:18 AM",Completed,$40.00
+APT900455,B-20092,Telehealth Visit,"Jan 22, 2026 03:50 PM",Completed,$0.00
+APT900239,A100184,Vaccination,"Sep 07, 2026 09:04 PM",Completed,$15.00
+APT900146,A100108,Follow-up,"Oct 11, 2025 08:56 AM",Completed,$25.00
+APT900872,B-20068,Lab Work,"Jan 05, 2025 07:51 PM",Completed,$0.00
+APT901466,A100221,Follow-up,"Nov 28, 2025 05:02 PM",Completed,$25.00
+APT900748,B-20002,Telehealth Visit,"Apr 23, 2025 02:17 PM",Completed,$0.00
+APT900386,B-20034,Annual Physical,"Oct 31, 2026 05:10 PM",Completed,$25.00
+APT901147,A100184,Follow-up,"Nov 05, 2026 12:52 PM",Completed,$15.00
+APT900135,B-20199,Lab Work,"Jun 02, 2026 06:45 PM",Completed,$25.00
+APT900226,A100170,Lab Work,"Oct 22, 2025 08:26 PM",Completed,$15.00
+APT901276,A100103,Lab Work,"Aug 01, 2026 07:04 PM",Completed,$0.00
+APT900736,B-20153,Lab Work,"Apr 01, 2025 07:32 AM",Completed,$15.00
+APT900489,A100126,Follow-up,"Aug 29, 2026 09:05 AM",Completed,$15.00
+APT901054,B-20100,Annual Physical,"Feb 03, 2026 06:44 PM",Completed,$0.00
+APT900065,A100082,Lab Work,"Feb 07, 2026 05:11 PM",Completed,$25.00
+APT900159,B-20132,Vaccination,"Apr 01, 2025 03:16 PM",Completed,$15.00
+APT900370,A100019,Follow-up,"Sep 23, 2026 06:33 PM",Completed,$0.00
+APT900965,B-20086,Follow-up,"May 27, 2026 01:41 AM",Completed,$15.00
+APT900506,A100144,Follow-up,"Sep 30, 2026 11:20 AM",Completed,$40.00
+APT900841,B-20106,Annual Physical,"Jun 18, 2025 10:48 PM",Completed,$15.00
+APT901243,A100143,Telehealth Visit,"Oct 09, 2026 09:52 AM",Completed,$15.00
+APT900702,B-20049,Follow-up,"Mar 07, 2025 04:22 PM",Completed,$0.00
+APT901252,B-20088,Follow-up,"Jul 22, 2026 08:53 AM",Completed,$0.00
+APT900133,B-20140,Follow-up,"Sep 25, 2025 03:44 AM",Completed,$15.00
+APT900513,B-20064,Lab Work,"May 30, 2025 09:32 PM",Completed,$40.00
+APT900036,B-20185,Lab Work,"Jun 28, 2026 05:40 PM",Completed,$40.00
+APT900522,B-20201,Telehealth Visit,"May 23, 2025 10:37 PM",Completed,$0.00
+APT900056,A100141,Annual Physical,"Dec 10, 2025 05:31 AM",Completed,$15.00
+APT900707,A100220,Follow-up,"Dec 07, 2025 10:56 PM",Completed,$25.00
+APT900500,A100209,Annual Physical,"Jan 06, 2026 12:57 PM",Completed,$15.00
+APT900434,B-20184,Telehealth Visit,"Jun 16, 2025 10:18 PM",Completed,$0.00
+APT901282,A100117,Annual Physical,"Sep 21, 2025 05:57 PM",Completed,$15.00
+APT900367,B-20088,Follow-up,"Jul 01, 2025 02:44 AM",Completed,$0.00
+APT901431,A100118,Telehealth Visit,"Jun 27, 2025 05:08 PM",Completed,$25.00
+APT900498,A100051,Vaccination,"Jun 23, 2026 04:53 AM",Completed,$25.00
+APT901373,B-20016,Follow-up,"May 20, 2025 08:43 AM",Completed,$40.00
+APT901240,A100031,Telehealth Visit,"Aug 20, 2025 01:54 AM",Completed,$0.00
+APT901104,A100136,Telehealth Visit,"Jun 24, 2025 07:01 AM",Completed,$25.00
+APT901410,B-20133,Lab Work,"Jan 27, 2025 08:12 AM",Completed,$25.00
+APT901197,B-20135,Annual Physical,"Jul 25, 2026 01:34 AM",Completed,$0.00
+APT900184,B-20094,Telehealth Visit,"Mar 26, 2025 03:03 PM",Completed,$25.00
+APT900749,A100198,Follow-up,"Mar 12, 2026 09:41 AM",Completed,$40.00
+APT900932,B-20190,Annual Physical,"Aug 18, 2026 08:18 AM",Completed,$15.00
+APT900791,B-20159,Vaccination,"Jun 19, 2026 02:22 PM",Completed,$40.00
+APT900080,B-20179,Annual Physical,"Mar 03, 2025 06:12 AM",Completed,$15.00
+APT900304,B-20045,Lab Work,"Jul 16, 2025 07:24 AM",Completed,$25.00
+APT901049,A100094,Vaccination,"Mar 02, 2025 08:41 AM",Completed,$0.00
+APT901307,B-20147,Follow-up,"Apr 21, 2026 04:49 AM",Completed,$15.00
+APT901251,B-20025,Vaccination,"Nov 19, 2025 01:51 AM",Completed,$25.00
+APT900775,B-20177,Lab Work,"Jan 02, 2025 04:08 PM",Completed,$40.00
+APT900709,B-20155,Annual Physical,"Nov 25, 2026 11:07 AM",Completed,$0.00
+APT900101,A100190,Telehealth Visit,"Oct 31, 2025 08:41 AM",Completed,$25.00
+APT900057,B-20062,Telehealth Visit,"Nov 09, 2026 11:22 PM",Completed,$40.00
+APT900905,B-20148,Follow-up,"Mar 15, 2026 04:40 PM",Completed,$40.00
+APT900219,A100055,Annual Physical,"Jun 16, 2026 08:51 AM",Completed,$15.00
+APT900486,A100098,Telehealth Visit,"May 10, 2025 05:53 AM",Completed,$15.00
+APT901202,B-20079,Follow-up,"Dec 22, 2025 08:20 AM",Completed,$15.00
+APT900035,A100184,Lab Work,"Jul 11, 2025 01:19 AM",Completed,$0.00
+APT900082,A100130,Annual Physical,"Jul 04, 2025 06:58 AM",Completed,$25.00
+APT901266,A100151,Follow-up,"Jan 08, 2026 04:06 AM",Completed,$15.00
+APT900353,A100106,Lab Work,"May 28, 2026 02:54 AM",Completed,$25.00
+APT900559,B-20191,Annual Physical,"Jan 02, 2025 10:23 PM",Completed,$0.00
+APT900376,B-20110,Telehealth Visit,"Mar 20, 2026 10:05 AM",Completed,$40.00
+APT900054,B-20199,Follow-up,"Mar 23, 2026 04:55 PM",Completed,$40.00
+APT900671,A100183,Annual Physical,"Jan 19, 2025 03:13 AM",Completed,$25.00
+APT900227,A100085,Lab Work,"Sep 02, 2026 02:20 AM",Completed,$40.00
+APT900436,B-20013,Follow-up,"Oct 22, 2026 04:58 PM",Completed,$25.00
+APT900046,B-20100,Vaccination,"Oct 22, 2025 07:18 PM",Completed,$0.00
+APT900411,B-20110,Lab Work,"Jan 07, 2025 06:19 PM",Completed,$25.00
+APT901119,A100023,Follow-up,"Nov 30, 2025 12:35 AM",Completed,$0.00
+APT900583,A100151,Vaccination,"Sep 02, 2026 12:01 PM",Completed,$40.00
+APT901064,A100160,Follow-up,"Aug 16, 2025 11:02 PM",Completed,$40.00
+APT900144,A100068,Telehealth Visit,"Apr 03, 2026 07:52 PM",Completed,$15.00
+APT900345,B-20108,Telehealth Visit,"Nov 24, 2026 11:02 AM",Completed,$40.00
+APT900565,A100031,Annual Physical,"Aug 26, 2025 12:53 PM",Completed,$0.00
+APT901369,A100180,Follow-up,"Jan 15, 2025 05:30 AM",Completed,$0.00
+APT901445,A100077,Follow-up,"Apr 03, 2025 05:02 AM",Completed,$0.00
+APT901260,A100039,Follow-up,"Aug 21, 2025 11:55 AM",Completed,$15.00
+APT900860,B-20120,Telehealth Visit,"Jun 30, 2026 03:09 PM",Completed,$0.00
+APT900743,B-20175,Follow-up,"Nov 07, 2026 11:27 PM",Completed,$40.00
+APT900913,A100139,Annual Physical,"Oct 30, 2025 11:28 AM",Completed,$25.00
+APT901295,B-20186,Annual Physical,"Jan 28, 2025 06:42 AM",Completed,$40.00
+APT901199,A100071,Follow-up,"Jun 12, 2026 04:36 AM",Completed,$25.00
+APT901215,A100069,Follow-up,"Nov 23, 2025 06:03 AM",Completed,$15.00
+APT900008,A100187,Annual Physical,"Apr 15, 2026 02:45 PM",Completed,$40.00
+APT901290,B-20103,Lab Work,"Dec 27, 2025 06:04 AM",Completed,$0.00
+APT901221,B-20003,Telehealth Visit,"Feb 20, 2025 07:09 PM",Completed,$15.00
+APT900154,B-20151,Follow-up,"Nov 21, 2026 11:27 PM",Completed,$25.00
+APT900392,A100050,Vaccination,"Aug 15, 2026 01:46 PM",Completed,$25.00
+APT900186,A100085,Follow-up,"May 16, 2025 08:21 AM",Completed,$0.00
+APT901476,A100009,Lab Work,"Nov 09, 2026 08:53 PM",Completed,$0.00
+APT901063,B-20144,Lab Work,"Jan 28, 2025 05:08 AM",Completed,$0.00
+APT900772,A100133,Vaccination,"Apr 18, 2026 12:39 AM",Completed,$40.00
+APT900536,A100107,Vaccination,"Jan 19, 2026 08:08 PM",Completed,$25.00
+APT900692,A100037,Annual Physical,"Nov 03, 2025 04:01 PM",Completed,$15.00
+APT901129,A100015,Follow-up,"Jun 09, 2025 04:36 AM",Completed,$40.00
+APT901034,A100090,Telehealth Visit,"Feb 27, 2026 12:15 AM",Completed,$25.00
+APT901352,A100157,Follow-up,"Apr 13, 2026 04:41 PM",Completed,$0.00
+APT900967,A100191,Follow-up,"Nov 14, 2026 12:09 PM",Completed,$15.00
+APT900838,A100072,Annual Physical,"Jan 20, 2025 04:38 PM",Completed,$40.00
+APT900391,B-20152,Annual Physical,"Sep 04, 2025 09:10 PM",Completed,$40.00
+APT900701,B-20032,Telehealth Visit,"Mar 30, 2026 01:54 PM",Completed,$0.00
+APT900571,A100232,Annual Physical,"Jul 24, 2026 09:22 AM",Completed,$40.00
+APT900015,A100068,Annual Physical,"May 19, 2025 02:19 AM",Completed,$40.00
+APT900746,A100236,Telehealth Visit,"Jul 29, 2025 08:51 AM",Completed,$15.00
+APT900689,B-20102,Telehealth Visit,"Oct 31, 2026 08:54 PM",Completed,$0.00
+APT901448,A100178,Telehealth Visit,"Dec 08, 2025 06:10 PM",Completed,$15.00
+APT900282,A100059,Vaccination,"May 06, 2026 09:30 AM",Completed,$40.00
+APT900461,A100171,Annual Physical,"Oct 06, 2025 03:26 AM",Completed,$0.00
+APT900688,A100064,Annual Physical,"Mar 15, 2025 03:00 PM",Completed,$0.00
+APT901444,A100046,Telehealth Visit,"Jul 09, 2026 10:34 PM",Completed,$25.00
+APT900254,A100009,Vaccination,"Apr 14, 2025 12:48 PM",Completed,$25.00
+APT900505,A100132,Lab Work,"Apr 09, 2026 11:14 AM",Completed,$15.00
+APT900216,B-20136,Telehealth Visit,"Jun 08, 2026 10:18 AM",Completed,$25.00
+APT900720,A100050,Lab Work,"Jul 22, 2025 02:40 PM",Completed,$0.00
+APT900957,B-20166,Annual Physical,"Jun 21, 2026 07:05 AM",Completed,$0.00
+APT900045,A100053,Annual Physical,"Jul 24, 2026 07:42 PM",Completed,$0.00
+APT901489,B-20041,Follow-up,"Aug 12, 2026 02:47 AM",Completed,$15.00
+APT900016,B-20105,Follow-up,"Mar 27, 2025 06:51 PM",Completed,$40.00
+APT900716,B-20093,Telehealth Visit,"Aug 25, 2026 09:39 PM",Completed,$15.00
+APT901347,B-20056,Annual Physical,"Aug 27, 2025 05:09 PM",Completed,$40.00
+APT900603,A100118,Annual Physical,"Sep 05, 2025 01:45 AM",Completed,$0.00
+APT900674,A100142,Vaccination,"Jul 02, 2026 08:52 AM",Completed,$25.00
+APT901387,B-20168,Follow-up,"Aug 31, 2026 12:11 AM",Completed,$0.00
+APT900002,A100230,Telehealth Visit,"Jun 18, 2026 08:47 AM",Completed,$40.00
+APT900653,A100053,Vaccination,"Jan 09, 2025 11:02 AM",Completed,$0.00
+APT900858,A100185,Lab Work,"Jan 27, 2025 12:35 AM",Completed,$15.00
+APT900298,A100010,Follow-up,"Jul 29, 2025 08:11 PM",Completed,$0.00
+APT900369,A100214,Follow-up,"Feb 01, 2026 12:17 PM",Completed,$0.00
+APT900095,A100128,Vaccination,"Oct 29, 2026 02:39 PM",Completed,$0.00
+APT900762,B-20036,Vaccination,"Jun 19, 2026 07:05 PM",Completed,$15.00
+APT900014,B-20156,Vaccination,"Apr 23, 2026 07:30 PM",Completed,$0.00
+APT900868,A100144,Lab Work,"May 04, 2027 12:00 AM",Completed,$40.00
+APT901510,A359806,Lab Work,"Apr 17, 2026 08:45 AM",Completed,$0.00
+APT901300,A100132,Follow-up,"Aug 06, 2026 09:30 AM",Completed,$15.00
+APT901452,A100083,Follow-up,"Jun 29, 2025 12:25 PM",Completed,$15.00
+APT901497,B-20143,Telehealth Visit,"Apr 11, 2025 08:06 PM",Completed,$40.00
+APT900471,B-20125,Follow-up,"Jul 21, 2025 03:39 AM",Completed,$25.00
+APT901368,A100116,Annual Physical,"Apr 01, 2025 10:36 PM",Completed,$0.00
+APT900829,B-20005,Vaccination,"Oct 13, 2025 02:55 AM",Completed,$40.00
+APT901046,A100210,Vaccination,"Oct 10, 2025 11:37 AM",Completed,$40.00
+APT900630,B-20185,Annual Physical,"Apr 17, 2025 04:55 AM",Completed,$0.00
+APT901350,A100016,Annual Physical,"Mar 15, 2025 01:58 AM",Completed,$0.00
+APT900451,A100062,Lab Work,"Apr 07, 2026 02:34 PM",Completed,$15.00
+APT900220,A100206,Telehealth Visit,"May 31, 2026 08:12 AM",Completed,$40.00
+APT900179,B-20172,Annual Physical,"Oct 12, 2025 05:22 PM",Completed,$25.00
+APT901012,A100193,Annual Physical,"Feb 12, 2025 06:16 AM",Completed,$25.00
+APT900694,B-20076,Annual Physical,"Dec 17, 2025 09:25 PM",Completed,$25.00
+APT900759,A100132,Follow-up,"Aug 29, 2025 12:28 PM",Completed,$15.00
+APT901316,A100161,Follow-up,"Jan 25, 2025 08:37 AM",Completed,$15.00
+APT900456,B-20084,Telehealth Visit,"Sep 23, 2026 04:02 PM",Completed,$0.00
+APT900324,B-20136,Lab Work,"Nov 27, 2026 01:21 PM",Completed,$0.00
+APT900922,A100103,Telehealth Visit,"Sep 29, 2025 04:57 PM",Completed,$15.00
+APT900730,B-20147,Annual Physical,"Jul 24, 2025 09:45 PM",Completed,$40.00
+APT900355,A100119,Annual Physical,"Jan 30, 2025 05:12 AM",Completed,$25.00
+APT900152,A100032,Follow-up,"May 17, 2025 02:50 AM",Completed,$0.00
+APT900307,A100002,Lab Work,"Sep 07, 2025 04:57 AM",Completed,$15.00
+APT901334,B-20137,Follow-up,"Feb 17, 2025 03:12 PM",Completed,$40.00
+APT900895,A100085,Follow-up,"May 24, 2025 02:16 AM",Completed,$25.00
+APT900268,B-20029,Follow-up,"Feb 13, 2026 06:10 PM",Completed,$15.00
+APT900491,B-20103,Follow-up,"Oct 03, 2026 12:11 AM",Completed,$40.00
+APT900801,A100095,Annual Physical,"Jan 16, 2025 01:34 AM",Completed,$40.00
+APT901456,B-20031,Follow-up,"Jan 02, 2026 11:55 AM",Completed,$25.00
+APT901327,A100150,Telehealth Visit,"Oct 25, 2025 11:15 PM",Completed,$25.00
+APT901210,B-20147,Annual Physical,"Nov 12, 2025 11:37 PM",Completed,$0.00
+APT901500,A100201,Telehealth Visit,"Feb 12, 2026 02:18 PM",Completed,$0.00
+APT900723,B-20061,Telehealth Visit,"Oct 30, 2025 06:04 AM",Completed,$15.00
+APT900995,A100196,Vaccination,"Jun 11, 2025 08:32 AM",Completed,$40.00
+APT901111,B-20167,Lab Work,"Apr 25, 2026 08:09 AM",Completed,$0.00
+APT900756,A100147,Lab Work,"Feb 18, 2026 02:21 PM",Completed,$15.00
+APT900545,A100085,Lab Work,"Feb 22, 2026 11:11 AM",Completed,$40.00
+APT900783,A100159,Annual Physical,"Mar 24, 2026 04:01 PM",Completed,$25.00
+APT900818,B-20113,Follow-up,"Oct 31, 2025 08:31 AM",Completed,$25.00
+APT900106,A100063,Lab Work,"Jun 30, 2026 07:15 PM",Completed,$25.00
+APT900586,B-20087,Telehealth Visit,"Dec 28, 2025 06:24 PM",Completed,$15.00
+APT900721,A100089,Lab Work,"Mar 03, 2025 04:36 AM",Completed,$15.00
+APT901495,B-20117,Telehealth Visit,"Jan 22, 2026 04:33 AM",Completed,$40.00
+APT900412,B-20074,Telehealth Visit,"Sep 20, 2025 02:23 AM",Completed,$15.00
+APT900546,B-20186,Annual Physical,"Nov 22, 2025 07:04 PM",Completed,$0.00
+APT901342,B-20199,Vaccination,"Jan 12, 2026 04:06 AM",Completed,$0.00
+APT900482,A100025,Lab Work,"Apr 05, 2025 07:33 PM",Completed,$40.00
+APT900611,B-20123,Follow-up,"Mar 17, 2025 07:31 PM",Completed,$40.00
+APT900503,A100096,Annual Physical,"Apr 10, 2025 08:47 PM",Completed,$25.00
+APT901481,A100085,Follow-up,"Jul 04, 2025 05:42 AM",Completed,$0.00
+APT901325,A100067,Vaccination,"Jul 04, 2025 03:07 AM",Completed,$40.00
+APT901143,B-20099,Annual Physical,"May 23, 2025 11:21 PM",Completed,$40.00
+APT900234,B-20172,Telehealth Visit,"Sep 09, 2025 12:01 PM",Completed,$15.00
+APT900330,B-20189,Lab Work,"Jul 18, 2026 08:05 PM",Completed,$40.00
+APT900051,B-20113,Lab Work,"Jan 27, 2026 01:50 AM",Completed,$25.00
+APT900528,B-20031,Lab Work,"Oct 18, 2026 06:36 PM",Completed,$0.00
+APT900511,B-20123,Lab Work,"Dec 27, 2025 01:48 AM",Completed,$0.00
+APT900649,A100034,Annual Physical,"Aug 05, 2026 11:52 AM",Completed,$15.00
+APT900900,A100016,Follow-up,"Oct 10, 2026 03:49 AM",Completed,$25.00
+APT901086,A100052,Follow-up,"Jun 09, 2025 04:34 PM",Completed,$0.00
+APT901053,B-20011,Vaccination,"Mar 02, 2026 06:36 AM",Completed,$40.00
+APT901372,B-20167,Telehealth Visit,"Mar 04, 2026 08:32 AM",Completed,$15.00
+APT900342,B-20164,Annual Physical,"Apr 14, 2026 11:43 PM",Completed,$15.00
+APT900004,B-20133,Telehealth Visit,"Mar 29, 2025 02:07 AM",Completed,$40.00
+APT900079,B-20098,Telehealth Visit,"Jun 10, 2026 08:26 PM",Completed,$25.00
+APT900169,B-20036,Telehealth Visit,"Jul 09, 2025 10:10 AM",Completed,$0.00
+APT900178,B-20136,Annual Physical,"Jan 19, 2025 09:17 AM",Completed,$15.00
+APT900970,A100180,Follow-up,"May 16, 2027 12:00 AM",Completed,$0.00
+APT900389,A100035,Follow-up,"May 14, 2025 12:03 PM",Completed,$25.00
+APT900754,B-20180,Annual Physical,"Nov 29, 2025 03:25 PM",Completed,$0.00
+APT900727,A100124,Follow-up,"Mar 03, 2025 02:54 PM",Completed,$40.00
+APT900208,A100100,Follow-up,"Nov 02, 2026 11:00 PM",Completed,$25.00
+APT900243,A100040,Vaccination,"May 13, 2026 09:51 PM",Completed,$0.00
+APT900066,B-20177,Lab Work,"Jan 11, 2026 04:46 PM",Completed,$25.00
+APT900204,B-20105,Follow-up,"May 07, 2025 10:27 AM",Completed,$0.00
+APT900465,A100151,Annual Physical,"Jan 26, 2026 08:17 AM",Completed,$40.00
+APT901036,A100006,Annual Physical,"Mar 24, 2025 12:29 AM",Completed,$40.00
+APT900362,A100106,Follow-up,"Nov 26, 2026 04:34 AM",Completed,$25.00
+APT900994,A100078,Follow-up,"Jan 17, 2025 03:10 AM",Completed,$0.00
+APT900023,A100127,Lab Work,"Feb 07, 2026 12:03 PM",Completed,$25.00
+APT901217,A100124,Lab Work,"Jul 05, 2025 09:37 PM",Completed,$25.00
+APT900954,B-20073,Telehealth Visit,"Jun 04, 2025 12:59 AM",Completed,$0.00
+APT900128,A100197,Lab Work,"Oct 26, 2026 08:47 AM",Completed,$0.00
+APT900071,A100096,Lab Work,"Jul 16, 2025 08:19 AM",Completed,$0.00
+APT900472,B-20079,Telehealth Visit,"Sep 13, 2026 08:16 AM",Completed,$25.00
+APT901106,B-20190,Follow-up,"Jun 03, 2026 02:38 PM",Completed,$15.00
+APT900933,A100199,Annual Physical,"Jun 05, 2026 02:31 PM",Completed,$15.00
+APT900043,A100209,Lab Work,"Aug 26, 2025 08:30 PM",Completed,$40.00
+APT900626,A100161,Vaccination,"Oct 23, 2026 07:22 PM",Completed,$40.00
+APT900358,B-20154,Lab Work,"Aug 13, 2026 06:42 PM",Completed,$0.00
+APT900266,A100217,Lab Work,"Feb 16, 2025 11:11 PM",Completed,$25.00
+APT901338,A100096,Annual Physical,"Apr 03, 2026 02:40 AM",Completed,$40.00
+APT900986,B-20068,Annual Physical,"Jun 04, 2026 01:54 AM",Completed,$0.00
+APT900190,A100060,Lab Work,"Oct 05, 2025 01:58 PM",Completed,$40.00
+APT900837,A100124,Lab Work,"Sep 27, 2025 04:00 AM",Completed,$0.00
+APT900326,A100142,Follow-up,"Aug 20, 2025 08:42 AM",Completed,$40.00
+APT900470,B-20091,Vaccination,"Mar 06, 2026 11:35 AM",Completed,$15.00
+APT900504,B-20200,Follow-up,"Feb 04, 2025 08:33 PM",Completed,$15.00
+APT900074,A100092,Telehealth Visit,"Sep 22, 2026 10:49 AM",Completed,$0.00
+APT901424,B-20100,Telehealth Visit,"Jun 17, 2026 07:10 AM",Completed,$15.00
+APT900527,B-20125,Lab Work,"Aug 29, 2026 09:19 PM",Completed,$25.00
+APT901483,B-20145,Lab Work,"Oct 18, 2025 11:47 AM",Completed,$40.00
+APT901442,A100191,Lab Work,"Sep 02, 2026 11:23 PM",Completed,$15.00
+APT900904,A100106,Annual Physical,"Jul 03, 2026 06:38 AM",Completed,$25.00
+APT900807,A100128,Annual Physical,"Nov 15, 2025 06:15 AM",Completed,$0.00
+APT900037,B-20060,Vaccination,"Nov 11, 2025 06:48 PM",Completed,$0.00
+APT900718,A100123,Lab Work,"Mar 22, 2025 10:24 PM",Completed,$40.00
+APT900088,A100133,Follow-up,"Dec 25, 2025 08:14 AM",Completed,$40.00
+APT901494,B-20044,Vaccination,"Oct 15, 2025 05:00 PM",Completed,$25.00
+APT900763,A100121,Follow-up,"Aug 17, 2026 04:22 PM",Completed,$15.00
+APT900218,B-20093,Follow-up,"Oct 24, 2025 03:18 PM",Completed,$25.00
+APT900281,A100206,Annual Physical,"Dec 30, 2025 06:59 PM",Completed,$40.00
+APT900902,A100041,Lab Work,"Nov 07, 2025 02:03 PM",Completed,$25.00
+APT901492,B-20112,Vaccination,"Feb 17, 2027 12:00 AM",Completed,$0.00
+APT900549,A100154,Lab Work,"Nov 20, 2026 07:36 AM",Completed,$0.00
+APT901085,B-20010,Follow-up,"Nov 15, 2025 03:57 AM",Completed,$0.00
+APT900052,B-20132,Follow-up,"May 27, 2025 01:06 PM",Completed,$40.00
+APT900708,B-20154,Vaccination,"Oct 07, 2026 07:33 AM",Completed,$25.00
+APT901091,A100061,Lab Work,"Apr 03, 2025 08:14 PM",Completed,$40.00
+APT900096,A100012,Vaccination,"Jul 07, 2026 08:21 AM",Completed,$40.00
+APT901413,B-20155,Lab Work,"Jul 18, 2026 07:59 PM",Completed,$15.00
+APT900843,B-20000,Vaccination,"Apr 12, 2025 06:01 PM",Completed,$40.00
+APT900686,B-20102,Annual Physical,"Sep 08, 2026 07:33 AM",Completed,$0.00
+APT900555,B-20126,Telehealth Visit,"May 23, 2026 09:55 AM",Completed,$0.00
+APT901133,B-20089,Telehealth Visit,"Nov 13, 2025 03:20 AM",Completed,$0.00
+APT901131,B-20190,Vaccination,"Jan 07, 2025 07:10 AM",Completed,$0.00
+APT901346,A100125,Lab Work,"May 17, 2025 05:33 AM",Completed,$25.00
+APT900104,B-20075,Lab Work,"May 24, 2026 12:35 PM",Completed,$0.00
+APT901130,A100046,Lab Work,"May 14, 2025 02:36 PM",Completed,$40.00
+APT901171,A100120,Follow-up,"Feb 14, 2026 08:43 AM",Completed,$25.00
+APT901105,A100186,Telehealth Visit,"Nov 23, 2026 03:32 PM",Completed,$0.00
+APT900824,B-20155,Follow-up,"Jun 03, 2026 05:47 AM",Completed,$40.00
+APT900213,B-20023,Telehealth Visit,"Nov 17, 2026 01:57 AM",Completed,$0.00
+APT900781,A100024,Follow-up,"Feb 06, 2025 12:35 AM",Completed,$40.00
+APT901177,B-20114,Vaccination,"May 16, 2026 02:36 AM",Completed,$40.00
+APT900659,A100097,Annual Physical,"Aug 05, 2026 06:45 AM",Completed,$40.00
+APT900139,B-20163,Annual Physical,"Sep 20, 2025 02:50 AM",Completed,$25.00
+APT900728,A100206,Lab Work,"Aug 19, 2026 06:32 PM",Completed,$25.00
+APT900361,A100061,Annual Physical,"Jan 21, 2025 04:11 PM",Completed,$25.00
+APT901118,B-20090,Telehealth Visit,"Feb 16, 2025 01:14 AM",Completed,$15.00
+APT901237,A100210,Vaccination,"Feb 17, 2025 03:29 PM",Completed,$25.00
+APT901277,B-20034,Follow-up,"Apr 29, 2026 08:05 PM",Completed,$15.00
+APT901302,A100102,Follow-up,"Oct 18, 2026 07:39 AM",Completed,$0.00
+APT901077,B-20019,Telehealth Visit,"Apr 13, 2026 02:47 PM",Completed,$25.00
+APT900198,B-20061,Follow-up,"Feb 10, 2026 02:12 AM",Completed,$0.00
+APT900013,B-20030,Follow-up,"Nov 10, 2025 03:19 PM",Completed,$15.00
+APT901256,A100089,Lab Work,"Mar 31, 2026 01:40 PM",Completed,$0.00
+APT900589,A100165,Telehealth Visit,"Feb 13, 2026 07:17 PM",Completed,$40.00
+APT900577,A100035,Follow-up,"Jun 17, 2025 04:31 AM",Completed,$15.00
+APT900798,A100076,Vaccination,"Mar 03, 2026 08:55 PM",Completed,$15.00
+APT900894,B-20108,Annual Physical,"Sep 11, 2026 09:13 PM",Completed,$40.00
+APT900982,A100153,Telehealth Visit,"Sep 28, 2026 03:16 AM",Completed,$25.00
+APT900038,A100114,Lab Work,"Aug 18, 2026 12:35 PM",Completed,$0.00
+APT901229,A100166,Telehealth Visit,"Jun 24, 2025 06:51 AM",Completed,$15.00
+APT900487,B-20015,Vaccination,"Nov 21, 2026 11:24 PM",Completed,$25.00
+APT900920,A100143,Lab Work,"May 11, 2025 09:28 PM",Completed,$15.00
+APT901472,B-20077,Annual Physical,"Feb 02, 2025 11:50 PM",Completed,$0.00
+APT901358,B-20096,Telehealth Visit,"Apr 24, 2026 07:08 PM",Completed,$25.00
+APT900539,B-20199,Follow-up,"Sep 13, 2025 02:19 PM",Completed,$15.00
+APT900464,A100094,Annual Physical,"Jul 14, 2026 08:13 PM",Completed,$40.00
+APT900811,B-20086,Follow-up,"Mar 12, 2025 04:59 PM",Completed,$0.00
+APT900382,A100227,Annual Physical,"Nov 24, 2025 05:36 PM",Completed,$15.00
+APT901270,B-20055,Lab Work,"Aug 07, 2025 06:44 AM",Completed,$0.00
+APT900058,B-20159,Vaccination,"Nov 03, 2026 07:16 AM",Completed,$15.00
+APT900312,A100073,Annual Physical,"Nov 17, 2026 06:58 PM",Completed,$15.00
+APT900831,B-20149,Telehealth Visit,"Aug 28, 2025 02:51 PM",Completed,$40.00
+APT901354,A100075,Follow-up,"Nov 07, 2025 08:36 AM",Completed,$40.00
+APT901388,A100127,Vaccination,"Mar 25, 2025 10:45 AM",Completed,$40.00
+APT900785,A100026,Vaccination,"Jul 11, 2025 08:18 AM",Completed,$0.00
+APT900148,A100122,Annual Physical,"Dec 10, 2025 09:38 AM",Completed,$0.00
+APT901175,B-20075,Vaccination,"Feb 22, 2025 09:24 PM",Completed,$25.00
+APT900158,A100154,Vaccination,"Aug 05, 2025 09:10 AM",Completed,$0.00
+APT900024,A100061,Vaccination,"Nov 19, 2026 08:30 AM",Completed,$15.00
+APT900229,B-20177,Follow-up,"Aug 26, 2025 09:06 AM",Completed,$0.00
+APT900308,B-20096,Telehealth Visit,"Jan 18, 2025 06:44 PM",Completed,$40.00
+APT900627,A100091,Follow-up,"Apr 19, 2026 09:20 PM",Completed,$25.00
+APT901233,A100084,Annual Physical,"Apr 09, 2025 08:57 PM",Completed,$15.00
+APT901216,A100176,Annual Physical,"Feb 08, 2025 11:22 AM",Completed,$15.00
+APT900850,A100179,Lab Work,"Sep 09, 2026 08:57 AM",Completed,$25.00
+APT900011,A100155,Annual Physical,"Sep 24, 2025 10:54 AM",Completed,$15.00
+APT900793,B-20141,Follow-up,"May 26, 2025 04:38 AM",Completed,$0.00
+APT900423,B-20095,Annual Physical,"Apr 21, 2026 02:23 AM",Completed,$40.00
+APT900955,A100085,Follow-up,"May 21, 2026 04:30 PM",Completed,$25.00
+APT900502,A100190,Telehealth Visit,"Jun 08, 2025 11:53 AM",Completed,$15.00
+APT900519,B-20015,Vaccination,"Jul 05, 2026 07:40 AM",Completed,$25.00
+APT900550,B-20190,Vaccination,"Nov 26, 2026 01:08 AM",Completed,$40.00
+APT900475,B-20108,Vaccination,"Aug 28, 2025 01:13 PM",Completed,$15.00
+APT901103,A100155,Follow-up,"Apr 09, 2026 06:43 PM",Completed,$40.00
+APT901461,A100047,Follow-up,"May 31, 2026 05:00 PM",Completed,$25.00
+APT900761,A100138,Annual Physical,"Apr 09, 2025 11:22 AM",Completed,$0.00
+APT901164,A100076,Vaccination,"Feb 14, 2025 09:07 AM",Completed,$15.00
+APT900232,A100125,Telehealth Visit,"Jul 13, 2025 05:23 AM",Completed,$25.00
+APT900593,B-20185,Vaccination,"Dec 23, 2025 09:53 PM",Completed,$15.00
+APT900217,B-20052,Follow-up,"Apr 10, 2025 06:05 AM",Completed,$15.00
+APT900614,A100172,Telehealth Visit,"Jul 13, 2026 05:18 AM",Completed,$15.00
+APT900501,A100093,Annual Physical,"May 10, 2025 09:18 AM",Completed,$25.00
+APT901182,B-20076,Lab Work,"Oct 27, 2025 08:46 AM",Completed,$15.00
+APT901156,A100027,Follow-up,"Jul 20, 2025 09:25 AM",Completed,$0.00
+APT901181,A100154,Lab Work,"May 09, 2025 07:13 PM",Completed,$40.00
+APT900537,A100069,Telehealth Visit,"Aug 09, 2025 04:46 PM",Completed,$40.00
+APT901254,A100056,Vaccination,"Sep 02, 2025 01:50 AM",Completed,$0.00
+APT900757,A100103,Telehealth Visit,"Oct 06, 2026 02:03 AM",Completed,$25.00
+APT900157,B-20198,Annual Physical,"May 09, 2025 11:27 AM",Completed,$15.00
+APT900778,A100038,Lab Work,"Aug 30, 2025 11:53 AM",Completed,$0.00
+APT901382,A100021,Telehealth Visit,"Mar 15, 2025 04:44 PM",Completed,$40.00
+APT900792,B-20087,Annual Physical,"Jan 17, 2026 01:56 AM",Completed,$25.00
+APT901329,A100091,Follow-up,"Dec 23, 2025 01:32 AM",Completed,$15.00
+APT900597,B-20099,Annual Physical,"Dec 10, 2025 06:50 AM",Completed,$40.00
+APT900287,B-20041,Follow-up,"Feb 18, 2025 02:21 PM",Completed,$15.00
+APT900832,A100159,Follow-up,"Nov 11, 2025 05:16 PM",Completed,$40.00
+APT900087,A100005,Vaccination,"Jul 20, 2025 04:31 PM",Completed,$0.00
+APT901253,B-20107,Lab Work,"Feb 03, 2025 12:59 PM",Completed,$15.00
+APT900339,A100006,Annual Physical,"Mar 27, 2026 05:03 AM",Completed,$40.00
+APT901010,A100112,Annual Physical,"Jun 26, 2025 07:27 PM",Completed,$25.00
+APT900100,A100091,Telehealth Visit,"Jul 04, 2026 02:41 AM",Completed,$15.00
+APT901208,B-20092,Annual Physical,"Sep 29, 2026 06:54 AM",Completed,$40.00
+APT901407,B-20151,Follow-up,"Jul 27, 2025 09:36 AM",Completed,$0.00
+APT900334,A100120,Lab Work,"Sep 26, 2025 11:46 PM",Completed,$25.00
+APT900187,A100131,Vaccination,"Nov 21, 2025 07:48 PM",Completed,$25.00
+APT901351,A100068,Vaccination,"Apr 21, 2026 10:36 PM",Completed,$0.00
+APT901308,A100061,Lab Work,"Oct 29, 2026 07:49 AM",Completed,$15.00
+APT900931,A100084,Annual Physical,"Jul 11, 2025 12:02 AM",Completed,$15.00
+APT901008,A100129,Lab Work,"Dec 13, 2025 06:05 AM",Completed,$15.00
+APT900936,A100057,Annual Physical,"Nov 03, 2026 01:24 AM",Completed,$15.00
+APT901514,A353159,Lab Work,"Jan 24, 2026 07:53 PM",Completed,$0.00
+APT901167,A100208,Annual Physical,"Nov 12, 2026 07:05 AM",Completed,$15.00
+APT901440,B-20128,Follow-up,"Jun 08, 2026 04:18 PM",Completed,$0.00
+APT900648,A100134,Lab Work,"May 26, 2025 06:41 AM",Completed,$25.00
+APT900578,B-20128,Lab Work,"May 12, 2025 07:22 AM",Completed,$15.00
+APT900193,B-20027,Telehealth Visit,"Aug 14, 2025 07:06 AM",Completed,$25.00
+APT900715,B-20094,Vaccination,"Apr 09, 2026 02:48 AM",Completed,$25.00
+APT901446,A100039,Vaccination,"Nov 18, 2025 03:01 PM",Completed,$15.00
+APT900381,A100107,Lab Work,"Apr 14, 2025 04:03 PM",Completed,$15.00
+APT900328,A100035,Telehealth Visit,"May 08, 2026 12:02 AM",Completed,$25.00
+APT900173,A100071,Annual Physical,"Aug 02, 2025 07:17 AM",Completed,$40.00
+APT900073,B-20148,Telehealth Visit,"Feb 17, 2025 03:14 AM",Completed,$25.00
+APT901074,A100073,Annual Physical,"Aug 21, 2026 03:40 PM",Completed,$40.00
+APT900041,B-20139,Lab Work,"May 07, 2026 07:53 AM",Completed,$15.00
+APT900105,A100150,Annual Physical,"Oct 14, 2025 11:13 PM",Completed,$15.00
+APT900378,B-20171,Telehealth Visit,"Jun 04, 2025 02:47 AM",Completed,$25.00
+APT900170,B-20118,Lab Work,"Mar 30, 2025 10:54 AM",Completed,$40.00
+APT900321,A100112,Annual Physical,"Jan 01, 2025 06:00 AM",Completed,$0.00
+APT901122,A100143,Annual Physical,"Apr 07, 2026 11:53 PM",Completed,$0.00
+APT900554,A100138,Lab Work,"Sep 04, 2026 09:34 AM",Completed,$40.00
+APT900859,B-20193,Lab Work,"Apr 23, 2026 06:03 PM",Completed,$15.00
+APT900518,B-20040,Follow-up,"Feb 07, 2026 09:59 AM",Completed,$0.00
+APT900530,A100014,Annual Physical,"Jan 01, 2025 11:30 AM",Completed,$15.00
+APT901015,B-20026,Lab Work,"Jun 21, 2025 08:57 PM",Completed,$0.00
+APT901272,A100082,Telehealth Visit,"May 15, 2025 06:20 PM",Completed,$25.00
+APT900129,A100076,Lab Work,"Oct 08, 2026 11:50 PM",Completed,$0.00
+APT901391,A100146,Vaccination,"May 10, 2026 09:48 AM",Completed,$15.00
+APT901235,B-20133,Lab Work,"Jan 12, 2026 09:32 AM",Completed,$15.00
+APT900383,A100041,Telehealth Visit,"Jan 08, 2025 10:55 AM",Completed,$25.00
+APT900145,B-20072,Vaccination,"Apr 14, 2026 03:04 PM",Completed,$15.00
+APT900632,B-20200,Annual Physical,"Sep 27, 2026 09:20 AM",Completed,$40.00
+APT901159,A100106,Lab Work,"Oct 14, 2026 11:27 PM",Completed,$15.00
+APT900961,B-20155,Annual Physical,"Oct 20, 2025 05:55 AM",Completed,$25.00
+APT900897,B-20037,Lab Work,"Jan 19, 2026 01:25 PM",Completed,$25.00
+APT901284,A100107,Follow-up,"Dec 11, 2025 03:13 PM",Completed,$25.00
+APT900435,B-20113,Telehealth Visit,"Mar 12, 2026 08:01 AM",Completed,$0.00
+APT900640,B-20188,Vaccination,"Dec 06, 2025 08:05 AM",Completed,$40.00
+APT900406,A100051,Lab Work,"Aug 23, 2026 07:15 AM",Completed,$15.00
+APT901187,A100222,Vaccination,"Mar 30, 2026 06:27 AM",Completed,$40.00
+APT900318,A100033,Follow-up,"Apr 15, 2025 02:58 PM",Completed,$15.00
+APT900289,B-20010,Follow-up,"May 04, 2025 12:32 PM",Completed,$25.00
+APT900918,A100134,Annual Physical,"Jan 24, 2026 07:47 PM",Completed,$25.00
+APT901183,B-20168,Lab Work,"Mar 11, 2026 09:14 AM",Completed,$0.00
+APT900244,A100175,Lab Work,"Feb 10, 2027 12:00 AM",Completed,$0.00
+APT901479,B-20190,Telehealth Visit,"Apr 10, 2025 04:27 AM",Completed,$0.00
+APT901234,A100082,Vaccination,"Apr 01, 2026 06:50 AM",Completed,$0.00
+APT901265,B-20082,Annual Physical,"Aug 13, 2026 03:58 PM",Completed,$40.00
+APT900150,A100036,Vaccination,"Apr 10, 2026 09:38 AM",Completed,$25.00
+APT900323,B-20068,Follow-up,"Sep 01, 2025 08:06 AM",Completed,$15.00
+APT900993,A100044,Annual Physical,"Aug 20, 2026 05:59 AM",Completed,$15.00
+APT900020,A100056,Vaccination,"May 29, 2026 07:08 AM",Completed,$25.00
+APT900878,A100122,Vaccination,"Jan 01, 2025 02:54 PM",Completed,$25.00
+APT900991,A100182,Follow-up,"Jan 05, 2025 10:13 PM",Completed,$0.00
+APT900909,A100087,Annual Physical,"Feb 02, 2025 10:46 PM",Completed,$25.00
+APT900360,A100045,Lab Work,"Jul 10, 2026 02:55 PM",Completed,$15.00
+APT901225,A100160,Telehealth Visit,"Jun 30, 2025 03:02 AM",Completed,$15.00
+APT900160,A100166,Annual Physical,"Apr 16, 2025 08:06 AM",Completed,$40.00
+APT900141,A100003,Vaccination,"Sep 28, 2026 01:21 AM",Completed,$0.00
+APT900214,A100125,Lab Work,"Nov 21, 2025 02:03 AM",Completed,$25.00
+APT900732,B-20022,Lab Work,"Apr 19, 2026 01:38 PM",Completed,$40.00
+APT901218,B-20186,Annual Physical,"Oct 27, 2025 11:41 AM",Completed,$15.00
+APT900445,B-20168,Telehealth Visit,"Jun 23, 2026 06:22 AM",Completed,$0.00
+APT900113,A100108,Lab Work,"Dec 31, 2025 09:47 PM",Completed,$0.00
+APT900161,A100179,Lab Work,"May 16, 2026 01:54 AM",Completed,$15.00
+APT900162,B-20182,Annual Physical,"Oct 13, 2026 06:39 AM",Completed,$15.00
+APT900372,B-20182,Lab Work,"Mar 15, 2026 08:24 AM",Completed,$40.00
+APT901232,A100069,Lab Work,"Mar 11, 2025 07:41 AM",Completed,$0.00
+APT901226,A100030,Lab Work,"Sep 07, 2026 08:35 PM",Completed,$25.00
+APT901379,A100234,Lab Work,"Jun 01, 2026 03:28 PM",Completed,$25.00
+APT900030,A100115,Lab Work,"Jul 21, 2026 02:56 AM",Completed,$0.00
+APT900806,A100118,Follow-up,"Aug 31, 2025 12:54 AM",Completed,$40.00
+APT900357,B-20082,Lab Work,"Aug 09, 2025 12:52 PM",Completed,$15.00
+APT900925,A100211,Vaccination,"Nov 17, 2026 10:29 AM",Completed,$25.00
+APT900625,B-20112,Annual Physical,"Mar 24, 2025 07:08 AM",Completed,$25.00
+APT901193,A100015,Annual Physical,"Dec 05, 2025 08:26 PM",Completed,$0.00
+APT900453,B-20136,Vaccination,"Oct 19, 2026 10:28 AM",Completed,$15.00
+APT900622,A100137,Annual Physical,"Jan 21, 2026 08:41 AM",Completed,$0.00
+APT900259,A100106,Vaccination,"Dec 11, 2025 12:42 PM",Completed,$0.00
+APT900438,A100012,Lab Work,"Jan 23, 2026 02:46 PM",Completed,$0.00
+APT900385,A100162,Lab Work,"Apr 25, 2026 01:43 AM",Completed,$0.00
+APT901267,A100046,Annual Physical,"Apr 25, 2025 09:01 PM",Completed,$15.00
+APT900449,B-20118,Annual Physical,"Jul 26, 2026 04:23 AM",Completed,$40.00
+APT900112,A100098,Lab Work,"Jan 25, 2025 06:43 AM",Completed,$25.00
+APT900725,A100128,Telehealth Visit,"Mar 02, 2025 03:27 AM",Completed,$25.00
+APT900887,B-20167,Vaccination,"Jun 18, 2025 02:27 PM",Completed,$15.00
+APT900069,B-20109,Vaccination,"Dec 08, 2025 08:14 PM",Completed,$40.00
+APT900857,A100139,Follow-up,"Sep 04, 2026 12:36 PM",Completed,$0.00
+APT900275,B-20095,Annual Physical,"Feb 04, 2026 11:57 AM",Completed,$0.00
+APT900228,B-20179,Vaccination,"Feb 10, 2026 10:27 PM",Completed,$0.00
+APT901070,A100033,Annual Physical,"Apr 20, 2025 08:57 AM",Completed,$40.00
+APT900534,A100125,Vaccination,"Feb 09, 2025 09:28 PM",Completed,$15.00
+APT901250,A100098,Annual Physical,"Jun 01, 2025 01:15 PM",Completed,$0.00
+APT901168,B-20074,Follow-up,"May 13, 2026 11:06 PM",Completed,$25.00
+APT901075,A100072,Telehealth Visit,"Apr 24, 2026 06:54 AM",Completed,$15.00
+APT900779,B-20028,Vaccination,"Jun 15, 2025 08:31 PM",Completed,$40.00
+APT900516,A100031,Annual Physical,"Feb 02, 2025 07:53 AM",Completed,$25.00
+APT901271,A100068,Annual Physical,"May 31, 2025 02:07 AM",Completed,$25.00
+APT900690,A100201,Vaccination,"Mar 22, 2026 12:42 AM",Completed,$15.00
+APT900861,A100093,Telehealth Visit,"Jul 04, 2025 06:28 AM",Completed,$15.00
+APT901231,B-20089,Vaccination,"Feb 25, 2026 04:44 AM",Completed,$40.00
+APT900575,B-20005,Lab Work,"Jan 30, 2026 07:54 AM",Completed,$15.00
+APT901357,A100210,Vaccination,"Jan 28, 2025 03:54 AM",Completed,$15.00
+APT900510,B-20074,Annual Physical,"Sep 01, 2026 12:14 AM",Completed,$40.00
+APT901470,A100142,Lab Work,"Oct 12, 2025 10:32 AM",Completed,$15.00
+APT901322,A100049,Telehealth Visit,"Jul 03, 2025 12:37 PM",Completed,$40.00
+APT901166,A100017,Annual Physical,"Apr 13, 2026 06:52 AM",Completed,$0.00
+APT900628,A100044,Vaccination,"Jun 01, 2025 12:11 PM",Completed,$40.00
+APT900270,A100091,Telehealth Visit,"Sep 12, 2026 07:50 PM",Completed,$40.00
+APT900447,B-20145,Telehealth Visit,"Feb 01, 2025 03:38 AM",Completed,$15.00
+APT901493,B-20095,Vaccination,"Jun 24, 2025 10:08 PM",Completed,$0.00
+APT900912,A100147,Telehealth Visit,"Mar 25, 2025 05:26 PM",Completed,$25.00
+APT900285,A100028,Annual Physical,"Jul 13, 2025 08:14 PM",Completed,$15.00
+APT900855,A100137,Annual Physical,"Oct 03, 2026 11:30 AM",Completed,$40.00
+APT901076,A100139,Follow-up,"Sep 24, 2026 06:24 AM",Completed,$0.00
+APT900582,B-20200,Vaccination,"Jun 30, 2025 06:54 AM",Completed,$40.00
+APT901343,A100132,Vaccination,"Jan 04, 2025 08:39 AM",Completed,$0.00
+APT900407,B-20155,Vaccination,"Jul 10, 2026 09:07 AM",Completed,$25.00
+APT900134,A100113,Vaccination,"May 26, 2026 05:14 AM",Completed,$40.00
+APT900027,A100058,Annual Physical,"Jul 19, 2025 11:05 PM",Completed,$0.00
+APT900893,A100121,Annual Physical,"Jun 30, 2026 10:14 AM",Completed,$25.00
+APT900246,B-20181,Follow-up,"Mar 22, 2025 05:58 AM",Completed,$25.00
+APT901261,A100072,Vaccination,"May 10, 2026 03:41 PM",Completed,$25.00
+APT900253,B-20018,Annual Physical,"Mar 06, 2025 08:25 PM",Completed,$15.00
+APT901421,B-20188,Annual Physical,"Jan 12, 2026 05:18 PM",Completed,$40.00
+APT901441,B-20148,Telehealth Visit,"Jul 08, 2025 06:32 AM",Completed,$0.00
+APT900223,B-20142,Lab Work,"Jun 24, 2025 11:53 PM",Completed,$40.00
+APT900062,A100052,Telehealth Visit,"Jun 01, 2026 01:21 AM",Completed,$15.00
+APT900132,A100030,Vaccination,"Mar 19, 2025 10:26 PM",Completed,$25.00
+APT900823,B-20125,Follow-up,"Aug 29, 2026 04:55 PM",Completed,$25.00
+APT900880,B-20090,Annual Physical,"Jul 25, 2025 08:04 AM",Completed,$25.00
+APT901195,B-20161,Vaccination,"Jan 15, 2025 06:02 AM",Completed,$15.00
+APT900467,A100033,Annual Physical,"Dec 11, 2025 08:35 AM",Completed,$15.00
+APT901095,B-20136,Vaccination,"Aug 23, 2026 09:33 PM",Completed,$25.00
+APT901478,A100088,Vaccination,"Sep 02, 2025 02:53 AM",Completed,$15.00
+APT901065,B-20139,Telehealth Visit,"Apr 04, 2025 08:29 AM",Completed,$40.00
+APT900478,A100086,Annual Physical,"Jul 01, 2025 06:44 AM",Completed,$0.00
+APT900836,A100060,Lab Work,"Aug 28, 2026 05:28 AM",Completed,$15.00
+APT900764,A100002,Telehealth Visit,"Jun 16, 2026 06:13 AM",Completed,$15.00
+APT901468,A100078,Vaccination,"Mar 30, 2026 12:41 PM",Completed,$15.00
+APT900981,A100226,Vaccination,"Apr 04, 2025 03:44 AM",Completed,$15.00
+APT900844,A100059,Telehealth Visit,"May 27, 2026 06:30 PM",Completed,$15.00
+APT900356,B-20115,Follow-up,"Dec 09, 2025 10:49 PM",Completed,$40.00
+APT901323,B-20058,Follow-up,"Sep 15, 2025 04:48 AM",Completed,$0.00
+APT900997,A100064,Lab Work,"Oct 02, 2025 11:33 PM",Completed,$40.00
+APT900566,A100042,Telehealth Visit,"Feb 12, 2026 11:09 AM",Completed,$0.00
+APT900682,B-20103,Follow-up,"Feb 10, 2026 05:52 AM",Completed,$40.00
+APT900509,B-20094,Annual Physical,"Sep 14, 2026 12:44 AM",Completed,$15.00
+APT900231,B-20114,Follow-up,"May 02, 2026 08:24 AM",Completed,$40.00
+APT900845,B-20153,Annual Physical,"Jul 01, 2026 08:08 PM",Completed,$40.00
+APT901490,A100011,Lab Work,"Dec 12, 2025 09:58 AM",Completed,$40.00
+APT900992,A100059,Telehealth Visit,"Feb 15, 2026 04:16 PM",Completed,$25.00
+APT900634,A100087,Telehealth Visit,"May 03, 2025 12:26 AM",Completed,$40.00
+APT901362,B-20035,Vaccination,"Oct 01, 2026 08:14 PM",Completed,$0.00
+APT901400,B-20183,Annual Physical,"Dec 06, 2025 08:50 PM",Completed,$15.00
+APT901047,B-20105,Telehealth Visit,"Mar 26, 2025 12:44 PM",Completed,$15.00
+APT900926,B-20029,Follow-up,"Mar 26, 2025 07:15 AM",Completed,$40.00
+APT901423,A100144,Annual Physical,"Jul 31, 2026 10:19 AM",Completed,$0.00
+APT901504,A324978,Lab Work,"Mar 25, 2026 09:31 PM",Completed,$0.00
+APT900252,B-20048,Telehealth Visit,"Jun 19, 2026 05:24 AM",Completed,$25.00
+APT900377,B-20174,Telehealth Visit,"Sep 11, 2025 10:01 PM",Completed,$40.00
+APT900963,B-20101,Telehealth Visit,"Aug 05, 2026 12:46 PM",Completed,$15.00
+APT901169,A100159,Annual Physical,"Oct 07, 2026 06:04 PM",Completed,$15.00
+APT900911,B-20035,Vaccination,"Oct 09, 2025 02:38 AM",Completed,$0.00
+APT900638,A100022,Vaccination,"Jan 26, 2025 08:49 AM",Completed,$15.00
+APT901141,B-20165,Vaccination,"Jun 06, 2025 09:11 PM",Completed,$15.00
+APT901268,A100003,Vaccination,"Aug 07, 2026 01:00 AM",Completed,$15.00
+APT900959,A100127,Follow-up,"Jun 06, 2027 12:00 AM",Completed,$15.00
+APT900867,B-20020,Follow-up,"Nov 28, 2025 12:48 AM",Completed,$15.00
+APT900233,A100232,Telehealth Visit,"Oct 29, 2025 06:52 AM",Completed,$15.00
+APT900359,A100159,Lab Work,"Jun 20, 2025 06:27 PM",Completed,$40.00
+APT900395,B-20197,Telehealth Visit,"May 09, 2025 09:03 PM",Completed,$15.00
+APT900557,A100113,Annual Physical,"Sep 23, 2026 09:57 PM",Completed,$15.00
+APT900943,A100190,Follow-up,"Feb 03, 2026 02:40 PM",Completed,$25.00
+APT900248,A100166,Vaccination,"Apr 30, 2025 01:22 PM",Completed,$0.00
+APT900794,A100194,Telehealth Visit,"Jun 16, 2026 01:24 PM",Completed,$25.00
+APT900163,A100145,Follow-up,"Sep 10, 2026 03:01 AM",Completed,$0.00
+APT900606,A100085,Vaccination,"Mar 16, 2025 03:30 AM",Completed,$15.00
+APT901158,A100085,Vaccination,"Jun 27, 2025 06:55 AM",Completed,$15.00
+APT900928,A100140,Vaccination,"Nov 21, 2025 03:45 PM",Completed,$0.00
+APT901336,B-20106,Vaccination,"Jan 17, 2025 07:48 PM",Completed,$25.00
+APT900574,A100085,Vaccination,"Feb 18, 2025 10:40 AM",Completed,$0.00
+APT900094,B-20150,Vaccination,"Aug 31, 2027 12:00 AM",Completed,$25.00
+APT901071,B-20116,Follow-up,"Jun 11, 2025 12:13 PM",Completed,$40.00
+APT901245,B-20089,Annual Physical,"Oct 03, 2025 04:21 PM",Completed,$25.00
+APT900477,B-20164,Annual Physical,"Jan 12, 2026 04:12 AM",Completed,$0.00
+APT900068,B-20188,Lab Work,"Sep 25, 2026 04:19 PM",Completed,$40.00
+APT900958,A100149,Annual Physical,"Aug 16, 2026 04:59 AM",Completed,$25.00
+APT901244,A100143,Lab Work,"Feb 18, 2026 05:08 PM",Completed,$40.00
+APT900317,B-20170,Vaccination,"Sep 18, 2026 09:20 AM",Completed,$25.00
+APT900873,A100123,Vaccination,"Jan 23, 2025 05:57 AM",Completed,$15.00
+APT901340,A100034,Follow-up,"Jul 23, 2025 11:03 PM",Completed,$40.00
+APT900591,A100059,Vaccination,"Apr 21, 2025 02:39 AM",Completed,$25.00
+APT900641,B-20160,Lab Work,"Aug 08, 2026 07:58 PM",Completed,$15.00
+APT900075,B-20085,Vaccination,"Oct 28, 2025 02:33 PM",Completed,$0.00
+APT900512,A100200,Follow-up,"Mar 11, 2025 04:07 AM",Completed,$25.00
+APT900705,A100149,Lab Work,"Nov 09, 2026 11:35 AM",Completed,$15.00
+APT901384,A100003,Vaccination,"Jul 15, 2025 11:01 AM",Completed,$15.00
+APT900576,A100115,Vaccination,"Feb 19, 2025 02:09 PM",Completed,$25.00
+APT900238,B-20099,Telehealth Visit,"Jul 21, 2026 06:19 PM",Completed,$25.00
+APT901297,A100223,Lab Work,"Aug 05, 2025 05:24 PM",Completed,$0.00
+APT900131,A100141,Vaccination,"Jul 25, 2025 08:24 PM",Completed,$40.00
+APT900300,A100110,Follow-up,"Sep 27, 2025 04:44 AM",Completed,$15.00
+APT900207,B-20175,Annual Physical,"Apr 27, 2026 10:47 AM",Completed,$15.00
+APT901498,B-20151,Follow-up,"Nov 02, 2026 03:38 AM",Completed,$15.00
+APT900865,B-20114,Follow-up,"Apr 14, 2026 04:40 AM",Completed,$40.00
+APT901204,B-20160,Vaccination,"Oct 28, 2026 08:32 AM",Completed,$25.00
+APT901101,B-20012,Telehealth Visit,"Apr 06, 2025 02:58 AM",Completed,$0.00
+APT900019,A100088,Lab Work,"Mar 01, 2025 10:54 AM",Completed,$15.00
+APT901377,A100101,Lab Work,"Nov 21, 2026 07:03 PM",Completed,$15.00
+APT901228,B-20008,Follow-up,"Jan 15, 2026 01:51 AM",Completed,$0.00
+APT901389,A100018,Follow-up,"Nov 10, 2025 07:53 PM",Completed,$25.00
+APT900205,B-20001,Vaccination,"Sep 24, 2026 10:03 AM",Completed,$0.00
+APT900558,A100056,Vaccination,"Sep 11, 2026 12:26 PM",Completed,$25.00
+APT900588,A100200,Lab Work,"Oct 11, 2025 05:13 PM",Completed,$25.00
+APT900236,A100036,Follow-up,"Jun 30, 2025 08:14 PM",Completed,$25.00
+APT900103,A100144,Follow-up,"Aug 13, 2025 05:10 AM",Completed,$25.00
+APT901488,A100043,Follow-up,"Jan 24, 2026 04:33 AM",Completed,$0.00
+APT901403,B-20109,Vaccination,"Sep 21, 2026 05:59 PM",Completed,$25.00
+APT900594,B-20124,Follow-up,"Apr 05, 2026 11:55 PM",Completed,$40.00
+APT901194,A100014,Follow-up,"Mar 07, 2026 11:25 AM",Completed,$0.00
+APT901356,A100150,Follow-up,"Feb 19, 2025 08:52 AM",Completed,$40.00
+APT901144,A100190,Telehealth Visit,"Mar 06, 2025 03:21 PM",Completed,$40.00
+APT900097,A100105,Annual Physical,"Apr 26, 2025 03:57 PM",Completed,$0.00
+APT900067,A100051,Vaccination,"Jun 17, 2025 03:12 AM",Completed,$0.00
+APT901157,B-20039,Annual Physical,"Sep 17, 2025 01:32 AM",Completed,$15.00
+APT900257,A100116,Telehealth Visit,"Jan 27, 2025 01:34 PM",Completed,$15.00
+APT900044,A100129,Follow-up,"Jan 13, 2026 01:22 PM",Completed,$40.00
+APT901184,B-20054,Lab Work,"Jan 23, 2025 09:28 AM",Completed,$40.00
+APT901068,A100131,Telehealth Visit,"Jul 13, 2025 07:45 PM",Completed,$40.00
+APT901435,B-20148,Annual Physical,"Nov 17, 2025 06:35 AM",Completed,$15.00
+APT900853,A100011,Vaccination,"Oct 09, 2026 12:28 PM",Completed,$15.00
+APT900090,A100227,Annual Physical,"Nov 12, 2025 03:32 PM",Completed,$15.00
+APT900990,A100065,Telehealth Visit,"May 26, 2025 10:55 PM",Completed,$25.00
+APT900978,A100209,Vaccination,"Mar 25, 2025 02:40 AM",Completed,$0.00
+APT900729,A100141,Vaccination,"Jan 08, 2026 12:44 AM",Completed,$0.00
+APT901174,A100051,Follow-up,"Dec 09, 2025 01:58 PM",Completed,$0.00
+APT901457,A100055,Telehealth Visit,"Apr 09, 2026 06:44 AM",Completed,$40.00
+APT901030,B-20201,Lab Work,"Apr 04, 2026 02:23 PM",Completed,$0.00
+APT900817,A100127,Telehealth Visit,"Mar 02, 2026 07:15 AM",Completed,$25.00
+APT900177,A100106,Lab Work,"Jan 27, 2025 09:06 AM",Completed,$0.00
+APT900712,A100043,Vaccination,"Dec 30, 2025 10:08 PM",Completed,$25.00
+APT900752,B-20164,Annual Physical,"Mar 27, 2025 11:27 PM",Completed,$15.00
+APT900695,A100215,Vaccination,"Jul 08, 2025 01:06 AM",Completed,$15.00
+APT900570,B-20185,Vaccination,"Apr 29, 2026 06:22 PM",Completed,$0.00
+APT900875,A100218,Lab Work,"Nov 10, 2026 03:54 AM",Completed,$0.00
+APT900247,B-20160,Telehealth Visit,"Sep 26, 2026 03:22 AM",Completed,$40.00
+APT900446,B-20133,Telehealth Visit,"Aug 10, 2025 02:24 PM",Completed,$25.00
+APT900284,B-20135,Lab Work,"May 03, 2025 11:23 AM",Completed,$25.00
+APT900070,A100016,Lab Work,"Feb 11, 2026 01:00 AM",Completed,$40.00
+APT901058,B-20154,Annual Physical,"Mar 30, 2026 04:45 PM",Completed,$15.00
+APT900012,A100003,Lab Work,"Sep 02, 2025 02:26 AM",Completed,$0.00
+APT900390,A100174,Lab Work,"May 03, 2026 05:00 AM",Completed,$40.00
+APT900813,B-20033,Vaccination,"Apr 09, 2025 11:46 AM",Completed,$0.00
+APT900432,A100129,Annual Physical,"Apr 15, 2025 05:45 PM",Completed,$40.00
+APT900224,B-20116,Telehealth Visit,"Nov 13, 2026 01:45 AM",Completed,$25.00
+APT900687,A100137,Telehealth Visit,"Jul 26, 2025 06:19 PM",Completed,$15.00
+APT900976,B-20191,Annual Physical,"Apr 25, 2025 02:18 AM",Completed,$25.00
+APT901178,B-20172,Vaccination,"Feb 15, 2026 01:11 PM",Completed,$25.00
+APT900508,A100162,Annual Physical,"May 07, 2026 04:17 PM",Completed,$25.00
+APT901506,A380288,Lab Work,"Jul 02, 2026 03:14 PM",Completed,$0.00
+APT901083,B-20113,Vaccination,"Aug 30, 2025 03:28 AM",Completed,$0.00
+APT900949,B-20071,Annual Physical,"May 12, 2026 09:32 PM",Completed,$25.00
+APT900450,A100029,Annual Physical,"Jan 21, 2025 09:46 AM",Completed,$40.00
+APT900524,B-20049,Annual Physical,"Mar 16, 2025 07:50 PM",Completed,$40.00
+APT901062,B-20103,Lab Work,"Mar 20, 2026 08:18 PM",Completed,$25.00
+APT900531,B-20150,Telehealth Visit,"Dec 30, 2025 06:25 AM",Completed,$25.00
+APT900973,B-20107,Follow-up,"May 14, 2025 07:51 AM",Completed,$25.00
+APT901222,A100137,Vaccination,"Jun 29, 2025 04:10 AM",Completed,$40.00
+APT900269,B-20195,Telehealth Visit,"Jan 11, 2026 12:12 AM",Completed,$15.00
+APT901273,A100126,Annual Physical,"Sep 14, 2025 01:59 AM",Completed,$25.00
+APT900750,B-20095,Annual Physical,"Jun 08, 2026 07:30 AM",Completed,$40.00
+APT900700,B-20046,Lab Work,"Aug 02, 2025 01:01 PM",Completed,$15.00
+APT901109,B-20161,Annual Physical,"Jul 10, 2026 04:55 AM",Completed,$25.00
+APT900197,A100151,Follow-up,"Mar 06, 2026 04:50 AM",Completed,$0.00
+APT900979,B-20077,Annual Physical,"Apr 04, 2025 08:33 PM",Completed,$15.00
+APT900428,A100232,Telehealth Visit,"Nov 09, 2026 03:13 AM",Completed,$25.00
+APT901294,B-20171,Telehealth Visit,"Jun 21, 2025 01:20 PM",Completed,$0.00
+APT901418,A100191,Telehealth Visit,"Jan 01, 2026 01:43 PM",Completed,$0.00
+APT900085,A100180,Follow-up,"Mar 20, 2026 01:12 AM",Completed,$0.00
+APT900842,B-20131,Lab Work,"Sep 19, 2025 02:32 PM",Completed,$15.00
+APT900022,A100080,Lab Work,"Jan 14, 2025 04:04 AM",Completed,$0.00
+APT900442,A100009,Vaccination,"Apr 23, 2025 07:32 PM",Completed,$15.00
+APT901320,B-20118,Lab Work,"May 25, 2026 03:31 AM",Completed,$40.00
+APT900799,A100133,Annual Physical,"May 18, 2025 03:39 AM",Completed,$15.00
+APT900225,A100065,Telehealth Visit,"Feb 23, 2026 01:01 AM",Completed,$25.00
+APT900114,B-20051,Lab Work,"Jun 16, 2025 08:59 AM",Completed,$25.00
+APT900292,B-20106,Follow-up,"Jun 26, 2025 06:03 PM",Completed,$40.00
+APT900691,B-20051,Annual Physical,"Oct 19, 2026 05:12 AM",Completed,$0.00
+APT900127,A100128,Vaccination,"Apr 03, 2025 10:06 PM",Completed,$25.00
+APT900888,A100173,Vaccination,"Feb 02, 2025 07:51 PM",Completed,$40.00
+APT900116,B-20048,Lab Work,"Jan 07, 2026 06:19 PM",Completed,$0.00
+APT901491,A100107,Vaccination,"Aug 27, 2026 07:30 AM",Completed,$0.00
+APT900251,A100146,Lab Work,"May 26, 2025 04:53 PM",Completed,$25.00
+APT900960,B-20091,Lab Work,"Sep 23, 2026 10:12 PM",Completed,$40.00
+APT901230,B-20022,Follow-up,"Nov 03, 2025 07:14 PM",Completed,$25.00
+APT901107,B-20135,Vaccination,"Mar 19, 2026 12:11 AM",Completed,$0.00
+APT901462,A100157,Telehealth Visit,"Jan 19, 2026 03:25 PM",Completed,$15.00
+APT900937,B-20187,Follow-up,"Oct 28, 2026 08:05 AM",Completed,$15.00
+APT901363,A100126,Vaccination,"Jun 07, 2026 06:02 PM",Completed,$25.00
+APT900033,A100070,Vaccination,"Dec 13, 2025 04:11 AM",Completed,$15.00
+APT900393,A100110,Vaccination,"Dec 12, 2025 04:08 AM",Completed,$40.00
+APT901484,A100140,Annual Physical,"Apr 26, 2025 08:58 PM",Completed,$0.00
+APT901437,B-20162,Telehealth Visit,"Apr 24, 2025 08:49 AM",Completed,$0.00
+APT900543,B-20144,Follow-up,"Feb 04, 2026 11:36 AM",Completed,$0.00
+APT900714,A100196,Telehealth Visit,"Sep 13, 2026 11:56 AM",Completed,$15.00
+APT901007,A100077,Telehealth Visit,"Jul 31, 2026 01:06 PM",Completed,$25.00
+APT900093,A100018,Telehealth Visit,"Jul 21, 2026 03:36 AM",Completed,$0.00
+APT900078,A100077,Lab Work,"Dec 08, 2025 07:47 PM",Completed,$15.00
+APT900495,B-20174,Vaccination,"Apr 10, 2025 09:47 AM",Completed,$15.00
+APT900336,A100102,Follow-up,"Feb 23, 2026 03:14 AM",Completed,$40.00
+APT900654,B-20013,Lab Work,"Mar 27, 2025 09:03 AM",Completed,$0.00
+APT901128,B-20115,Telehealth Visit,"Oct 24, 2025 07:32 AM",Completed,$15.00
+APT901117,A100236,Annual Physical,"May 17, 2025 09:31 PM",Completed,$25.00
+APT900401,B-20041,Lab Work,"Jun 29, 2025 07:38 AM",Completed,$40.00
+APT901286,A100023,Telehealth Visit,"May 01, 2025 09:26 AM",Completed,$25.00
+APT900006,A100189,Lab Work,"Sep 17, 2026 08:40 AM",Completed,$25.00
+APT900210,A100184,Annual Physical,"Apr 21, 2026 07:50 AM",Completed,$40.00
+APT900584,B-20019,Follow-up,"Jan 25, 2026 04:49 PM",Completed,$40.00
+APT900786,A100139,Lab Work,"Feb 04, 2025 11:40 PM",Completed,$25.00
+APT901502,A357984,Lab Work,"Oct 02, 2026 01:45 AM",Completed,$0.00
+APT901185,B-20152,Lab Work,"Oct 29, 2025 03:51 AM",Completed,$25.00
+APT900771,B-20141,Annual Physical,"Aug 07, 2026 05:58 AM",Completed,$40.00
+APT900852,B-20141,Telehealth Visit,"Jan 13, 2026 07:38 PM",Completed,$40.00
+APT900999,A100052,Lab Work,"Apr 12, 2026 12:25 AM",Completed,$25.00
+APT900724,A100057,Follow-up,"Nov 03, 2026 02:15 AM",Completed,$25.00
+APT900969,A100099,Vaccination,"Apr 26, 2025 02:35 AM",Completed,$25.00
+APT900241,A100102,Follow-up,"Jun 03, 2026 05:01 AM",Completed,$25.00
+APT900672,B-20150,Telehealth Visit,"Jul 06, 2025 09:59 AM",Completed,$15.00
+APT901028,A100113,Telehealth Visit,"Feb 23, 2025 10:17 PM",Completed,$25.00
+APT901394,A100036,Follow-up,"Jan 23, 2026 07:54 AM",Completed,$0.00
+APT901214,A100028,Telehealth Visit,"Jul 29, 2026 09:13 PM",Completed,$25.00
+APT900755,A100000,Vaccination,"Feb 27, 2025 12:11 PM",Completed,$15.00
+APT901429,B-20200,Annual Physical,"May 14, 2026 07:54 PM",Completed,$40.00
+APT901154,A100064,Follow-up,"Apr 24, 2026 04:32 AM",Completed,$0.00
+APT901517,A390216,Lab Work,"Sep 18, 2026 09:12 PM",Completed,$0.00
+APT900452,A100078,Telehealth Visit,"Dec 25, 2025 09:14 PM",Completed,$15.00
+APT901093,B-20052,Telehealth Visit,"Oct 01, 2026 01:41 PM",Completed,$25.00
+APT900693,A100054,Telehealth Visit,"Nov 29, 2025 08:09 PM",Completed,$40.00

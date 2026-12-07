@@ -1,0 +1,18 @@
+{
+  "name": "Ed tech: school district (sample)",
+  "description": "Lincoln Unified: student records from the SIS, LMS accounts and LMS activity.",
+  "files": [
+    {
+      "file": "sis_students.csv",
+      "role": "people"
+    },
+    {
+      "file": "lms_users.csv",
+      "role": "people"
+    },
+    {
+      "file": "lms_activity.csv",
+      "role": "events"
+    }
+  ]
+}

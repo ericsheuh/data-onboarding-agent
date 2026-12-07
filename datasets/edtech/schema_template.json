@@ -1,0 +1,16 @@
+{
+  "fields": [
+    {
+      "name": "grade_level",
+      "table": "profiles",
+      "type": "text",
+      "description": "Student's grade (K-12)"
+    },
+    {
+      "name": "school",
+      "table": "profiles",
+      "type": "text",
+      "description": "School the student attends"
+    }
+  ]
+}

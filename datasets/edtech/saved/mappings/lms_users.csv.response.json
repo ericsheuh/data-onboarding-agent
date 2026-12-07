@@ -1,0 +1,67 @@
+[
+  {
+    "source_column": "user_id",
+    "target_field": "source_ids",
+    "confidence": "high",
+    "reason": "Every row has a unique code like u5139 or u5073, which is the original record ID from the school's learning system and should be kept for traceability.",
+    "value_issues": [
+      "Must not be used as the platform's profile ID; keep it only as the original source ID"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "display_name",
+    "target_field": "split:first_name,last_name",
+    "confidence": "high",
+    "reason": "Each value is a full name, written either as 'Daniel Pineda' or as 'Henderson, John', so it needs to be split into first and last name.",
+    "value_issues": [
+      "Two name orders are mixed: 'First Last' and 'Last, First'",
+      "Standardize to title case and trim extra spaces",
+      "One name appears twice; check whether it is two different students or a duplicate record",
+      "Names without a clear first/last split (e.g. multi-word surnames) should be reviewed"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "login_email",
+    "target_field": "email",
+    "confidence": "high",
+    "reason": "Every value is an email address like daniel.pineda840@lincolnusd.org, and each person has exactly one, so it works as the main match key.",
+    "value_issues": [
+      "Some are in capitals (e.g. AMY.BATES531@LINCOLNUSD.ORG); convert all to lowercase",
+      "These are school-issued login addresses and may not be the address the student or family actually uses"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "dob",
+    "target_field": "birth_date",
+    "confidence": "high",
+    "reason": "Every value is a full date like 2011-10-08 or 2008-11-10, and the column is named 'dob' (date of birth), which fits students.",
+    "value_issues": [
+      "Sensitive personal data, and these are children's birth dates, so handle with extra care",
+      "The automatic check flagged these as phone-like only because they are strings of digits; they are dates, not phone numbers",
+      "Check for impossible or implausible dates before loading"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "account_created",
+    "target_field": "created_at",
+    "confidence": "high",
+    "reason": "Every value is a full date and time like 2024-09-07T16:45:18Z showing when the account was set up.",
+    "value_issues": [
+      "Some dates may be in the future (e.g. 2026-10-15T22:43:51Z); verify against today's date and fix or flag them",
+      "This is when the school account was created, which may be later than when the person was first known if records are merged; keep the earliest date"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "role",
+    "target_field": "ignore",
+    "confidence": "high",
+    "reason": "Every row says 'student', so it adds no information that tells people apart.",
+    "value_issues": [],
+    "suggested_custom_field": null
+  }
+]

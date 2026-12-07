@@ -1,0 +1,313 @@
+StudentID,Stu_First,Stu_Last,Birthdate,Grade_Lvl,School_Name,Student_Email,Guardian_Phone,Guardian_Email,Enroll_Status,Entry_Date,Comms_Consent
+S10006,Kayla,Lee,09/29/2017,Grade 3,Lincoln Elementary,kayla.lee702@lincolnusd.org,+1 778 357 1566,christopher.lee443@yahoo.com,Pre-Reg,2022-10-03,N
+S10015,Andrew,Nichols,09/13/2018,2,Lincoln Elementary,andrew.nichols881@lincolnusd.org,422.351.2973,michael.nichols150@outlook.com,Enrolled,2022-10-16,Y
+S10069,Christopher,Holt,03/30/2014,7th,Roosevelt Middle,christopher.holt870@lincolnusd.org,+1 285 325 1787,joseph.holt645@yahoo.com,Enrolled,2017-02-26,N
+S10249,David,Lloyd,06/23/2011,10th,Jefferson High,,2304401350,megan.lloyd340@yahoo.com,E,2026-04-03,N
+S10101,Katherine,Frost,06/07/2013,8,Roosevelt Middle,katherine.frost998@lincolnusd.org,(228) 493-4726,nicole.frost18@proton.me,E,2025-08-31,Y
+S10181,Benjamin,Gonzales,10/03/2014,6th,Roosevelt Middle,,6137594234,jacqueline.gonzales371@proton.me,E,2018-06-09,Y
+S10017,Henry,Hernandez,10/12/2009,11th,Jefferson High,henry.hernandez593@lincolnusd.org,(646) 408-8453,austin.hernandez998@outlook.com,Pending,2024-06-17,Y
+S10094,Angela,Cummings,06/12/2009,12th,Jefferson High,angela.cummings140@lincolnusd.org,4598035161,paul.cummings906@icloud.com,Enrolled,2015-08-30,Y
+S10077,Jessica,Lee,05/01/2016,Grade 5,Lincoln Elementary,jessica.lee212@lincolnusd.org,+1 671 487 6810,eric.lee284@outlook.com,E,2022-03-21,N
+S10236,Shannon,Martinez,09/22/2008,12th,Jefferson High,shannon.martinez616@lincolnusd.org,2207511669,daniel.martinez642@proton.me,E,2020-05-29,
+S10197,Jeremy,Burgess,02/17/2009,Grade 12,Jefferson High,,+1 957 344 7155,robert.burgess200@proton.me,Enrolled,2017-03-06,N
+S10135,William,Farrell,09/24/2010,10th,Jefferson High,william.farrell363@lincolnusd.org,(450) 747-7802,jennifer.farrell349@gmail.com,Enrolled,2022-12-02,Y
+S10229,Michelle,James,03/03/2012,9,Jefferson High,michelle.james77@lincolnusd.org,561-987-8856,lori.james56@gmail.com,Withdrawn,2015-05-25,N
+S10013,Richard,Gray,01/06/2014,7,Roosevelt Middle,richard.gray810@lincolnusd.org,(849) 604-8517,rodney.gray672@proton.me,E,2019-01-04,Y
+S10043,Alexander,Valdez,07/05/2012,9th,Jefferson High,alexander.valdez368@lincolnusd.org,389-343-4041,paige.valdez163@icloud.com,Active,2016-04-17,Y
+S10065,Joshua,Jenkins,03/10/2020,1,Lincoln Elementary,joshua.jenkins30@lincolnusd.org,+1 739 827 6418,shannon.jenkins824@proton.me,Active,2026-08-23,Y
+S10307,Carl,Deleon,12/05/2017,Grade 3,Lincoln Elementary,carl.deleon754@lincolnusd.org,(769) 708-3204,sherri.deleon945@gmail.com,Active,2016-07-07,Y
+S10234,Erica,Herrera,01/06/2018,Grade 3,Lincoln Elementary,erica.herrera623@lincolnusd.org,6464506899,steve.herrera530@yahoo.com,E,2022-01-30,Y
+S10081,Jennifer,West,01/27/2015,6,Roosevelt Middle,jennifer.west966@lincolnusd.org,(986) 737-1590,benjamin.west21@outlook.com,Enrolled,2016-12-29,N
+S10174,Meredith,Gonzalez,06/28/2019,2,Lincoln Elementary,meredith.gonzalez392@lincolnusd.org,360.911.7755,misty.gonzalez332@proton.me,Pre-Reg,2024-02-23,Y
+S10274,Bridget,Russell,12/30/2011,9th,Jefferson High,bridget.russell173@lincolnusd.org,5293237476,brooke.russell841@icloud.com,Enrolled,2017-06-19,Y
+S10290,Joseph,White,01/07/2017,4,Lincoln Elementary,,+1 514 352 8108,tyler.white635@proton.me,Active,2024-04-04,Y
+S10285,Daniel,Deleon,04/17/2009,12th,Jefferson High,daniel.deleon993@lincolnusd.org,769-708-3204,sherri.deleon945@gmail.com,E,2019-11-18,N
+S10086,David,Ray,08/19/2019,Grade 2,Lincoln Elementary,,297.226.5505,timothy.ray443@icloud.com,Enrolled,2021-10-23,Y
+S10268,Joshua,Stevens,08/05/2011,Grade 10,Jefferson High,joshua.stevens257@lincolnusd.org,(332) 764-7505,juan.stevens153@yahoo.com,Active,2022-04-09,Y
+S10121,Katherine,Mitchell,10/28/2016,4th,Lincoln Elementary,katherine.mitchell358@lincolnusd.org,(693) 313-2431,ray.mitchell969@proton.me,Enrolled,2015-01-07,Y
+S10300,Lisa,Cline,10/30/2015,Grade 5,Lincoln Elementary,lisa.cline410@lincolnusd.org,(377) 277-7837,william.cline531@gmail.com,E,2015-05-29,Y
+S10090,Brian,Powell,06/28/2017,4th,Lincoln Elementary,brian.powell508@lincolnusd.org,5868993515,dennis.powell434@outlook.com,Enrolled,2026-01-08,N
+S10147,Laura,Moore,09/10/2008,Grade 12,Jefferson High,laura.moore391@lincolnusd.org,534.439.5178,roger.moore418@outlook.com,Active,2017-03-25,Y
+S10289,Andre,White,09/04/2008,12th,Jefferson High,,+1 514 352 8108,tyler.white635@proton.me,Enrolled,2017-09-23,Y
+S10031,Joanna,Taylor,02/20/2009,Grade 12,Jefferson High,joanna.taylor381@lincolnusd.org,807.878.7050,harold.taylor794@icloud.com,E,2015-08-16,N
+S10129,Scott,Acevedo,12/08/2015,Grade 5,Lincoln Elementary,scott.acevedo543@lincolnusd.org,(712) 891-5003,john.acevedo589@outlook.com,E,2017-02-17,Y
+S10202,Amanda,Liu,09/09/2019,1,Lincoln Elementary,amanda.liu476@lincolnusd.org,+1 541 431 8788,christopher.liu449@outlook.com,E,2014-11-06,N
+S10247,Kristen,Carter,04/20/2009,Grade 12,Jefferson High,kristen.carter585@lincolnusd.org,+1 402 539 6660,brent.carter933@gmail.com,Active,2022-11-15,Y
+S10302,Sherry,Hill,04/04/2009,12,Jefferson High,sherry.hill621@lincolnusd.org,2925729644,timothy.hill453@proton.me,Enrolled,2017-03-26,Y
+S10131,Nicole,Davis,02/22/2010,11th,Jefferson High,nicole.davis343@lincolnusd.org,357.317.4118,amber.davis484@yahoo.com,Active,2024-08-06,Y
+S10149,Adrian,King,06/13/2015,6th,Roosevelt Middle,adrian.king249@lincolnusd.org,381-631-9699,elizabeth.king335@outlook.com,E,2022-10-04,Y
+S10109,Laura,Fleming,01/07/2011,10th,Jefferson High,laura.fleming457@lincolnusd.org,658-914-6908,mike.fleming946@gmail.com,E,2016-12-20,Y
+S10221,Tammy,Flowers,03/09/2011,10,Jefferson High,tammy.flowers122@lincolnusd.org,(702) 613-6701,jennifer.flowers878@outlook.com,Active,2021-02-13,Y
+S10209,Robert,Baldwin,07/18/2015,Grade 6,Roosevelt Middle,robert.baldwin228@lincolnusd.org,(568) 542-9744,matthew.baldwin929@outlook.com,Enrolled,2024-05-26,N
+S10074,Robert,Blair,10/10/2014,6th,Roosevelt Middle,robert.blair785@lincolnusd.org,843.933.7488,dylan.blair933@outlook.com,Active,2025-08-01,
+S10284,Carl,Deleon,12/05/2017,3,Lincoln Elementary,carl.deleon754@lincolnusd.org,769.708.3204,sherri.deleon945@gmail.com,E,2016-07-07,
+S10099,James,Torres,02/05/2013,8,Roosevelt Middle,,+1 578 526 5889,rachael.torres563@yahoo.com,Enrolled,2025-06-21,Y
+S10114,Bradley,Stanley,10/31/2013,Grade 7,Roosevelt Middle,bradley.stanley703@lincolnusd.org,+1 388 973 8042,nathan.stanley664@gmail.com,Enrolled,2023-09-08,Y
+S10258,Kimberly,Nelson,09/09/2019,Grade 1,Lincoln Elementary,kimberly.nelson150@lincolnusd.org,(521) 487-6848,lindsay.nelson626@yahoo.com,E,2021-05-11,N
+S10245,Miranda,Wilson,04/11/2019,2,Lincoln Elementary,miranda.wilson191@lincolnusd.org,2047644717,margaret.wilson253@outlook.com,Active,2022-12-23,N
+S10204,Jacqueline,Smith,12/22/2013,7,Roosevelt Middle,jacqueline.smith937@lincolnusd.org,461.262.2246,jeffrey.smith624@yahoo.com,E,2023-03-31,Y
+S10039,James,Pineda,11/21/2009,Grade 11,Jefferson High,james.pineda384@lincolnusd.org,(932) 751-9354,john.pineda785@icloud.com,Active,2016-12-07,Y
+S10222,Antonio,Quinn,02/08/2011,10,Jefferson High,antonio.quinn352@lincolnusd.org,(278) 253-1445,brian.quinn961@proton.me,E,2023-04-01,N
+S10105,Arthur,Waters,10/11/2016,4th,Lincoln Elementary,,+1 365 378 3113,jeffrey.waters49@outlook.com,Active,2017-07-03,Y
+S10133,Franklin,Chavez,08/17/2019,2,Lincoln Elementary,franklin.chavez912@lincolnusd.org,704.928.6496,lisa.chavez87@icloud.com,Pending,2017-01-19,Y
+S10311,Mary,Martinez,03/18/2015,6th,Roosevelt Middle,mary.martinez353@lincolnusd.org,(558) 661-5344,valerie.martinez939@proton.me,E,2025-06-15,Y
+S10061,Joseph,Gonzales,11/29/2012,8,Roosevelt Middle,joseph.gonzales768@lincolnusd.org,+1 364 312 2396,elizabeth.gonzales534@yahoo.com,Enrolled,2025-01-04,Y
+S10162,Morgan,Graham,06/22/2020,1,Lincoln Elementary,morgan.graham3@lincolnusd.org,(864) 512-7953,paige.graham757@proton.me,E,2024-10-25,Y
+S10308,Adrian,King,06/13/2015,Grade 6,Roosevelt Middle,adrian.king249@lincolnusd.org,(381) 631-9699,elizabeth.king335@outlook.com,Enrolled,2022-10-04,Y
+S10232,Elizabeth,Herrera,02/03/2013,8th,Roosevelt Middle,elizabeth.herrera248@lincolnusd.org,+1 646 450 6899,steve.herrera530@yahoo.com,Enrolled,2015-10-29,N
+S10089,Victoria,Holder,01/31/2019,2,Lincoln Elementary,victoria.holder843@lincolnusd.org,(951) 431-8459,carrie.holder262@outlook.com,E,2022-11-01,Y
+S10185,Brian,Duncan,04/10/2014,7,Roosevelt Middle,brian.duncan985@lincolnusd.org,932.895.2277,tammy.duncan750@outlook.com,Enrolled,2016-02-16,Y
+S10265,Ian,Gonzalez,08/31/2019,2,Lincoln Elementary,ian.gonzalez258@lincolnusd.org,201.925.6120,krista.gonzalez268@proton.me,W,2018-08-03,N
+S10154,Kendra,Sanchez,05/02/2020,1,Lincoln Elementary,kendra.sanchez771@lincolnusd.org,444.782.7263,michelle.sanchez193@gmail.com,Enrolled,2015-11-29,
+S10136,Kathryn,Rubio,01/13/2015,6th,Roosevelt Middle,,7673553601,jodi.rubio857@proton.me,Withdrawn,2022-07-02,Y
+S10080,Zachary,West,12/13/2014,Grade 6,Roosevelt Middle,zachary.west143@lincolnusd.org,9867371590,benjamin.west21@outlook.com,E,2023-06-23,N
+S10044,Stephen,Schultz,11/01/2013,Grade 7,Roosevelt Middle,stephen.schultz958@lincolnusd.org,+1 384 884 1075,melissa.schultz8@outlook.com,Withdrawn,2018-03-12,N
+S10058,Kenneth,Allen,01/28/2014,7,Roosevelt Middle,kenneth.allen594@lincolnusd.org,7524793492,ryan.allen355@gmail.com,E,2024-12-08,Y
+S10269,Jamie,Fisher,08/19/2015,6,Roosevelt Middle,jamie.fisher741@lincolnusd.org,729-207-3266,robert.fisher149@gmail.com,Active,2026-05-16,Y
+S10108,Dawn,Anderson,09/05/2018,2,Lincoln Elementary,dawn.anderson764@lincolnusd.org,218-490-6790,brittany.anderson768@icloud.com,E,2016-09-28,Y
+S10066,Christina,Jenkins,03/17/2012,9th,Jefferson High,christina.jenkins693@lincolnusd.org,739-827-6418,shannon.jenkins824@proton.me,E,2026-06-02,Y
+S10214,Lisa,Campbell,05/30/2017,4th,Lincoln Elementary,,588-316-8779,kara.campbell925@proton.me,Pending,2018-04-17,Y
+S10177,Katherine,Pacheco,04/09/2018,3,Lincoln Elementary,katherine.pacheco751@lincolnusd.org,+1 264 653 9037,gerald.pacheco981@outlook.com,Active,2014-08-16,Y
+S10179,Luke,Young,06/27/2018,Grade 3,Lincoln Elementary,luke.young819@lincolnusd.org,789.624.6624,natasha.young306@icloud.com,Active,2024-04-09,
+S10271,Henry,Velazquez,12/12/2008,12th,Jefferson High,henry.velazquez663@lincolnusd.org,+1 685 319 9281,stacy.velazquez478@yahoo.com,Active,2023-04-08,N
+S10276,Linda,Snyder,07/20/2017,Grade 4,Lincoln Elementary,linda.snyder272@lincolnusd.org,(426) 665-1992,yolanda.snyder823@yahoo.com,E,2015-08-13,N
+S10052,Elizabeth,Wood,03/21/2010,11th,Jefferson High,elizabeth.wood60@lincolnusd.org,557-699-1645,seth.wood821@gmail.com,E,2025-02-14,Y
+S10107,Eileen,Anderson,03/20/2018,3,Lincoln Elementary,eileen.anderson462@lincolnusd.org,218.490.6790,brittany.anderson768@icloud.com,E,2024-10-30,N
+S10048,Keith,Cook,12/05/2008,12th,Jefferson High,keith.cook311@lincolnusd.org,+1 657 705 4434,sharon.cook129@gmail.com,Active,2017-07-01,Y
+S10240,Timothy,Collins,11/22/2010,Grade 10,Jefferson High,timothy.collins611@lincolnusd.org,+1 487 367 9802,matthew.collins977@yahoo.com,E,2019-11-01,Y
+S10159,Eric,Mays,09/10/2018,2,Lincoln Elementary,eric.mays286@lincolnusd.org,+1 413 586 9047,theresa.mays246@icloud.com,E,2023-11-11,Y
+S10152,Renee,Tanner,06/11/2010,11th,Jefferson High,renee.tanner435@lincolnusd.org,(434) 828-4024,erik.tanner940@proton.me,E,2024-03-07,Y
+S10238,Carrie,Rangel,09/28/2009,11th,Jefferson High,,9555613957,jenny.rangel883@proton.me,E,2025-03-26,N
+S10096,Kari,Hernandez,03/26/2012,9th,Jefferson High,kari.hernandez553@lincolnusd.org,8532697780,melissa.hernandez491@icloud.com,Pending,2025-11-16,Y
+S10220,Isaac,Flowers,07/22/2012,9th,Jefferson High,isaac.flowers239@lincolnusd.org,7026136701,jennifer.flowers878@outlook.com,Enrolled,2019-10-08,N
+S10172,Gerald,Carson,03/16/2012,9,Jefferson High,gerald.carson559@lincolnusd.org,641.914.3517,kimberly.carson830@gmail.com,E,2025-04-08,Y
+S10139,Alexander,Figueroa,02/05/2017,4th,Lincoln Elementary,alexander.figueroa677@lincolnusd.org,+1 893 828 2630,breanna.figueroa340@gmail.com,E,2018-04-30,N
+S10087,Cheryl,Rodriguez,05/02/2019,2,Lincoln Elementary,,887-807-3002,blake.rodriguez315@yahoo.com,Active,2026-04-09,N
+S10299,William,Sanchez,08/15/2016,5th,Lincoln Elementary,william.sanchez156@lincolnusd.org,226-468-5102,valerie.sanchez21@yahoo.com,Active,2021-05-27,N
+S10191,Douglas,Perkins,01/14/2011,Grade 10,Jefferson High,douglas.perkins666@lincolnusd.org,444.254.6222,nicole.perkins74@yahoo.com,Enrolled,2025-08-10,
+S10239,Adam,Rangel,04/26/2014,Grade 7,Roosevelt Middle,adam.rangel245@lincolnusd.org,955.561.3957,jenny.rangel883@proton.me,E,2020-07-23,Y
+S10153,Luke,Sanchez,04/02/2011,Grade 10,Jefferson High,luke.sanchez973@lincolnusd.org,(444) 782-7263,michelle.sanchez193@gmail.com,Enrolled,2025-10-15,Y
+S10023,Rebecca,Collins,04/02/2020,1,Lincoln Elementary,rebecca.collins965@lincolnusd.org,377-947-4144,molly.collins460@yahoo.com,Active,2026-01-31,N
+S10230,Katherine,Hubbard,02/10/2016,Grade 5,Lincoln Elementary,katherine.hubbard201@lincolnusd.org,384.955.5847,willie.hubbard738@outlook.com,Enrolled,2024-05-29,Y
+S10062,Jennifer,Gonzales,04/06/2012,Grade 9,Jefferson High,jennifer.gonzales883@lincolnusd.org,364-312-2396,elizabeth.gonzales534@yahoo.com,E,2018-02-24,Y
+S10241,David,Collins,03/29/2018,Grade 3,Lincoln Elementary,david.collins677@lincolnusd.org,4873679802,matthew.collins977@yahoo.com,Active,2018-07-25,
+S10141,Anna,Baldwin,09/13/2017,3,Lincoln Elementary,anna.baldwin27@lincolnusd.org,(977) 236-9961,allison.baldwin159@proton.me,Enrolled,2020-11-20,Y
+S10027,David,Liu,01/31/2014,7,Roosevelt Middle,,5893556448,mary.liu714@gmail.com,Enrolled,2023-10-09,Y
+S10106,Patricia,Waters,11/09/2012,Grade 8,Roosevelt Middle,patricia.waters424@lincolnusd.org,365-378-3113,jeffrey.waters49@outlook.com,E,2017-02-08,N
+S10270,Gina,Fisher,11/10/2010,Grade 10,Jefferson High,gina.fisher175@lincolnusd.org,7292073266,robert.fisher149@gmail.com,E,2021-08-07,
+S10246,John,York,07/15/2020,1,Lincoln Elementary,john.york409@lincolnusd.org,+1 243 315 3429,katrina.york298@outlook.com,E,2016-07-23,N
+S10029,Laura,Thornton,08/03/2014,Grade 7,Roosevelt Middle,laura.thornton35@lincolnusd.org,+1 369 707 8193,kim.thornton499@yahoo.com,Active,2023-01-13,Y
+S10225,James,Ware,12/12/2010,10,Jefferson High,james.ware315@lincolnusd.org,+1 281 219 6971,james.ware12@icloud.com,Active,2023-02-01,Y
+S10151,Jennifer,Tanner,08/12/2019,Grade 2,Lincoln Elementary,jennifer.tanner535@lincolnusd.org,4348284024,erik.tanner940@proton.me,Active,2021-03-30,Y
+S10091,Valerie,Roberts,10/20/2008,12,Jefferson High,valerie.roberts74@lincolnusd.org,9758309703,alyssa.roberts414@gmail.com,Withdrawn,2019-08-24,Y
+S10143,Jessica,Whitney,11/10/2013,Grade 7,Roosevelt Middle,jessica.whitney954@lincolnusd.org,+1 746 936 1638,andrea.whitney531@outlook.com,W,2021-02-12,Y
+S10117,Mary,Martinez,03/18/2015,6th,Roosevelt Middle,mary.martinez353@lincolnusd.org,+1 558 661 5344,valerie.martinez939@proton.me,Active,2025-06-15,Y
+S10190,Krista,Rivers,04/21/2017,Grade 4,Lincoln Elementary,,+1 498 210 4848,zachary.rivers218@proton.me,Enrolled,2020-03-08,Y
+S10186,Laura,Duncan,05/14/2011,10,Jefferson High,laura.duncan137@lincolnusd.org,9328952277,tammy.duncan750@outlook.com,Enrolled,2023-02-02,Y
+S10095,Samantha,Hernandez,07/31/2020,1,Lincoln Elementary,samantha.hernandez48@lincolnusd.org,853-269-7780,melissa.hernandez491@icloud.com,Enrolled,2018-06-08,Y
+S10030,Laura,Taylor,11/29/2009,11th,Jefferson High,laura.taylor465@lincolnusd.org,807.878.7050,harold.taylor794@icloud.com,E,2016-09-02,Y
+S10084,Sarah,Watkins,08/11/2012,Grade 9,Jefferson High,sarah.watkins421@lincolnusd.org,7036757747,sarah.watkins153@yahoo.com,Pre-Reg,2017-03-03,Y
+S10050,Carl,Brown,07/11/2019,2,Lincoln Elementary,carl.brown717@lincolnusd.org,+1 377 254 7323,jeffrey.brown374@proton.me,Enrolled,2022-10-03,Y
+S10088,Jennifer,Rodriguez,08/28/2009,12,Jefferson High,jennifer.rodriguez486@lincolnusd.org,887.807.3002,blake.rodriguez315@yahoo.com,E,2023-01-08,Y
+S10155,Olivia,Carpenter,03/13/2015,6th,Roosevelt Middle,olivia.carpenter123@lincolnusd.org,+1 676 681 4090,michael.carpenter517@outlook.com,E,2018-07-26,
+S10072,Matthew,Vazquez,07/10/2009,Grade 12,Jefferson High,matthew.vazquez124@lincolnusd.org,4495255815,tiffany.vazquez183@gmail.com,E,2016-04-05,N
+S10163,Sara,King,02/02/2014,7,Roosevelt Middle,sara.king397@lincolnusd.org,806-445-7667,sean.king16@icloud.com,Enrolled,2025-02-13,Y
+S10253,Jonathan,Foster,05/14/2018,3,Lincoln Elementary,jonathan.foster916@lincolnusd.org,533.822.4671,michele.foster673@icloud.com,E,2017-08-24,Y
+S10057,Spencer,Allen,01/28/2014,7,Roosevelt Middle,,(752) 479-3492,ryan.allen355@gmail.com,Active,2014-10-03,
+S10182,Lauren,Little,01/13/2009,Grade 12,Jefferson High,lauren.little709@lincolnusd.org,(555) 497-7005,tony.little568@yahoo.com,Active,2021-12-15,N
+S10130,Kathleen,Brown,09/25/2017,3,Lincoln Elementary,kathleen.brown704@lincolnusd.org,+1 275 278 8088,craig.brown171@gmail.com,Active,2016-08-08,N
+S10146,Donald,Porter,03/28/2011,10th,Jefferson High,donald.porter481@lincolnusd.org,(968) 553-1715,kevin.porter497@proton.me,Pre-Reg,2016-09-30,Y
+S10014,Steven,Caldwell,09/17/2017,Grade 3,Lincoln Elementary,steven.caldwell411@lincolnusd.org,+1 749 522 6478,adam.caldwell19@yahoo.com,E,2019-07-25,
+S10012,Ralph,Ortega,02/23/2014,7,Roosevelt Middle,ralph.ortega98@lincolnusd.org,+1 358 456 8636,nicole.ortega210@icloud.com,Active,2018-07-27,Y
+S10064,Brian,Terrell,06/01/2017,4,Lincoln Elementary,brian.terrell155@lincolnusd.org,940.245.9949,sandra.terrell210@yahoo.com,Active,2023-02-24,N
+S10262,Ronald,Hernandez,12/24/2019,Grade 1,Lincoln Elementary,ronald.hernandez344@lincolnusd.org,+1 448 478 2974,connie.hernandez506@proton.me,Enrolled,2020-06-20,N
+S10053,Michael,Rhodes,04/02/2020,1,Lincoln Elementary,michael.rhodes528@lincolnusd.org,429.481.4564,grace.rhodes179@proton.me,Enrolled,2016-12-02,N
+S10128,Derek,Acevedo,06/03/2019,2,Lincoln Elementary,derek.acevedo39@lincolnusd.org,(712) 891-5003,john.acevedo589@outlook.com,Active,2020-03-22,N
+S10291,Tanya,Baker,04/20/2018,3,Lincoln Elementary,,443.475.7874,hailey.baker897@proton.me,Enrolled,2022-04-02,Y
+S10068,Bryan,Thomas,10/22/2008,Grade 12,Jefferson High,bryan.thomas133@lincolnusd.org,667-925-3015,julie.thomas187@gmail.com,Active,2022-02-07,Y
+S10007,Mark,Richardson,07/26/2020,Grade 1,Lincoln Elementary,mark.richardson700lincolnusd.org,783-686-3725,thomas.richardson511@proton.me,W,2016-07-03,Y
+S10261,Manuel,Obrien,07/24/2017,4,Lincoln Elementary,manuel.obrien645@lincolnusd.org,+1 749 414 5906,stacie.obrien406@icloud.com,Active,2026-08-18,N
+S10216,Tina,Hensley,04/30/2010,11th,Jefferson High,tina.hensley265@lincolnusd.org,3325318030,matthew.hensley876@gmail.com,Active,2015-03-09,Y
+S10219,Joshua,Mcdaniel,08/06/2012,9th,Jefferson High,joshua.mcdaniel602@lincolnusd.org,823.507.5400,christina.mcdaniel820@outlook.com,Enrolled,2016-09-08,Y
+S10188,James,Robinson,03/20/2016,5,Lincoln Elementary,james.robinson157@lincolnusd.org,(553) 572-3966,megan.robinson935@gmail.com,Withdrawn,2020-03-02,Y
+S10038,Christopher,Ramirez,03/29/2017,4,Lincoln Elementary,christopher.ramirez169@lincolnusd.org,694-299-9868,makayla.ramirez63@icloud.com,E,2019-11-11,N
+S10277,Barry,King,11/29/2019,Grade 1,Lincoln Elementary,barry.king312@lincolnusd.org,697-732-5500,katrina.king454@gmail.com,Active,2019-07-13,Y
+S10055,Amy,Bates,01/28/2020,1,Lincoln Elementary,amy.bates531@lincolnusd.org,348.565.1456,andrea.bates957@yahoo.com,Enrolled,2019-09-10,Y
+S10002,Sandra,Perkins,12/17/2019,Grade 1,Lincoln Elementary,sandra.perkins802@lincolnusd.org,+1 796 399 9834,james.perkins947@outlook.com,Enrolled,2024-06-10,Y
+S10063,Steven,Tapia,10/05/2017,3,Lincoln Elementary,steven.tapia34@lincolnusd.org,+1 405 903 5558,kerri.tapia42@yahoo.com,E,2024-01-29,Y
+S10100,Scott,Hernandez,08/31/2018,Grade 3,Lincoln Elementary,scott.hernandez343@lincolnusd.org,(255) 620-2153,frank.hernandez458@gmail.com,Active,2019-08-20,N
+S10078,Rachel,Matthews,12/01/2019,Grade 1,Lincoln Elementary,rachel.matthews505@lincolnusd.org,(738) 384-6233,elizabeth.matthews238@gmail.com,Active,2022-02-17,Y
+S10033,Nicole,Taylor,01/18/2015,6th,Roosevelt Middle,nicole.taylor875@lincolnusd.org,8779638183,susan.taylor277@outlook.com,E,2018-04-21,Y
+S10211,James,Barton,01/15/2018,3,Lincoln Elementary,james.barton725@lincolnusd.org,8996258428,charles.barton693@yahoo.com,E,2022-06-01,N
+S10150,Jerry,Morris,10/04/2008,12th,Jefferson High,jerry.morris415@lincolnusd.org,(722) 380-6914,eric.morris591@outlook.com,E,2016-04-13,N
+S10018,Cameron,Hernandez,10/28/2009,11th,Jefferson High,cameron.hernandez276@lincolnusd.org,646.408.8453,austin.hernandez998@outlook.com,Active,2019-03-16,
+S10298,Emily,Thompson,11/28/2010,Grade 10,Jefferson High,emily.thompson312@lincolnusd.org,4655736421,susan.thompson719@outlook.com,Active,2021-08-19,Y
+S10223,Jennifer,Jackson,04/04/2009,Grade 12,Jefferson High,jennifer.jackson534@lincolnusd.org,4455357692,eileen.jackson46@outlook.com,E,2024-09-26,N
+S10288,John,White,06/06/2013,8th,Roosevelt Middle,john.white72@lincolnusd.org,514-352-8108,tyler.white635@proton.me,Withdrawn,2026-06-13,Y
+S10004,Heather,Walker,08/30/2014,7,Roosevelt Middle,heather.walker405@lincolnusd.org,2656408663,keith.walker312@yahoo.com,Enrolled,2019-10-04,Y
+S10124,Alyssa,Trevino,11/10/2009,11th,Jefferson High,alyssa.trevino142@lincolnusd.org,4527315984,brandon.trevino634@outlook.com,Active,2022-03-05,Y
+S10224,Sarah,Jackson,09/29/2018,Grade 2,Lincoln Elementary,sarah.jackson57@lincolnusd.org,445-535-7692,eileen.jackson46@outlook.com,W,2023-12-19,Y
+S10207,Matthew,Mitchell,06/02/2013,Grade 8,Roosevelt Middle,matthew.mitchell59@lincolnusd.org,(824) 596-2056,bethany.mitchell405@gmail.com,Pre-Reg,2019-11-25,Y
+S10071,Lauren,Vazquez,09/19/2012,Grade 8,Roosevelt Middle,lauren.vazquez960@lincolnusd.org,+1 449 525 5815,tiffany.vazquez183@gmail.com,E,2016-04-14,N
+S10243,Troy,Carr,04/21/2014,7th,Roosevelt Middle,,2494757171,danielle.carr781@yahoo.com,Active,2017-06-14,
+S10112,Christopher,Brown,06/24/2009,Grade 12,Jefferson High,christopher.brown809@lincolnusd.org,(764) 930-6628,emily.brown756@icloud.com,E,2015-01-15,Y
+S10142,Natasha,Mitchell,07/12/2014,7,Roosevelt Middle,,(448) 483-8925,ashley.mitchell876@yahoo.com,Active,2023-11-19,Y
+S10184,Daniel,Duncan,02/21/2013,8th,Roosevelt Middle,daniel.duncan233@lincolnusd.org,(932) 895-2277,tammy.duncan750@outlook.com,E,2016-11-29,Y
+S10173,Jennifer,Brown,04/27/2019,2,Lincoln Elementary,jennifer.brown915@lincolnusd.org,(339) 507-8564,michael.brown243@gmail.com,Enrolled,2022-05-21,N
+S10205,Allison,Smith,08/30/2020,Grade 1,Lincoln Elementary,allison.smith409@lincolnusd.org,(461) 262-2246,jeffrey.smith624@yahoo.com,Withdrawn,2021-04-27,N
+S10196,Kimberly,Burgess,02/12/2019,2,Lincoln Elementary,kimberly.burgess320@lincolnusd.org,+1 957 344 7155,robert.burgess200@proton.me,Enrolled,2021-07-05,Y
+S10189,Justin,Rivers,04/14/2013,8th,Roosevelt Middle,justin.rivers882@lincolnusd.org,498.210.4848,zachary.rivers218@proton.me,Withdrawn,2015-10-30,N
+S10242,Crystal,Collins,03/16/2015,Grade 6,Roosevelt Middle,crystal.collins103@lincolnusd.org,487.367.9802,matthew.collins977@yahoo.com,Pre-Reg,2017-06-09,
+S10310,Melissa,Stanley,02/14/2015,Grade 6,Roosevelt Middle,melissa.stanley296@lincolnusd.org,3889738042,nathan.stanley664@gmail.com,Enrolled,2017-01-11,N
+S10097,Antonio,Walls,08/20/2013,Grade 8,Roosevelt Middle,antonio.walls629@lincolnusd.org,404-503-7875,marvin.walls653@yahoo.com,Active,2017-12-27,Y
+S10206,Christopher,Mitchell,04/02/2019,2,Lincoln Elementary,,824-596-2056,bethany.mitchell405@gmail.com,Enrolled,2024-11-24,Y
+S10193,Robert,Johnson,07/03/2010,11th,Jefferson High,robert.johnson415@lincolnusd.org,2286047641,isaiah.johnson989@icloud.com,E,2022-01-21,Y
+S10292,Steven,Jones,04/19/2010,11th,Jefferson High,steven.jones907@lincolnusd.org,356-826-5191,tracy.jones472@icloud.com,Active,2025-05-01,N
+S10201,Terri,Rivera,08/26/2014,7th,Roosevelt Middle,terri.rivera892@lincolnusd.org,5438186018,george.rivera275@yahoo.com,Enrolled,2021-06-20,Y
+S10111,Melissa,Mays,03/08/2014,Grade 7,Roosevelt Middle,melissa.mays426@lincolnusd.org,+1 247 230 2516,christina.mays762@yahoo.com,Enrolled,2016-10-30,Y
+S10237,Brian,Everett,07/01/2020,Grade 1,Lincoln Elementary,brian.everett414@lincolnusd.org,+1 894 998 7363,jacqueline.everett768@gmail.com,Enrolled,2024-09-03,Y
+S10083,Mason,Watkins,10/28/2017,3,Lincoln Elementary,mason.watkins655@lincolnusd.org,7036757747,sarah.watkins153@yahoo.com,E,2022-04-08,Y
+S10123,Robert,Black,08/04/2018,Grade 3,Lincoln Elementary,robert.black263@lincolnusd.org,738.936.2874,tony.black692@icloud.com,Active,2017-05-06,N
+S10120,Gabrielle,Arellano,04/15/2015,Grade 6,Roosevelt Middle,gabrielle.arellano573@lincolnusd.org,677.895.3252,jessica.arellano124@outlook.com,Active,2017-12-14,Y
+S10256,Jennifer,Brown,11/01/2014,6th,Roosevelt Middle,jennifer.brown42@lincolnusd.org,+1 832 388 3068,linda.brown864@proton.me,Enrolled,2021-01-14,Y
+S10132,Maria,Chavez,08/17/2019,2,Lincoln Elementary,maria.chavez285@lincolnusd.org,+1 704 928 6496,lisa.chavez87@icloud.com,E,2022-06-17,N
+S10259,Matthew,Murphy,08/18/2011,Grade 10,Jefferson High,matthew.murphy622@lincolnusd.org,343.896.1666,eric.murphy695@icloud.com,Pending,2021-04-02,Y
+S10005,Chad,Lewis,06/01/2016,5th,Lincoln Elementary,chad.lewis815@lincolnusd.org,615-962-7855,teresa.lewis7@icloud.com,E,2022-09-07,Y
+S10040,Daniel,Pineda,05/24/2014,7th,Roosevelt Middle,daniel.pineda840lincolnusd.org,9327519354,john.pineda785@icloud.com,E,2026-06-27,Y
+S10160,Alex,Hendricks,09/13/2018,Grade 2,Lincoln Elementary,alex.hendricks532@lincolnusd.org,650-667-1374,jennifer.hendricks990@outlook.com,Enrolled,2018-08-02,
+S10309,Christine,Walter,09/09/2017,3,Lincoln Elementary,christine.walter468@lincolnusd.org,596-730-5831,tara.walter208@gmail.com,Active,2026-08-12,Y
+S10119,Joseph,Pope,10/17/2013,7th,Roosevelt Middle,,3165236351,jessica.pope544@proton.me,Active,2021-06-09,Y
+S10212,Daniel,Smith,10/16/2009,Grade 11,Jefferson High,daniel.smith649@lincolnusd.org,4362602755,tracy.smith741@icloud.com,Enrolled,2026-07-13,Y
+S10306,Laura,Moore,09/10/2008,Grade 12,Jefferson High,laura.moore391@lincolnusd.org,5344395178,roger.moore418@outlook.com,Enrolled,2017-03-25,Y
+S10085,Rebecca,Watkins,11/20/2016,4th,Lincoln Elementary,rebecca.watkins887@lincolnusd.org,703.675.7747,sarah.watkins153@yahoo.com,Active,2025-01-20,
+S10016,Anne,Bush,05/27/2015,6,Roosevelt Middle,anne.bush693@lincolnusd.org,(842) 763-4423,albert.bush131@icloud.com,Active,2020-05-08,Y
+S10231,Robert,Hubbard,10/27/2014,Grade 6,Roosevelt Middle,robert.hubbard510@lincolnusd.org,384.955.5847,willie.hubbard738@outlook.com,E,2015-04-30,Y
+S10273,Heather,Russell,02/28/2012,Grade 9,Jefferson High,heather.russell402@lincolnusd.org,+1 529 323 7476,brooke.russell841@icloud.com,Withdrawn,2023-03-04,Y
+S10175,Edward,Horton,11/27/2017,Grade 3,Lincoln Elementary,edward.horton366@lincolnusd.org,+1 212 416 3876,timothy.horton695@yahoo.com,E,2017-05-28,N
+S10042,Cody,Pollard,05/06/2011,10th,Jefferson High,cody.pollard621@lincolnusd.org,9404949669,rachel.pollard581@proton.me,Enrolled,2025-10-30,N
+S10022,Nancy,Alvarez,08/04/2020,1,Lincoln Elementary,nancy.alvarez99@lincolnusd.org,9316272780,vernon.alvarez272@gmail.com,Pending,2018-12-07,Y
+S10244,Angela,Carr,04/21/2014,Grade 7,Roosevelt Middle,angela.carr952@lincolnusd.org,249.475.7171,danielle.carr781@yahoo.com,E,2022-09-06,N
+S10056,Jessica,Flores,07/01/2012,9,Jefferson High,jessica.flores77@lincolnusd.org,+1 263 224 6055,erica.flores380@yahoo.com,Pending,2021-07-21,Y
+S10115,Stacey,Stanley,08/04/2016,Grade 5,Lincoln Elementary,stacey.stanley268@lincolnusd.org,388.973.8042,nathan.stanley664@gmail.com,Withdrawn,2017-10-02,Y
+S10255,Bruce,Brown,12/31/2015,Grade 5,Lincoln Elementary,bruce.brown85@lincolnusd.org,8323883068,linda.brown864@proton.me,Enrolled,2024-08-09,Y
+S10059,Victoria,Williams,02/03/2011,10,Jefferson High,victoria.williams266@lincolnusd.org,(301) 610-7270,brandon.williams397@outlook.com,Enrolled,2025-02-24,N
+S10169,Christina,Nielsen,09/11/2013,Grade 7,Roosevelt Middle,christina.nielsen208@lincolnusd.org,+1 603 650 3586,christina.nielsen146@icloud.com,Active,2015-05-16,Y
+S10021,Denise,Hernandez,10/03/2018,2,Lincoln Elementary,denise.hernandez348@lincolnusd.org,677.833.1954,gail.hernandez14@icloud.com,Active,2016-03-31,
+S10009,Russell,Walsh,03/04/2013,8th,Roosevelt Middle,russell.walsh756@lincolnusd.org,(790) 554-9752,richard.walsh969@icloud.com,W,2024-08-19,N
+S10312,Matthew,Vazquez,07/10/2009,12th,Jefferson High,matthew.vazquez124@lincolnusd.org,(449) 525-5815,tiffany.vazquez183@gmail.com,E,2016-04-05,N
+S10187,Joshua,Mcdonald,06/13/2010,11th,Jefferson High,joshua.mcdonald669@lincolnusd.org,765-378-8775,kevin.mcdonald215@gmail.com,E,2024-10-10,N
+S10034,Matthew,Taylor,08/12/2019,2,Lincoln Elementary,matthew.taylor305@lincolnusd.org,+1 877 963 8183,susan.taylor277@outlook.com,W,2024-01-19,N
+S10263,Amy,Figueroa,07/04/2015,6th,Roosevelt Middle,amy.figueroa792@lincolnusd.org,287.902.2896,eileen.figueroa817@proton.me,E,2023-03-07,N
+S10140,Jonathan,Figueroa,03/27/2011,10th,Jefferson High,jonathan.figueroa95@lincolnusd.org,(893) 828-2630,breanna.figueroa340@gmail.com,Active,2015-09-06,Y
+S10296,Nicole,Hill,11/09/2015,5th,Lincoln Elementary,nicole.hill175@lincolnusd.org,+1 883 723 5309,beth.hill692@icloud.com,Withdrawn,2026-06-26,Y
+S10297,Stephanie,Williamson,08/14/2017,Grade 4,Lincoln Elementary,stephanie.williamson989@lincolnusd.org,447.435.5104,matthew.williamson522@gmail.com,Pending,2017-07-09,Y
+S10286,Andrea,Roberts,06/15/2018,Grade 3,Lincoln Elementary,andrea.roberts205@lincolnusd.org,2666024390,dennis.roberts494@gmail.com,Withdrawn,2017-10-08,Y
+S10305,Caroline,Heath,07/10/2016,5,Lincoln Elementary,caroline.heath756@lincolnusd.org,(337) 616-9548,sharon.heath126@icloud.com,W,2024-06-29,Y
+S10161,Daniel,Hendricks,08/10/2012,9th,Jefferson High,daniel.hendricks719@lincolnusd.org,6506671374,jennifer.hendricks990@outlook.com,E,2017-01-01,Y
+S10036,Michael,Dunn,09/23/2011,Grade 9,Jefferson High,michael.dunn374@lincolnusd.org,2119709026,hannah.dunn293@icloud.com,Withdrawn,2020-01-23,N
+S10051,Matthew,Hernandez,07/02/2018,3,Lincoln Elementary,matthew.hernandez364@lincolnusd.org,+1 708 676 4865,david.hernandez317@icloud.com,Active,2015-06-29,Y
+S10082,Jeremy,Sellers,10/16/2016,4,Lincoln Elementary,jeremy.sellers272@lincolnusd.org,+1 933 336 1065,william.sellers186@icloud.com,Active,2025-09-01,Y
+S10076,Jesse,Hogan,10/05/2012,8th,Roosevelt Middle,jesse.hogan457@lincolnusd.org,959-457-1602,cody.hogan561@yahoo.com,Active,2021-02-08,Y
+S10248,Caroline,Heath,07/10/2016,Grade 5,Lincoln Elementary,caroline.heath756@lincolnusd.org,+1 337 616 9548,sharon.heath126@icloud.com,Withdrawn,2024-06-29,Y
+S10301,Clifford,Cline,10/02/2008,Grade 12,Jefferson High,clifford.cline756@lincolnusd.org,3772777837,william.cline531@gmail.com,E,2024-06-04,Y
+S10287,Jennifer,Roberts,11/18/2019,1,Lincoln Elementary,jennifer.roberts328@lincolnusd.org,(266) 602-4390,dennis.roberts494@gmail.com,E,2026-01-15,Y
+S10280,Sara,Henderson,10/28/2017,3,Lincoln Elementary,sara.henderson878@lincolnusd.org,+1 833 502 7731,jennifer.henderson866@icloud.com,Active,2021-10-08,Y
+S10010,Madeline,Torres,03/08/2010,11,Jefferson High,madeline.torres62@lincolnusd.org,343.283.3457,daniel.torres906@outlook.com,E,2022-06-24,Y
+S10178,Cynthia,Pacheco,01/04/2019,2,Lincoln Elementary,cynthia.pacheco258@lincolnusd.org,2646539037,gerald.pacheco981@outlook.com,Active,2017-06-29,Y
+S10104,Alicia,Waters,08/01/2016,Grade 5,Lincoln Elementary,alicia.waters336@lincolnusd.org,3653783113,jeffrey.waters49@outlook.com,E,2017-05-30,Y
+S10303,Mike,Hill,10/08/2011,Grade 9,Jefferson High,mike.hill778@lincolnusd.org,(292) 572-9644,timothy.hill453@proton.me,Pending,2022-03-11,Y
+S10122,Samantha,Black,08/04/2018,3,Lincoln Elementary,samantha.black969@lincolnusd.org,+1 738 936 2874,tony.black692@icloud.com,Active,2016-09-24,Y
+S10164,Jason,King,03/14/2018,Grade 3,Lincoln Elementary,jason.king414@lincolnusd.org,806-445-7667,sean.king16@icloud.com,E,2015-11-05,Y
+S10168,Richard,Anderson,06/21/2014,7,Roosevelt Middle,richard.anderson105@lincolnusd.org,965-436-8198,caitlin.anderson782@yahoo.com,Enrolled,2024-04-18,Y
+S10233,Melissa,Herrera,07/06/2011,10th,Jefferson High,melissa.herrera673@lincolnusd.org,646-450-6899,steve.herrera530@yahoo.com,Enrolled,2026-03-27,Y
+S10294,Ricky,Hill,04/19/2009,Grade 12,Jefferson High,ricky.hill287@lincolnusd.org,883.723.5309,beth.hill692@icloud.com,Enrolled,2018-06-10,Y
+S10049,Richard,Shelton,08/21/2012,9th,Jefferson High,richard.shelton210@lincolnusd.org,(966) 615-1999,patricia.shelton945@proton.me,Active,2021-07-10,N
+S10283,Gabriela,Medina,09/13/2012,8th,Roosevelt Middle,gabriela.medina162@lincolnusd.org,4998836086,lindsay.medina668@outlook.com,Pre-Reg,2016-02-24,Y
+S10093,Joe,Roberts,08/28/2013,8,Roosevelt Middle,joe.roberts60@lincolnusd.org,9758309703,alyssa.roberts414@gmail.com,E,2020-10-12,N
+S10025,Michael,Miller,04/12/2011,10th,Jefferson High,michael.miller296@lincolnusd.org,+1 242 659 2495,antonio.miller282@icloud.com,Active,2016-01-03,N
+S10144,Anita,Miller,09/14/2014,Grade 6,Roosevelt Middle,anita.miller29@lincolnusd.org,+1 258 377 1273,donald.miller393@proton.me,E,2018-11-12,N
+S10067,Mia,Thomas,02/22/2013,8th,Roosevelt Middle,mia.thomas720@lincolnusd.org,667.925.3015,julie.thomas187@gmail.com,Enrolled,2026-04-20,N
+S10060,Jody,Williams,04/30/2010,11th,Jefferson High,jody.williams429@lincolnusd.org,(301) 610-7270,brandon.williams397@outlook.com,Active,2015-01-28,Y
+S10252,Christine,Walter,09/09/2017,Grade 3,Lincoln Elementary,christine.walter468@lincolnusd.org,596-730-5831,tara.walter208@gmail.com,Active,2026-08-12,Y
+S10266,Timothy,Gonzalez,12/09/2008,Grade 12,Jefferson High,timothy.gonzalez934@lincolnusd.org,2019256120,krista.gonzalez268@proton.me,Enrolled,2024-10-06,
+S10032,Pamela,Stafford,08/19/2019,2,Lincoln Elementary,pamela.stafford401@lincolnusd.org,+1 594 244 6799,sean.stafford59@yahoo.com,E,2018-10-19,Y
+S10116,Aaron,Williams,06/07/2014,7,Roosevelt Middle,aaron.williams230@lincolnusd.org,7619658398,brian.williams15@proton.me,Enrolled,2016-07-21,Y
+S10026,Sophia,Miller,05/02/2015,6th,Roosevelt Middle,sophia.miller296@lincolnusd.org,+1 242 659 2495,antonio.miller282@icloud.com,Active,2023-05-01,Y
+S10098,Terrance,Torres,05/30/2016,5,Lincoln Elementary,terrance.torres279@lincolnusd.org,578.526.5889,rachael.torres563@yahoo.com,E,2026-03-13,Y
+S10279,John,Henderson,12/27/2018,2,Lincoln Elementary,john.henderson582lincolnusd.org,833.502.7731,jennifer.henderson866@icloud.com,Active,2018-02-15,Y
+S10165,Erin,Garcia,12/16/2016,4,Lincoln Elementary,erin.garcia660@lincolnusd.org,734-707-9728,robert.garcia930@yahoo.com,E,2018-02-05,N
+S10226,Rodney,Miller,11/14/2019,1,Lincoln Elementary,,(970) 771-2494,peter.miller952@yahoo.com,Active,2017-05-25,Y
+S10195,William,Burgess,10/27/2016,4th,Lincoln Elementary,william.burgess816@lincolnusd.org,(957) 344-7155,robert.burgess200@proton.me,E,2020-01-18,N
+S10102,Katelyn,Frost,08/27/2013,8,Roosevelt Middle,,228.493.4726,nicole.frost18@proton.me,E,2016-02-29,N
+S10127,Derek,Garrett,05/01/2018,Grade 3,Lincoln Elementary,derek.garrett532@lincolnusd.org,(210) 296-4588,cindy.garrett451@outlook.com,E,2022-08-07,N
+S10075,Jay,Baker,11/13/2015,Grade 5,Lincoln Elementary,,3589356611,john.baker833@icloud.com,Enrolled,2024-08-06,Y
+S10047,Amanda,Guerrero,06/10/2018,3,Lincoln Elementary,amanda.guerrero844@lincolnusd.org,362-876-3385,andrea.guerrero731@gmail.com,W,2018-09-02,Y
+S10156,Heather,Carpenter,12/14/2011,9,Jefferson High,heather.carpenter578@lincolnusd.org,6766814090,michael.carpenter517@outlook.com,Active,2024-09-02,
+S10041,Luis,Pollard,08/17/2010,11th,Jefferson High,luis.pollard198@lincolnusd.org,+1 940 494 9669,rachel.pollard581@proton.me,Active,2018-10-30,
+S10275,Susan,Snyder,04/12/2010,11th,Jefferson High,susan.snyder32@lincolnusd.org,(426) 665-1992,yolanda.snyder823@yahoo.com,Active,2023-04-11,Y
+S10148,Charles,Jackson,10/01/2010,10th,Jefferson High,,+1 493 616 4926,linda.jackson701@gmail.com,E,2025-10-27,Y
+S10192,Heather,Perkins,01/14/2011,10,Jefferson High,heather.perkins321@lincolnusd.org,444-254-6222,nicole.perkins74@yahoo.com,E,2015-12-16,N
+S10228,Linda,James,01/09/2009,12th,Jefferson High,linda.james101@lincolnusd.org,5619878856,lori.james56@gmail.com,E,2023-03-03,Y
+S10227,Chloe,James,12/02/2014,6th,Roosevelt Middle,chloe.james68@lincolnusd.org,(561) 987-8856,lori.james56@gmail.com,Pre-Reg,2026-01-25,Y
+S10035,Carlos,Taylor,06/15/2020,1,Lincoln Elementary,,877.963.8183,susan.taylor277@outlook.com,Active,2017-01-10,N
+S10210,Amy,Johnston,10/11/2009,11th,Jefferson High,amy.johnston79@lincolnusd.org,976-959-5664,jonathon.johnston441@proton.me,Enrolled,2017-05-04,Y
+S10126,Justin,Smith,02/15/2020,Grade 1,Lincoln Elementary,justin.smith523@lincolnusd.org,+1 858 714 9883,heather.smith285@proton.me,Active,2022-02-14,Y
+S10054,David,Bates,01/03/2015,Grade 6,Roosevelt Middle,david.bates383@lincolnusd.org,(348) 565-1456,andrea.bates957@yahoo.com,Active,2017-11-19,Y
+S10137,Rhonda,Rubio,04/20/2011,10th,Jefferson High,rhonda.rubio717@lincolnusd.org,767.355.3601,jodi.rubio857@proton.me,Enrolled,2015-10-14,Y
+S10073,Jennifer,Blair,07/23/2011,Grade 10,Jefferson High,jennifer.blair666@lincolnusd.org,843-933-7488,dylan.blair933@outlook.com,Active,2025-10-03,Y
+S10304,Jennifer,Gay,03/21/2015,Grade 6,Roosevelt Middle,jennifer.gay277@lincolnusd.org,(497) 499-4913,bethany.gay520@outlook.com,E,2017-10-30,N
+S10020,Michael,Hernandez,08/19/2014,7th,Roosevelt Middle,michael.hernandez619@lincolnusd.org,+1 677 833 1954,gail.hernandez14@icloud.com,E,2016-07-20,N
+S10281,Joshua,White,01/24/2017,4,Lincoln Elementary,joshua.white391@lincolnusd.org,+1 596 589 5066,alan.white932@yahoo.com,W,2026-05-26,Y
+S10251,Jennifer,Walter,11/10/2008,12th,Jefferson High,jennifer.walter263@lincolnusd.org,5967305831,tara.walter208@gmail.com,Enrolled,2016-07-25,Y
+S10037,Brian,Dunn,08/06/2018,3,Lincoln Elementary,brian.dunn761@lincolnusd.org,2119709026,hannah.dunn293@icloud.com,E,2016-11-21,Y
+S10199,Marcia,Cuevas,04/10/2018,3,Lincoln Elementary,marcia.cuevas528@lincolnusd.org,387.943.8653,andrew.cuevas535@icloud.com,E,2019-10-25,N
+S10110,Tina,Mays,02/17/2010,11,Jefferson High,tina.mays233@lincolnusd.org,2472302516,christina.mays762@yahoo.com,E,2017-04-08,Y
+S10198,Nathan,Cuevas,09/08/2009,Grade 11,Jefferson High,nathan.cuevas292@lincolnusd.org,(387) 943-8653,andrew.cuevas535@icloud.com,Enrolled,2024-11-05,Y
+S10217,Karen,Rubio,02/27/2017,Grade 4,Lincoln Elementary,karen.rubio835@lincolnusd.org,+1 651 999 2184,eric.rubio447@gmail.com,E,2014-12-06,N
+S10070,Danielle,Holt,03/30/2014,Grade 7,Roosevelt Middle,danielle.holt890@lincolnusd.org,2853251787,joseph.holt645@yahoo.com,E,2022-09-08,N
+S10218,Jennifer,Mcdaniel,12/14/2018,2,Lincoln Elementary,jennifer.mcdaniel513@lincolnusd.org,823.507.5400,christina.mcdaniel820@outlook.com,Enrolled,2018-11-07,N
+S10267,Daniel,Peters,04/04/2013,8,Roosevelt Middle,daniel.peters199@lincolnusd.org,9096156668,amy.peters658@yahoo.com,Active,2018-04-02,
+S10208,Patrick,Garcia,12/31/2010,Grade 10,Jefferson High,patrick.garcia234@lincolnusd.org,6188507348,madison.garcia458@proton.me,Active,2015-05-07,N
+S10046,Joshua,Hudson,06/08/2015,6,Roosevelt Middle,joshua.hudson302@lincolnusd.org,(620) 451-4250,linda.hudson329@yahoo.com,Pre-Reg,2026-03-14,N
+S10113,Melissa,Stanley,02/14/2015,6th,Roosevelt Middle,melissa.stanley296@lincolnusd.org,388.973.8042,nathan.stanley664@gmail.com,Enrolled,2017-01-11,N
+S10295,Anna,Hill,03/14/2020,1,Lincoln Elementary,anna.hill509@lincolnusd.org,883.723.5309,beth.hill692@icloud.com,Active,2018-02-14,Y
+S10260,Scott,Murphy,04/21/2015,Grade 6,Roosevelt Middle,scott.murphy957@lincolnusd.org,3438961666,eric.murphy695@icloud.com,E,2017-05-04,Y
+S10254,Justin,Foster,05/14/2018,3,Lincoln Elementary,justin.foster905@lincolnusd.org,+1 533 822 4671,michele.foster673@icloud.com,E,2022-09-29,Y
+S10019,Jessica,Hernandez,11/20/2011,9,Jefferson High,,(677) 833-1954,gail.hernandez14@icloud.com,Enrolled,2016-01-01,Y
+S10134,Michelle,Jones,05/04/2013,8,Roosevelt Middle,michelle.jones470@lincolnusd.org,252.814.8334,kristen.jones745@yahoo.com,Active,2020-11-01,Y
+S10011,Erin,Torres,03/08/2010,11th,Jefferson High,erin.torres198@lincolnusd.org,3432833457,daniel.torres906@outlook.com,E,2021-12-19,Y
+S10180,Robert,Young,06/27/2018,Grade 3,Lincoln Elementary,robert.young649@lincolnusd.org,789.624.6624,natasha.young306@icloud.com,Pre-Reg,2025-09-06,Y
+S10203,Edwin,Liu,12/10/2012,8th,Roosevelt Middle,edwin.liu901@lincolnusd.org,541-431-8788,christopher.liu449@outlook.com,E,2022-01-27,Y
+S10264,Lisa,Figueroa,02/16/2018,Grade 3,Lincoln Elementary,lisa.figueroa174@lincolnusd.org,2879022896,eileen.figueroa817@proton.me,E,2016-02-06,Y
+S10092,Kenneth,Roberts,12/14/2015,Grade 5,Lincoln Elementary,kenneth.roberts802@lincolnusd.org,+1 975 830 9703,alyssa.roberts414@gmail.com,E,2014-10-14,N
+S10028,Lisa,Thornton,12/12/2012,8,Roosevelt Middle,lisa.thornton338@lincolnusd.org,+1 369 707 8193,kim.thornton499@yahoo.com,Enrolled,2019-08-24,Y
+S10213,Alicia,Meyer,09/12/2016,4,Lincoln Elementary,alicia.meyer650@lincolnusd.org,+1 703 772 7662,eugene.meyer35@icloud.com,E,2023-12-27,Y
+S10194,Ashley,Edwards,10/27/2008,12,Jefferson High,ashley.edwards45@lincolnusd.org,+1 859 525 1860,justin.edwards732@gmail.com,Active,2019-04-12,Y
+S10024,Adam,Vazquez,07/17/2011,10th,Jefferson High,,308-806-9642,frances.vazquez958@gmail.com,Enrolled,2017-07-05,Y
+S10158,Justin,Berry,02/12/2014,7,Roosevelt Middle,justin.berry922@lincolnusd.org,(777) 246-7419,kelly.berry598@proton.me,Active,2015-10-30,Y
+S10079,Jaime,West,04/25/2020,1,Lincoln Elementary,jaime.west729@lincolnusd.org,986-737-1590,benjamin.west21@outlook.com,Active,2018-08-16,Y
+S10138,Brian,Rubio,08/28/2015,6,Roosevelt Middle,brian.rubio148@lincolnusd.org,767.355.3601,jodi.rubio857@proton.me,Active,2025-04-08,N
+S10272,Jesse,Velazquez,12/10/2013,7th,Roosevelt Middle,jesse.velazquez512@lincolnusd.org,685.319.9281,stacy.velazquez478@yahoo.com,E,2019-01-19,Y
+S10003,Jason,Mcdonald,12/24/2015,Grade 5,Lincoln Elementary,jason.mcdonald245@lincolnusd.org,3983642455,elizabeth.mcdonald456@proton.me,E,2023-09-05,Y
+S10045,John,Hudson,07/11/2016,5,Lincoln Elementary,john.hudson963@lincolnusd.org,620.451.4250,linda.hudson329@yahoo.com,Withdrawn,2023-03-31,Y
+S10200,Joe,Cuevas,07/30/2012,9th,Jefferson High,joe.cuevas562@lincolnusd.org,387-943-8653,andrew.cuevas535@icloud.com,Active,2015-01-28,N
+S10171,Michelle,Mcdaniel,05/19/2019,2,Lincoln Elementary,michelle.mcdaniel495@lincolnusd.org,+1 614 334 3517,jamie.mcdaniel456@proton.me,Pending,2020-12-15,Y
+S10145,Dylan,Serrano,07/01/2016,Grade 5,Lincoln Elementary,dylan.serrano463@lincolnusd.org,445-302-5988,david.serrano477@outlook.com,Active,2025-04-07,Y
+S10278,Sara,Gould,03/27/2019,2,Lincoln Elementary,sara.gould376@lincolnusd.org,804.655.9871,jacqueline.gould82@proton.me,E,2018-08-06,Y
+S10125,Jennifer,Trevino,03/02/2019,Grade 2,Lincoln Elementary,jennifer.trevino859@lincolnusd.org,(452) 731-5984,brandon.trevino634@outlook.com,E,2023-11-19,Y
+S10257,Samuel,Santos,12/30/2017,3,Lincoln Elementary,samuel.santos981@lincolnusd.org,+1 444 214 5580,daniel.santos575@icloud.com,Enrolled,2022-09-15,Y
+S10176,Tyler,Pacheco,04/09/2011,10,Jefferson High,tyler.pacheco137@lincolnusd.org,(264) 653-9037,gerald.pacheco981@outlook.com,W,2024-04-23,Y
+S10250,Carlos,Lloyd,06/02/2016,Grade 5,Lincoln Elementary,,230-440-1350,megan.lloyd340@yahoo.com,E,2024-11-16,Y
+S10215,Pamela,Chung,09/05/2015,Grade 5,Lincoln Elementary,pamela.chung253@lincolnusd.org,+1 489 742 3413,steven.chung200@yahoo.com,Pre-Reg,2020-08-30,N
+S10166,Monique,Garcia,01/14/2015,6,Roosevelt Middle,monique.garcia71@lincolnusd.org,7347079728,robert.garcia930@yahoo.com,Active,2022-11-21,Y
+S10170,Patricia,Mcdaniel,11/21/2009,11th,Jefferson High,patricia.mcdaniel438@lincolnusd.org,614.334.3517,jamie.mcdaniel456@proton.me,Enrolled,2022-08-30,Y
+S10103,James,Frost,11/28/2019,1,Lincoln Elementary,james.frost364@lincolnusd.org,228.493.4726,nicole.frost18@proton.me,E,2018-10-29,Y
+S10167,Gregory,Mcdowell,12/01/2012,Grade 8,Roosevelt Middle,gregory.mcdowell297@lincolnusd.org,(232) 430-1575,alexander.mcdowell595@outlook.com,Enrolled,2022-02-15,Y
+S10293,Stephanie,Burton,08/29/2013,8th,Roosevelt Middle,stephanie.burton822@lincolnusd.org,369-435-4123,eddie.burton855@proton.me,Enrolled,2022-01-01,N
+S10282,Elizabeth,White,11/25/2016,4th,Lincoln Elementary,elizabeth.white822@lincolnusd.org,(596) 589-5066,alan.white932@yahoo.com,E,2024-11-27,Y
+S10118,Gwendolyn,Rangel,09/23/2013,Grade 7,Roosevelt Middle,gwendolyn.rangel358@lincolnusd.org,286.644.3350,jacob.rangel246@gmail.com,E,2018-11-30,Y
+S10157,Luis,Carpenter,07/26/2014,7,Roosevelt Middle,luis.carpenter303@lincolnusd.org,6766814090,michael.carpenter517@outlook.com,Enrolled,2021-10-25,Y
+S10001,Tammy,Perkins,12/17/2019,Grade 1,Lincoln Elementary,tammy.perkins220@lincolnusd.org,796-399-9834,james.perkins947@outlook.com,E,2021-02-02,Y
+S10183,Michael,Little,03/29/2017,4th,Lincoln Elementary,michael.little623@lincolnusd.org,(555) 497-7005,tony.little568@yahoo.com,E,2016-08-23,Y
+S10235,Stanley,King,01/10/2011,10th,Jefferson High,stanley.king713@lincolnusd.org,8198411299,anne.king458@outlook.com,W,2017-02-10,Y
+S10008,Jared,Walsh,12/31/2018,2,Lincoln Elementary,jared.walsh812@lincolnusd.org,790-554-9752,richard.walsh969@icloud.com,Enrolled,2018-08-18,N

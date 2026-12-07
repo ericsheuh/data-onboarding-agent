@@ -1,0 +1,103 @@
+[
+  {
+    "source_column": "MRN",
+    "target_field": "source_ids",
+    "confidence": "high",
+    "reason": "Every row has a different record number like A100144 or A100175, which is the clinic's own patient ID and should be kept for traceability, not used as the new profile ID.",
+    "value_issues": ["Keep the clinic name with the ID so it can be traced back to this source (clinic_a)"],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Pt_Name",
+    "target_field": "split:first_name,last_name",
+    "confidence": "high",
+    "reason": "Each value is a full name written as 'Last, First', such as 'Arnold, Jessica' or 'Sandoval, Timothy', so it must be split into first and last name.",
+    "value_issues": [
+      "Order is Last, First, so make sure the split puts the part before the comma into last_name",
+      "Convert to trimmed title case",
+      "236 different names across 237 rows, so there may be one duplicate person or two people with the same name; check before merging",
+      "Watch for names with suffixes or extra commas (e.g. 'Smith Jr., John') that split incorrectly"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "DOB",
+    "target_field": "birth_date",
+    "confidence": "high",
+    "reason": "Every value is a date written like 10/18/40 or 05/25/08, which looks like a date of birth.",
+    "value_issues": [
+      "Sensitive personal data; handle according to privacy rules",
+      "Years have only 2 digits, so 40 or 08 could be 1940 or 2040 (and 1908 or 2008); a century rule must be agreed with the customer, and dates in the future must not be created",
+      "Month appears to come first (e.g. 10/18/40), so convert to YYYY-MM-DD with month-first order",
+      "A few people share a date of birth (235 different dates in 237 rows), which is normal but worth knowing when merging"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Sex",
+    "target_field": "ignore",
+    "confidence": "high",
+    "reason": "The column only contains F or M, and the target profile has no field for sex or gender.",
+    "value_issues": ["Personal and potentially sensitive data; only load if the customer wants it and has a reason to hold it"],
+    "suggested_custom_field": {"name": "sex", "table": "profiles", "type": "text"}
+  },
+  {
+    "source_column": "Phone",
+    "target_field": "phone",
+    "confidence": "high",
+    "reason": "Values are US phone numbers, like +1 678 776 7969 or (980) 987-1782, so this is the person's phone number.",
+    "value_issues": [
+      "Mixed formats (with +1, dashes, dots, brackets, or just 10 digits); convert all to +1XXXXXXXXXX",
+      "Some numbers are plain 10 digits with no country code; assume US only after confirming with the customer",
+      "A small share of values (about 8%) did not look like phone numbers; check them for blanks, extensions, or bad data"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Email",
+    "target_field": "email",
+    "confidence": "high",
+    "reason": "Values are email addresses like joseph.fox518@gmail.com or julia.brown84@yahoo.com, and this is the only email column.",
+    "value_issues": [
+      "About 14% of rows are blank, so those people will have no main match key and must be matched by phone or name instead",
+      "Convert to lowercase and trim spaces",
+      "Fewer different emails than filled rows may mean some people share an address or are duplicates; check before merging"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Plan",
+    "target_field": "plan_type",
+    "confidence": "high",
+    "reason": "Values are insurance plan names like 'Aetna PPO', 'Medicare' and 'BlueCross HMO', which matches the client's insurance plan field.",
+    "value_issues": [
+      "'Self-pay' is not an insurance plan; confirm with the customer that it should be kept as a plan value",
+      "Plan names should be kept consistent in spelling and capitalization"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Portal_Consent",
+    "target_field": "marketing_opt_in",
+    "confidence": "low",
+    "reason": "Values are Y or N (consent), and it is the only consent column, but it says 'Portal' consent (e.g. Y), which may mean agreeing to the patient portal, not to receive marketing.",
+    "value_issues": [
+      "Needs human review: portal consent may not be permission to send marketing; if not, leave this column out of marketing_opt_in",
+      "About 5% are blank; do not treat blanks as consent (use false or leave unknown)",
+      "Convert Y/N to true/false"
+    ],
+    "suggested_custom_field": null
+  },
+  {
+    "source_column": "Registered",
+    "target_field": "created_at",
+    "confidence": "high",
+    "reason": "Every value is a date like 2017-06-25 or 2024-06-18, which looks like when the patient was first registered.",
+    "value_issues": [
+      "Date only with no time or time zone; a standard time (e.g. midnight UTC) must be assumed",
+      "Confirm it is the date the person was first created and not the date of the latest registration or update",
+      "Check that no dates are in the future"
+    ],
+    "suggested_custom_field": null
+  }
+]
