@@ -1,0 +1,120 @@
+{
+  "name": "Ed Tech / K-12",
+  "order": 3,
+  "description": "Students from a student information system plus learning-platform accounts and activity.",
+  "core": {
+    "descriptions": {
+      "lifecycle_status": "Enrollment status"
+    },
+    "allowed": {
+      "lifecycle_status": [
+        "applicant",
+        "enrolled",
+        "withdrawn"
+      ],
+      "event_type": [
+        "login",
+        "page_view",
+        "assignment_submitted",
+        "quiz_completed",
+        "video_watched"
+      ]
+    },
+    "value_map": {
+      "lifecycle_status": {
+        "e": "enrolled",
+        "a": "enrolled",
+        "1": "enrolled",
+        "active": "enrolled",
+        "current": "enrolled",
+        "w": "withdrawn",
+        "former": "withdrawn",
+        "inactive": "withdrawn",
+        "transferred": "withdrawn",
+        "graduated": "withdrawn",
+        "pre-reg": "applicant",
+        "pre-registered": "applicant",
+        "pending": "applicant",
+        "prospect": "applicant",
+        "lead": "applicant"
+      },
+      "event_type": {
+        "logged in": "login",
+        "logged_in": "login",
+        "viewed_page": "page_view"
+      }
+    },
+    "unused": [
+      "revenue"
+    ]
+  },
+  "fields": [
+    {
+      "name": "grade_level",
+      "table": "profiles",
+      "type": "text",
+      "description": "Student's grade (K-12)",
+      "aliases": [
+        "grade",
+        "grade_lvl",
+        "grade_level"
+      ]
+    },
+    {
+      "name": "school",
+      "table": "profiles",
+      "type": "text",
+      "description": "School the student attends",
+      "aliases": [
+        "school",
+        "school_name"
+      ]
+    },
+    {
+      "name": "user_role",
+      "table": "profiles",
+      "type": "text",
+      "description": "Role on the learning platform: student, teacher or guardian",
+      "aliases": [
+        "role",
+        "user_role"
+      ]
+    },
+    {
+      "name": "minutes_active",
+      "table": "events",
+      "type": "number",
+      "description": "Minutes active in the session",
+      "aliases": [
+        "minutes_active",
+        "duration_minutes"
+      ]
+    }
+  ],
+  "modeled_on": [
+    {
+      "name": "1EdTech OneRoster",
+      "url": "https://www.1edtech.org/standards/oneroster",
+      "uses": "users with roles (student, teacher, guardian), schools, grades"
+    },
+    {
+      "name": "Ed-Fi Data Standard",
+      "url": "https://docs.ed-fi.org/reference/data-exchange/data-standards",
+      "uses": "student enrollment status and K-12 terms"
+    }
+  ],
+  "signals": [
+    "student",
+    "grade",
+    "school",
+    "guardian",
+    "enroll",
+    "lms",
+    "course",
+    "quiz",
+    "assignment",
+    "teacher",
+    "roster"
+  ],
+  "short": "Students, rosters and learning activity."
+}

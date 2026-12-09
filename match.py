@@ -28,7 +28,7 @@ from pathlib import Path
 import pandas as pd
 
 import review_store
-from schema import CUSTOM_FIELDS
+from schema import CUSTOM_FIELDS, unused_fields
 
 try:  # read the API key from a .env file if present
     from dotenv import load_dotenv
@@ -275,6 +275,10 @@ cols = ["profile_id", "email", "alternate_emails", "phone", "first_name", "last_
         "postal_code", "lifecycle_status", "marketing_opt_in", "created_at", "source_ids",
         "merged_records", "needs_consent_review"]
 cols += [f["name"] for f in CUSTOM_FIELDS if f["table"] == "profiles" and f["name"] in unified.columns]
+cols = [c for c in cols if c not in unused_fields()]  # core fields this client marked "not used"
+for c in cols:
+    if c not in unified:
+        unified[c] = None
 unified = unified[cols]
 
 # ---------------------------------------------------------------------------
@@ -369,6 +373,7 @@ for c in event_cols:
     if c not in linked_events:
         linked_events[c] = None
 event_cols += [f["name"] for f in CUSTOM_FIELDS if f["table"] == "events" and f["name"] in linked_events.columns]
+event_cols = [c for c in event_cols if c not in unused_fields()]
 linked_events = linked_events[event_cols]
 
 unified.to_csv(OUT / "profiles.csv", index=False)

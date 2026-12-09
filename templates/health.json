@@ -1,0 +1,82 @@
+{
+  "name": "Health Tech / Clinics",
+  "order": 4,
+  "description": "Patients from one or more clinics plus their appointments. Stricter about personal data.",
+  "core": {
+    "descriptions": {
+      "event_type": "Type of appointment in snake_case"
+    },
+    "allowed": {
+      "event_type": [
+        "annual_physical",
+        "follow_up",
+        "lab_work",
+        "vaccination",
+        "telehealth_visit"
+      ]
+    },
+    "unused": [
+      "revenue"
+    ]
+  },
+  "fields": [
+    {
+      "name": "plan_type",
+      "table": "profiles",
+      "type": "text",
+      "description": "Insurance plan",
+      "aliases": [
+        "plan",
+        "plan_type",
+        "insurance_plan"
+      ]
+    },
+    {
+      "name": "copay_amount",
+      "table": "events",
+      "type": "number",
+      "description": "Patient copay for the visit",
+      "aliases": [
+        "copay",
+        "copay_amount"
+      ]
+    },
+    {
+      "name": "visit_status",
+      "table": "events",
+      "type": "text",
+      "description": "Scheduled, completed, no-show or cancelled",
+      "aliases": [
+        "visit_status",
+        "appt_status"
+      ]
+    }
+  ],
+  "modeled_on": [
+    {
+      "name": "HL7 FHIR R4: Patient",
+      "url": "https://hl7.org/fhir/R4/patient.html",
+      "uses": "the patient record, with the MRN as an identifier \u2192 profiles"
+    },
+    {
+      "name": "HL7 FHIR R4: Appointment and Encounter",
+      "url": "https://hl7.org/fhir/R4/encounter.html",
+      "uses": "visits with a type and a status \u2192 events"
+    }
+  ],
+  "signals": [
+    "patient",
+    "mrn",
+    "clinic",
+    "appointment",
+    "appt",
+    "copay",
+    "plan",
+    "provider",
+    "visit",
+    "insurance",
+    "diagnos",
+    "pt_"
+  ],
+  "short": "Patients, clinics and appointments."
+}

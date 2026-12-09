@@ -114,9 +114,32 @@ def create_client_from_dataset(client: str, key: str) -> None:
         for sub in ("mappings", "matched", "staged"):
             if (src / "saved" / sub).exists():
                 shutil.copytree(src / "saved" / sub, out(sub), dirs_exist_ok=True)
-    tmpl = src / "schema_template.json"
-    if tmpl.exists() and not (root / "schema.json").exists():
-        shutil.copy(tmpl, root / "schema.json")
+    schema.apply_template(schema.DATASET_TEMPLATE.get(key, "general"))  # the sample's industry template
+
+
+SAMPLE_CLIENTS = [("retail", "Retail client demo"), ("adtech", "Ad Tech client demo"),
+                  ("edtech", "Ed Tech client demo"), ("health", "Health Tech client demo")]
+
+
+def ensure_sample_clients() -> None:
+    """Make sure every sample dataset has a client, so a fresh install (or the hosted link) shows all four
+    industries. Clients that already exist are left exactly as they are."""
+    root = schema.CLIENTS
+    have = set()
+    for d in root.iterdir() if root.exists() else []:
+        if (d / "dataset.txt").exists():
+            have.add((d / "dataset.txt").read_text().strip())
+        elif d.is_dir() and d.name == schema.DEFAULT_CLIENT and (d / "sources.json").exists() is False \
+                and any(d.iterdir()):
+            have.add("retail")  # the original default client, which reads the retail sample directly
+    missing = [(k, n) for k, n in SAMPLE_CLIENTS
+               if k not in have and (DATASETS / k).exists() and not (root / n / "sources.json").exists()]
+    if not missing:
+        return
+    active = schema.active_client() if (root / "active.txt").exists() else None
+    for key, name in missing:
+        create_client_from_dataset(name, key)
+    schema.set_active_client(active or SAMPLE_CLIENTS[0][1])
 
 
 def add_file(name: str, data: bytes, role: str) -> None:
@@ -131,7 +154,20 @@ def add_file(name: str, data: bytes, role: str) -> None:
     (root / "sources.json").write_text(json.dumps({"files": current}, indent=2))
 
 
+def own_files() -> None:
+    """Give an older client that reads the built-in retail sample directly its own copy of the files,
+    so they can be removed or added to without touching the sample itself."""
+    root = client_root()
+    if (root / "sources.json").exists():
+        return
+    shutil.copytree(DATASETS / "retail" / "files", root / "files", dirs_exist_ok=True)
+    meta = json.loads((DATASETS / "retail" / "sources.json").read_text())
+    (root / "sources.json").write_text(json.dumps({"files": meta["files"]}, indent=2))
+    (root / "dataset.txt").write_text("retail")
+
+
 def remove_file(name: str) -> None:
+    own_files()
     root = client_root()
     current = [s for s in sources() if s["file"] != name]
     (root / "sources.json").write_text(json.dumps({"files": current}, indent=2))

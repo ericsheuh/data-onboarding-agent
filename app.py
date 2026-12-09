@@ -5,14 +5,16 @@ Run locally:   streamlit run app.py
 Hosted:        deploy this folder to Streamlit Community Cloud and add ANTHROPIC_API_KEY
                under the app's Settings -> Secrets.
 
-Screens:
-  - Readiness score with a breakdown
-  - Review queue: approve / change column mappings, merge / separate duplicate pairs
-  - Readiness report written by Claude
-  - Before / after: the customer's messy files next to the clean output
-  - Scorecard (demo only): results against the synthetic answer key
+The app follows the onboarding workflow, one step at a time:
+  1. Add data          pick or create the client, load a sample or upload CSVs
+  2. Target schema     core fields (locked) + this client's custom fields
+  (Run agent)         started from Target Schema: map, clean, match and link, then a short summary
+  3. Review            yes/no decisions the agent wasn't sure about, then Apply
+  4. Results           tabs: readiness report, before / after (with the merge log), export files
+  Accuracy check (demo only, from Results): results against the synthetic answer key
 """
 
+import json
 import os
 import subprocess
 import sys
@@ -24,8 +26,6 @@ import streamlit as st
 import paths
 import readiness
 import review_store
-import json
-
 import schema
 
 ROOT = Path(__file__).parent
@@ -35,7 +35,23 @@ ROOT = Path(__file__).parent
 _v = tuple(int(x) for x in st.__version__.split(".")[:2])
 WIDE = {"width": "stretch"} if _v >= (1, 46) else {"use_container_width": True}
 
-st.set_page_config(page_title="Data Onboarding Agent", page_icon="🧭", layout="wide")
+st.set_page_config(page_title="Data Onboarding Agent", page_icon="🧭", layout="wide",
+                   initial_sidebar_state="expanded")
+st.markdown("<style>button[kind='primary'],button[data-testid='stBaseButton-primary']{background:#2563eb !important;"
+            "border-color:#2563eb !important;color:#fff !important}"
+            "button[kind='primary']:hover,button[data-testid='stBaseButton-primary']:hover{background:#1d4ed8 !important;"
+            "border-color:#1d4ed8 !important}"
+            "[data-testid='stRadioOption'][data-selected='true'] > div > div:first-child{"
+            "background-color:#2563eb !important;border-color:#2563eb !important}"
+            "[data-testid='stProgressBarTrack'] > div,"
+            "[data-testid='stProgress'] [role='progressbar'] > div > div > div{background-color:#2563eb !important}"
+            "[data-baseweb='radio']:has(input:checked) > div:first-child{background-color:#2563eb !important;"
+            "border-color:#2563eb !important}"
+            "[data-baseweb='checkbox']:has(input:checked) > span:first-child{background-color:#2563eb !important;"
+            "border-color:#2563eb !important}"
+            "[data-baseweb='checkbox']:has(input[role='switch']:checked) > div:first-child,"
+            "[data-baseweb='checkbox']:has(input:checked) > div:first-child{background-color:#2563eb !important}"
+            "</style>", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
 # API key: Streamlit Cloud secrets first, then a local .env file
@@ -73,22 +89,74 @@ APPLY_REVIEWS = [  # re-use Claude's saved answers; only the person's decisions 
     ("Update the readiness report (Claude)", "report.py", True),
 ]
 
+SAMPLE_CLIENT_NAME = {"retail": "Retail client demo", "adtech": "Ad Tech client demo",
+                      "edtech": "Ed Tech client demo", "health": "Health Tech client demo"}
+# The agent runs from Target Schema, so there's no separate Run step. Ids stay stable; the number shown
+# to the user is the step's position in this list.
+STEPS = {1: "Add Data", 2: "Target Schema", 4: "Review", 6: "Results"}
+SHOWN = {n: i + 1 for i, n in enumerate(STEPS)}
+SCORE_STEP = 8  # accuracy check, opened from Results
+
 
 def run_steps(steps, live):
     """Run pipeline scripts in order; stop and show the error if one fails."""
-    with st.status("Running the pipeline...", expanded=True) as status:
-        for label, script, uses_ai in steps:
-            st.write(f"• {label}")
+    with st.status("Running the agent...", expanded=True) as status:
+        rows = [st.empty() for _ in steps]
+        for row, (label_, *_r) in zip(rows, steps):
+            row.markdown(f":gray[:material/radio_button_unchecked: {label_}]")
+        for row, (label_, script, uses_ai) in zip(rows, steps):
+            row.markdown(f":blue[:material/progress_activity:] **{label_}**")
             args = [sys.executable, script]
             if uses_ai == "offline" or (uses_ai and not live):
                 args.append("--offline")
             result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, env=os.environ.copy())
             if result.returncode != 0:
-                status.update(label=f"Stopped at: {label}", state="error")
+                row.markdown(f":red[:material/error:] **{label_}**")
+                status.update(label=f"Stopped at: {label_}", state="error")
                 st.code(result.stderr[-3000:] or result.stdout[-3000:])
                 return False
+            row.markdown(f":green[:material/check_circle:] {label_}")
         status.update(label="Done", state="complete", expanded=False)
+    import datetime as _dt
+    now = _dt.datetime.now()
+    (paths.out("staged") / "last_run.json").write_text(json.dumps({
+        "time": now.strftime("%b %d, %I:%M %p").replace(" 0", " "), "ts": now.timestamp(),
+        "mode": "Claude live" if live and any(u is True for *_x, u in steps) else "Demo Replay"}))
     return True
+
+
+def run_summary():
+    """One line on what the run found, shown at the top of Review."""
+    try:
+        mp = pd.read_csv(paths.out("mappings") / "proposed_mapping.csv")
+        prof = pd.read_csv(paths.out("matched") / "profiles.csv", dtype=str, keep_default_na=False)
+        ev = pd.read_csv(paths.out("matched") / "events.csv", dtype=str, keep_default_na=False)
+        pairs = pd.read_csv(paths.out("matched") / "pair_decisions.csv", dtype=str, keep_default_na=False)
+        held = pd.read_csv(paths.out("staged") / "events_held_back.csv", dtype=str, keep_default_na=False)
+        people = sum(len(pd.read_csv(paths.files_dir() / x["file"], dtype=str)) for x in paths.sources()
+                     if x["role"] == "people" and (paths.files_dir() / x["file"]).exists())
+    except Exception:
+        return ""
+    flagged = mp["flagged_for_review"].astype(str).str.lower().isin(["true", "1"]).sum() \
+        if "flagged_for_review" in mp else 0
+    linked = int((ev.profile_id != "").sum()) if len(ev) else 0
+    parts = [f"mapped {len(mp) - flagged} of {len(mp)} columns on its own"]
+    if people:
+        parts.append(f"merged {people:,} people records into {len(prof):,} profiles")
+    if len(ev):
+        parts.append(f"linked {linked / len(ev):.0%} of events to a person")
+    if len(held):
+        parts.append(f"held back {len(held):,} invalid rows")
+    if len(parts) > 1:
+        parts[-1] = "and " + parts[-1]
+    return "The agent " + ", ".join(parts) + "."
+
+
+def run_and_review(live_):
+    """Run the whole agent, then open Review with a one-line summary."""
+    if run_steps(FULL_RUN, live_):
+        st.session_state["run_summary"] = run_summary()
+        go(4)
 
 
 def outputs_exist():
@@ -103,109 +171,46 @@ def has_saved_answers():
         (paths.out("mappings") / f"{s['file']}.response.json").exists() for s in paths.sources())
 
 
-def render_data_sources():
-    """Load a sample dataset into a new client, or upload this client's own files."""
-    st.subheader("Start from a sample dataset")
-    st.caption("Each sample is a different industry's messy data, with planted problems and an answer key, "
-               "so the Scorecard can show how the agent did.")
-    samples = paths.list_datasets()
-    if samples:
-        names = {f"{n}: {d}": k for k, n, d in samples}
-        c1, c2 = st.columns([3, 2])
-        choice = c1.selectbox("Sample dataset", list(names))
-        new_client = c2.text_input("New client name", value=choice.split(":")[0].replace(" (sample)", "") + " demo")
-        if st.button("Load sample into this new client", type="primary") and new_client.strip():
-            paths.create_client_from_dataset(new_client.strip(), names[choice])
-            if not has_saved_answers() and not live:
-                st.warning("This sample has no saved AI answers yet. Run it once in Live mode to create them.")
-            elif run_steps(FULL_RUN, live):
-                st.rerun()
+def go(step):
+    if step != 4:
+        st.session_state.pop("run_summary", None)  # the run summary shows until you leave Review
+    st.session_state["step"] = step
+    st.rerun()
 
-    st.subheader(f"Files for {schema.active_client()}")
-    srcs = paths.sources()
-    if not srcs:
-        st.info("No files yet. Upload CSV exports below.")
-    for s in srcs:
-        f = paths.files_dir() / s["file"]
-        n = len(pd.read_csv(f, dtype=str)) if f.exists() else 0
-        x, y = st.columns([5, 1])
-        x.markdown(f"**{s['file']}** · {s['role']} · {n:,} rows")
-        if (paths.client_root() / "sources.json").exists() and y.button("Remove", key=f"rmfile_{s['file']}"):
-            paths.remove_file(s["file"])
-            st.rerun()
 
-    with st.expander("Upload files for this client"):
-        st.caption("CSV exports from any system. Say what each file holds: **people** (one row per person, "
-                   "like contacts, students or patients) or **events** (one row per action, like orders, "
-                   "logins or appointments). Uploads are saved only for this client. Don't upload real "
-                   "customer data to a public demo.")
-        uploads = st.file_uploader("CSV files", type=["csv"], accept_multiple_files=True)
-        roles = {}
-        for up in uploads or []:
-            roles[up.name] = st.radio(f"{up.name} holds", ["people", "events"], horizontal=True, key=f"role_{up.name}")
-        if uploads and st.button("Add files"):
-            if not (paths.client_root() / "sources.json").exists():
-                (paths.client_root() / "sources.json").write_text('{"files": []}')
-            for up in uploads:
-                paths.add_file(up.name, up.getvalue(), roles[up.name])
-            st.success("Files added. Run the full pipeline in Live mode to map them (needs an API key).")
-            st.rerun()
+TAGS = {"required": "**Required**", "optional": "**Optional**", "done": "**Done**",
+        "heads_up": "**Heads up**"}
+
+
+def task_box(tag, text):
+    """The 'What to do here' box at the top of every step. Returns the column for the step's main button."""
+    box = st.container(border=True)
+    a, b = box.columns([3, 1.3], vertical_alignment="center") if _v >= (1, 36) else box.columns([3, 1.3])
+    a.markdown(f"{TAGS[tag]} · What to do here  \n{text}")
+    return b
+
+
+def nav(back=None, next_step=None, next_label="Continue", primary=False, key="nav"):
+    """Back / Next buttons at the bottom of a step (quiet; the step's main button is in the task box)."""
+    st.divider()
+    x, _, y = st.columns([1, 3, 1.4])
+    if back and x.button(f"← Back to {STEPS[back]}", key=f"{key}_back", **WIDE):
+        go(back)
+    if next_step and y.button(f"{next_label} →", key=f"{key}_next", type="primary" if primary else "secondary", **WIDE):
+        go(next_step)
 
 
 # ---------------------------------------------------------------------------
-# Sidebar
+# AI setting: chosen next to the Run agent button in Target Schema, remembered for the session (used by every run and Apply)
 # ---------------------------------------------------------------------------
-with st.sidebar:
-    st.header("🧭 Data Onboarding Agent")
-    st.caption("Turns a new customer's messy exports into clean, matched, load-ready data, "
-               "and tells you exactly what still needs a human.")
-    mode = st.radio(
-        "AI mode",
-        ["Saved: replay the last AI answers (free)", "Live: call Claude (a few cents per run)"],
-        index=1 if HAS_KEY and not LIVE_PASSCODE else 0,
-        disabled=not HAS_KEY,
-        help="Live needs ANTHROPIC_API_KEY in .env (local) or in Secrets (hosted).",
-    )
-    live = HAS_KEY and mode.startswith("Live")
-    if live and LIVE_PASSCODE:
-        code = st.text_input("Passcode for Live mode", type="password")
-        if code != LIVE_PASSCODE:
-            live = False
-            st.caption("Live mode is for the owner of this demo. Saved mode shows the same pipeline "
-                       "using the AI's last real answers.")
-    if not HAS_KEY:
-        st.info("No API key found, so the app replays saved AI answers.")
-
-    st.divider()
-    clients = schema.list_clients()
-    current = schema.active_client()
-    if current not in clients:
-        clients.append(current)
-    NEW = "➕ New client..."
-    pick = st.selectbox("Client being onboarded", clients + [NEW], index=clients.index(current),
-                        help="Each client has its own custom fields and its own review decisions.")
-    if pick == NEW:
-        new_name = st.text_input("New client name", placeholder="e.g. Acme Retail")
-        if st.button("Create client", **WIDE) and new_name.strip():
-            schema.set_active_client(schema.clean_client_name(new_name))
-            (paths.client_root() / "sources.json").write_text('{"files": []}')
-            st.rerun()
-    elif pick != current:
-        schema.set_active_client(pick)  # each client keeps its own files and results
-        st.rerun()
-    if st.button("▶ Run full pipeline", type="primary", **WIDE):
-        if run_steps(FULL_RUN, live):
-            st.rerun()
-    st.divider()
-    if st.button("Reset review decisions", **WIDE):
-        review_store.clear()
-        if run_steps(APPLY_REVIEWS, live):
-            st.rerun()
-    st.caption("All customer data in this demo is synthetic.")
+st.session_state.setdefault("use_live", False)  # Demo replay (free) is the default
+live = HAS_KEY and st.session_state["use_live"] and (not LIVE_PASSCODE or st.session_state.get("pass_ok", False))
 
 # ---------------------------------------------------------------------------
 # Plain-language labels for target fields
 # ---------------------------------------------------------------------------
+TYPE_HELP = ("How values are formatted: text = kept as is · number = 1234.5 · phone = +12125551234 (same as "
+             "the core phone field) · true/false · date = YYYY-MM-DD")
 FIELD_LABELS = {
     "profile_id": "profile ID", "email": "email address", "alternate_emails": "other email addresses", "phone": "phone number",
     "first_name": "first name", "last_name": "last name", "birth_date": "date of birth",
@@ -216,113 +221,239 @@ FIELD_LABELS = {
     "event_type": "event type", "event_timestamp": "date and time of the event",
     "revenue": "purchase amount", "channel": "channel",
     "split:first_name,last_name": "full name (split into first and last)",
+    "person_ref": "ID of the person this event belongs to",
+    "email_sha256": "hashed email of the person this event belongs to",
     "ignore": "not needed: leave it out",
 }
-PROFILE_FIELDS, EVENT_FIELDS, ALLOWED_TARGETS, CUSTOM_FIELDS = schema.build()
+PROFILE_FIELDS, EVENT_FIELDS, ALLOWED_TARGETS, EXTRA_FIELDS = schema.build()
+SHARED_FIELDS = [f for f in EXTRA_FIELDS if f.get("shared")]      # core fields added in the app (all clients)
+CUSTOM_FIELDS = [f for f in EXTRA_FIELDS if not f.get("shared")]  # this client's custom fields
 CUSTOM_NAMES = {f["name"] for f in CUSTOM_FIELDS}
-label = lambda f: f"{f} (custom field)" if f in CUSTOM_NAMES else FIELD_LABELS.get(f, f)
+SHARED_LABELS = {f["name"]: (f.get("description") or f["name"]) for f in SHARED_FIELDS}
+label = lambda f: (f"{f} (custom field)" if f in CUSTOM_NAMES
+                   else SHARED_LABELS.get(f) or FIELD_LABELS.get(f, f))
+
+
+def field_option(f):
+    """Dropdown text for a field: its name first, then what it means, so it matches the names shown elsewhere."""
+    meaning = label(f)
+    if f == "ignore":
+        return "Leave it out (not loaded)"
+    if f.startswith("split:"):
+        return f"{f[6:].replace(',', ' + ')} · {meaning}"
+    if f in CUSTOM_NAMES:
+        return f"{f} · custom field"
+    return f if meaning == f else f"{f} · {meaning}"
 
 # ---------------------------------------------------------------------------
-# Work out where every review item stands
+# First visit to the hosted demo: replay the saved AI answers (free) so there's something to see
+# ---------------------------------------------------------------------------
+paths.ensure_sample_clients()  # all four industries are always there (also on the hosted link)
+paths.seed_saved_answers()     # sample clients can replay the AI's saved answers; visitors click Run themselves
+
+# ---------------------------------------------------------------------------
+# Where things stand for this client
 #   pending  = nobody has decided yet
 #   saved    = decided, but "Apply" hasn't been clicked yet
 #   applied  = decided and already reflected in the data
 # ---------------------------------------------------------------------------
-st.title("Customer data readiness")
-st.caption(f"Client: **{schema.active_client()}**" + (f" · sample dataset: {paths.dataset_key()}" if paths.dataset_key() else ""))
-paths.seed_saved_answers()
-if not outputs_exist():
-    if has_saved_answers() and not st.session_state.get("auto_ran"):
-        st.session_state["auto_ran"] = True  # first visit: replay the saved AI answers (free)
-        if run_steps(FULL_RUN, live=False):
-            st.rerun()
-    st.info("No results yet for this client. Add files below, then click **Run full pipeline** in the sidebar.")
-    render_data_sources()
-    st.stop()
-
 reviews = review_store.load()
-mapping = pd.read_csv(paths.out("mappings") / "proposed_mapping.csv", keep_default_na=False)
-if "flagged_for_review" not in mapping:
-    mapping["flagged_for_review"] = mapping.status == "needs_review"
-for col in ("guardrail", "samples", "suggested_custom"):
-    if col not in mapping:
-        mapping[col] = ""
-mapping["flagged_for_review"] = mapping.flagged_for_review.astype(str) == "True"
-pairs = pd.read_csv(paths.out("matched") / "pair_decisions.csv", keep_default_na=False)
+HAS_FILES = bool(paths.sources())
+RAN = outputs_exist()
+mapping = pairs = map_items = pair_items = None
+to_decide = to_apply = 0
 
-mapping["key"] = mapping.source_file + "::" + mapping.source_column
-map_items = mapping[mapping.flagged_for_review | (mapping.status == "approved")
-                    | mapping.key.isin(reviews["mappings"])].copy()
-pair_items = pairs[(pairs.decision == "review") | pairs.decided_by.str.startswith("person")].copy()
-pair_items["key"] = pair_items.record_a + "|" + pair_items.record_b
+if RAN:
+    mapping = pd.read_csv(paths.out("mappings") / "proposed_mapping.csv", keep_default_na=False)
+    if "flagged_for_review" not in mapping:
+        mapping["flagged_for_review"] = mapping.status == "needs_review"
+    for col in ("guardrail", "samples", "suggested_custom"):
+        if col not in mapping:
+            mapping[col] = ""
+    mapping["flagged_for_review"] = mapping.flagged_for_review.astype(str) == "True"
+    mapping["key"] = mapping.source_file + "::" + mapping.source_column
+    pairs = pd.read_csv(paths.out("matched") / "pair_decisions.csv", keep_default_na=False)
 
+    map_items = mapping[mapping.flagged_for_review | (mapping.status == "approved")
+                        | mapping.key.isin(reviews["mappings"])].copy()
+    pair_items = pairs[(pairs.decision == "review") | pairs.decided_by.str.startswith("person")].copy()
+    pair_items["key"] = pair_items.record_a + "|" + pair_items.record_b
 
-def map_state(row):
-    saved, applied = row.key in reviews["mappings"], row.status == "approved"
-    if saved and applied:
-        return "applied"
-    return "saved" if saved else ("undone" if applied else "pending")
+    def map_state(row):
+        saved, applied = row.key in reviews["mappings"], row.status == "approved"
+        if saved and applied:
+            return "applied"
+        return "saved" if saved else ("undone" if applied else "pending")
 
+    def pair_state(row):
+        saved, applied = row.key in reviews["pairs"], row.decided_by.startswith("person")
+        if saved and applied and reviews["pairs"][row.key] == row.decision:
+            return "applied"
+        return "saved" if saved else ("undone" if applied else "pending")
 
-def pair_state(row):
-    saved, applied = row.key in reviews["pairs"], row.decided_by.startswith("person")
-    if saved and applied and reviews["pairs"][row.key] == row.decision:
-        return "applied"
-    return "saved" if saved else ("undone" if applied else "pending")
+    map_items["state"] = [map_state(r) for r in map_items.itertuples()]
+    pair_items["state"] = [pair_state(r) for r in pair_items.itertuples()]
+    states = pd.concat([map_items.state, pair_items.state])
+    to_decide = int((states == "pending").sum())
+    to_apply = int(states.isin(["saved", "undone"]).sum())
 
+REPORT = paths.out("staged") / "quality_report.md"
+REPORT_STALE = (RAN and REPORT.exists() and review_store.path().exists()
+                and review_store.path().stat().st_mtime > REPORT.stat().st_mtime)
+client = schema.active_client()
+seen = st.session_state.setdefault("seen", {}).setdefault(client, set())
 
-map_items["state"] = [map_state(r) for r in map_items.itertuples()]
-pair_items["state"] = [pair_state(r) for r in pair_items.itertuples()]
-states = pd.concat([map_items.state, pair_items.state])
-to_decide = int((states == "pending").sum())
-to_apply = int(states.isin(["saved", "undone"]).sum())
 
 # ---------------------------------------------------------------------------
-# Next-step banner: always one clear thing to do
+# When the results are from, and whether they're out of date
 # ---------------------------------------------------------------------------
-if to_decide:
-    st.warning(f"👉 **Next step: make {to_decide} decision(s)** in the Review queue below. "
-               "Each one is a yes/no question.", icon="📝")
-elif to_apply:
-    st.warning(f"👉 **Next step: click Apply.** You've made {to_apply} change(s) that "
-               "aren't in the data yet.", icon="✅")
-    if st.button("Apply my decisions", type="primary"):
-        if run_steps(APPLY_REVIEWS, live):
-            st.rerun()
+def _mtime(p):
+    try:
+        return p.stat().st_mtime
+    except OSError:
+        return 0
+
+
+try:
+    LAST_RUN = json.loads((paths.out("staged") / "last_run.json").read_text())
+except (FileNotFoundError, json.JSONDecodeError):
+    import datetime as _dt
+    _t = _mtime(paths.out("mappings") / "proposed_mapping.csv")
+    LAST_RUN = {"ts": _t, "mode": "", "time": _dt.datetime.fromtimestamp(_t).strftime("%b %d, %I:%M %p")} if _t else {}
+_last = LAST_RUN.get("ts", 0) + 1  # a second of slack for files the run itself wrote
+_inputs = [paths.client_root() / "sources.json"] + (
+    list((paths.client_root() / "files").glob("*")) if (paths.client_root() / "files").exists() else [])
+STALE_FILES = RAN and max(map(_mtime, _inputs), default=0) > _last
+STALE_SCHEMA = RAN and not STALE_FILES and max(
+    _mtime(paths.client_root() / "schema.json"), _mtime(schema.SHARED_CORE_FILE)) > _last
+
+
+def results_status():
+    """Top of the steps after Target Schema: when the results are from, and a warning if they're out of date."""
+    if not RAN:
+        return
+    mode = f" · {LAST_RUN['mode']}" if LAST_RUN.get("mode") else ""
+    st.caption(f"Results from the last run: {LAST_RUN.get('time', 'earlier')}{mode}")
+    if STALE_FILES:
+        a, b = st.columns([4, 1.3])
+        a.warning("These results are from before the files changed. Run the agent again to update them.")
+        if b.button("Run agent again", key=f"stale_go_{step}", **WIDE):
+            run_and_review(live)
+    elif STALE_SCHEMA:
+        a, b = st.columns([4, 1.3])
+        a.warning("These results are from before the target schema changed. Update them to use it.")
+        if b.button("Update results", key=f"stale_upd_{step}", **WIDE):
+            if run_steps(APPLY_REVIEWS, live):
+                st.rerun()
+
+
+def reset_all_runs():
+    """Start from scratch: remove every client's run results and Review decisions. Clients, their files,
+    their schema settings and the AI's saved answers (for Demo Replay) stay."""
+    for d in schema.CLIENTS.iterdir() if schema.CLIENTS.exists() else []:
+        if not d.is_dir():
+            continue
+        for f in (d / "out").rglob("*") if (d / "out").exists() else []:
+            if f.is_file() and not f.name.endswith((".response.json", ".prompt.txt")):
+                f.unlink()
+        if (d / "reviews.json").exists():
+            (d / "reviews.json").unlink()
+    # each client starts again on the template recommended for its data (fields it added itself are kept)
+    active = schema.active_client()
+    for name in schema.list_clients():
+        schema.set_active_client(name)
+        if paths.sources():
+            schema.apply_template(schema.recommend_template(source_columns())[0])
+    schema.set_active_client(active)
+
+
+# The step the client is up to: first unfinished one that matters
+if not HAS_FILES:
+    NEXT = 1
+elif not RAN:
+    NEXT = 2
+elif to_decide or to_apply:
+    NEXT = 4
 else:
-    report_file = paths.out("staged") / "quality_report.md"
-    stale = (review_store.path().exists() and report_file.exists()
-             and review_store.path().stat().st_mtime > report_file.stat().st_mtime)
-    st.success("All decisions are made and applied." + (
-        " The readiness report was written before your latest decisions: switch to Live mode "
-        "and run the pipeline to refresh it." if stale else " The readiness report reflects your choices."),
-        icon="🎉")
+    NEXT = 6
+if "step" not in st.session_state:
+    st.session_state["step"] = NEXT
+if st.session_state["step"] == 3:  # the old Run Agent step now lives in Target Schema
+    st.session_state["step"] = 2
+if st.session_state["step"] in (5, 7):  # Check Results and Export are now tabs in Results
+    st.session_state["step"] = 6
+step = st.session_state["step"]
+seen.add(step)
 
 # ---------------------------------------------------------------------------
-# Readiness score
+# Header: client, readiness score, and the step bar
 # ---------------------------------------------------------------------------
-r = readiness.compute(ROOT)
-a, b = st.columns([1, 3])
-a.metric("Readiness score", f"{r['score']}/100")
-b.markdown(f"### {r['label']}")
-with b.expander("What's behind this score?"):
-    for c in r["components"]:
-        st.progress(c["share"], text=f"{c['component']}: {c['points']}/{c['weight']} · {c['gap']}")
+h1, h2 = st.columns([3, 1])
+h1.title("Data Onboarding Agent")
+h1.caption("Turns a new client's messy data exports into clean, standardized, load-ready data, and flags only "
+           "the decisions that need your review.")
+h1.caption("**How the demo works:** pick a demo client, check the schema and run the agent, answer what it flags, "
+           "then download the results. About 2 minutes.")
+TEMPLATE_KEY = schema.client_template() or "general"
+# One wording for open review work everywhere (sidebar, header, Results): unanswered vs answered-not-applied
+OPEN_TXT = ", ".join(x for x in (f"{to_decide} open" if to_decide else "",
+                                 f"{to_apply} to apply" if to_apply else "") if x)
+TEMPLATE = schema.load_template(TEMPLATE_KEY)
+if RAN:
+    r = readiness.compute(ROOT)
+    h2.metric("Readiness score", f"{r['score']}/100", help=r["label"])
+    h2.caption(f"Not ready: {OPEN_TXT} in Review" if OPEN_TXT else r["label"])
 
-tab_review, tab_schema, tab_report, tab_data, tab_sources, tab_score = st.tabs(
-    [f"📝 Review queue ({to_decide} to decide)", f"🧩 Target schema ({len(CUSTOM_FIELDS)} custom)",
-     "📄 Readiness report", "🔍 Before / after", "📁 Data sources", "📊 Scorecard"])
+# Left navigation: a plain numbered list. Current step = blue; steps you can't use yet (before the
+# agent has run) = faded. Status text appears only where a step needs you.
+css = ["[data-testid='stSidebar'] [class*='st-key-stepbtn_'] button{justify-content:flex-start !important}",
+       "[data-testid='stSidebar'] [class*='st-key-stepbtn_'] button *{justify-content:flex-start !important;text-align:left !important}"]
+for n in STEPS:
+    sel = f".st-key-stepbtn_{n} button"
+    if n == step:
+        css.append(f"{sel}{{border:2px solid #2563eb !important;background:rgba(37,99,235,0.12) !important;font-weight:600}}")
+    elif n >= 4 and not RAN:
+        css.append(f"{sel}{{opacity:0.45}}")
+st.markdown("<style>" + "".join(css) + "</style>", unsafe_allow_html=True)
 
-with tab_sources:
-    render_data_sources()
+with st.sidebar:
+    st.markdown("### Workflow")
+    st.caption(f"Client: **{client}**")
+    for n, name in STEPS.items():
+        status = ""
+        if n == 1 and not HAS_FILES:
+            status = " · start here"
+        elif n == 2 and HAS_FILES and not RAN:
+            status = " · ready to run"
+        elif n == 4 and (to_decide or to_apply):
+            status = f" · {OPEN_TXT}"
+        if st.button(f"{SHOWN[n]}. {name}{status}", key=f"stepbtn_{n}", **WIDE):
+            go(n)
+    if not RAN:
+        st.caption("Steps 3–4 open up after the agent runs.")
+    st.caption("Demo data is synthetic.")
+
+
+def modeled_on_md(t):
+    """'Modeled on' references for a template, as markdown links."""
+    refs = t.get("modeled_on", [])
+    if not refs:
+        return ""
+    lines = "\n".join(f"- [{r['name']}]({r['url']}): {r['uses']}" for r in refs)
+    return ("**Modeled on:**\n" + lines + "\n\n*Simplified for onboarding: it borrows the fields and value "
+            "lists that matter for loading customer data, not the full standard.*")
+
+
+def needs_run():
+    """Shown on steps 4-6 before the agent has run."""
+    st.info("The agent hasn't run for this client yet, so there's nothing to show here.")
+    if st.button("Go to Target Schema to run the agent", type="primary"):
+        go(2)
+
 
 # ---------------------------------------------------------------------------
-# Review queue
+# Shared helpers for steps 2 and 4: custom fields from left-out columns
 # ---------------------------------------------------------------------------
-STATE_TAG = {"pending": "🟡 Needs your decision", "saved": "🔵 Decided · click Apply to update the data",
-             "applied": "🟢 Done", "undone": "⚪ Undone · click Apply to update the data"}
-
-
 def save_and_rerun():
     review_store.save(reviews)
     st.rerun()
@@ -362,299 +493,998 @@ def quick_add(row):
     save_and_rerun()
 
 
-with tab_review:
-    st.caption("The agent handled everything it was sure about. These are the calls it wants a person "
-               "to make. Nothing changes in the data until you click **Apply**.")
+def source_columns():
+    """Every file::column for this client, read from the files themselves (works before a run)."""
+    keys = []
+    for s in paths.sources():
+        f = paths.files_dir() / s["file"]
+        if f.exists():
+            keys += [f"{s['file']}::{c}" for c in pd.read_csv(f, dtype=str, nrows=0).columns]
+    return keys
 
-    # ---- Column mappings --------------------------------------------------
-    st.subheader("Columns to confirm")
-    if map_items.empty:
-        st.success("No columns need review.")
-    for m in map_items.sort_values("state", key=lambda s: s != "pending").itertuples():
+
+# ===========================================================================
+# STEP 1 · Add data
+# ===========================================================================
+if step == 1:
+    t1, t2 = st.columns([4, 1.3], vertical_alignment="bottom") if _v >= (1, 36) else st.columns([4, 1.3])
+    t1.subheader("Step 1 · Select an Existing Client or Create a New Client")
+    if t2.button("Reset all past runs", key="reset_all", **WIDE,
+                 help="Clear every client's results and Review decisions, so you start from scratch."):
+        st.session_state["confirm_reset"] = True
+    if st.session_state.get("confirm_reset"):
         with st.container(border=True):
-            st.caption(STATE_TAG[m.state])
-            if m.target_field == "ignore":
-                st.markdown(f"**Should `{m.source_column}` be left out?**  \n*from {m.source_file}*")
-            else:
-                st.markdown(f"**Is `{m.source_column}` the {label(m.target_field)}?**  \n*from {m.source_file}*")
-            if m.samples:
-                st.markdown(f"Values look like: `{m.samples}`")
-            if m.guardrail.startswith("competes with"):  # e.g. "competes with Last_Modified (same value type: ...)"
-                rivals = m.guardrail.split(" (")[0].replace("competes with ", "")
-                why = (f"`{m.source_column}` and `{rivals}` hold the same kind of value, "
-                       "so a person confirms which is which.")
-            elif "must-review field:" in m.guardrail:
-                why = ("This field always gets a person's sign-off, because it "
-                       + m.guardrail.split("must-review field: ")[-1] + ".")
-            else:
-                why = f"Claude wasn't fully sure ({m.confidence} confidence)."
-            st.markdown(f"**Why you're seeing this:** {why}  \n**Claude's reasoning:** {m.reason}")
+            st.markdown("**Reset all past runs?** This clears the results, scores and Review decisions for "
+                        "every client, and puts each client back on its recommended template. Clients, their files "
+                        "and the custom fields you added stay.")
+            c1, c2, _ = st.columns([1.3, 1, 3])
+            if c1.button("Yes, reset everything", type="primary", key="reset_yes", **WIDE):
+                reset_all_runs()
+                for k in ("confirm_reset", "step", "seen"):
+                    st.session_state.pop(k, None)
+                st.session_state["step"] = 1
+                st.rerun()
+            if c2.button("Cancel", key="reset_no", **WIDE):
+                st.session_state.pop("confirm_reset", None)
+                st.rerun()
+    srcs = paths.sources()
+    clients = schema.list_clients()
+    if client not in clients:
+        clients.append(client)
 
-            if m.target_field == "ignore" and m.key in SENSITIVE:
-                st.markdown("🔒 Contains personal data (e.g. dates of birth, phone numbers), so it stays out of the load.")
-            elif m.target_field == "ignore":
-                s = suggestion_for(m)
-                hint = "💡 Claude suggests keeping it" if m.suggested_custom else "💡 Useful for this client?"
-                st.markdown(f"{hint} as a custom field: `{s['name']}` ({s['table']}, {s['type']}).")
-            if m.state == "pending":
-                x, y = st.columns([1, 3])
-                if (m.target_field == "ignore" and m.key not in SENSITIVE
-                        and x.button("➕ Keep as custom field", key=f"custom_{m.key}")):
-                    quick_add(m)
-                if x.button("Yes, approve", key=f"yes_{m.key}", type="primary"):
-                    reviews["mappings"][m.key] = {"target": m.target_field}
-                    save_and_rerun()
-                with y.expander("No, choose a different field"):
-                    choice = st.selectbox("Map it to", ALLOWED_TARGETS, format_func=label, key=f"sel_{m.key}",
-                                          index=ALLOWED_TARGETS.index(m.target_field)
-                                          if m.target_field in ALLOWED_TARGETS else 0)
-                    if st.button("Save this choice", key=f"alt_{m.key}"):
-                        reviews["mappings"][m.key] = {"target": choice}
-                        save_and_rerun()
-            else:
-                decided = reviews["mappings"].get(m.key, {}).get("target", m.target_field)
-                if m.state != "undone":
-                    st.markdown(f"Your decision: **{label(decided)}**")
-                if m.state != "undone" and st.button("Undo", key=f"undo_{m.key}"):
-                    reviews["mappings"].pop(m.key, None)
-                    save_and_rerun()
+    # One dropdown: the existing clients, plus an option to add a new one
+    NEW = "Add a new client"
+    # keep the dropdown in step with the active client when it changes elsewhere (or a client was just made)
+    if (st.session_state.pop("s1_sync_pick", False) or st.session_state.get("s1_last_client") != client
+            or st.session_state.get("s1_pick") not in clients + [NEW]):
+        st.session_state["s1_pick"] = client
+    st.session_state["s1_last_client"] = client
+    pick = st.selectbox("Client", clients + [NEW], key="s1_pick",
+                        help="Each client is one customer account, with its own files, custom fields and "
+                             "review decisions. Choose \"Add a new client\" to create one.")
 
-    # ---- Duplicate pairs --------------------------------------------------
-    st.subheader("Possible duplicates")
-    if pair_items.empty:
-        st.success("No duplicate pairs need review.")
-    staged = pd.read_csv(paths.out("staged") / "profiles_staged.csv", dtype=str, keep_default_na=False)
-    staged = staged.set_index("source_ids")
-    fields = [("first_name", "First name"), ("last_name", "Last name"), ("email", "Email"),
-              ("phone", "Phone"), ("birth_date", "Date of birth"), ("city", "City"),
-              ("state", "State"), ("postal_code", "ZIP")]
-    for p in pair_items.sort_values("state", key=lambda s: s != "pending").itertuples():
-        A, B = staged.loc[p.record_a], staged.loc[p.record_b]
-        with st.container(border=True):
-            st.caption(STATE_TAG[p.state])
-            st.markdown(f"**Are {A.first_name} {A.last_name} and {B.first_name} {B.last_name} the same person?**")
-            rows = []
-            for f, name in fields:
-                va, vb = A[f] or "(blank)", B[f] or "(blank)"
-                same = "—" if "(blank)" in (va, vb) else ("✓ same" if va == vb else "✗ different")
-                rows.append({"": name, "Record 1": va, "Record 2": vb, "Match": same})
-            st.dataframe(pd.DataFrame(rows), hide_index=True, **WIDE)
-            reason = getattr(p, "claude_reason", "") or p.decided_by
-            st.markdown(f"**Why you're seeing this:** Claude wasn't fully sure, so it didn't merge them on its own.  \n"
-                        f"**Claude's reasoning:** {reason}")
-
-            if p.state == "pending":
-                x, y, _ = st.columns([1, 1, 3])
-                if x.button("Yes, merge", key=f"merge_{p.key}", type="primary"):
-                    reviews["pairs"][p.key] = "merge"
-                    save_and_rerun()
-                if y.button("No, keep separate", key=f"sep_{p.key}"):
-                    reviews["pairs"][p.key] = "separate"
-                    save_and_rerun()
-            else:
-                decided = reviews["pairs"].get(p.key)
-                if decided:
-                    st.markdown(f"Your decision: **{'merge' if decided == 'merge' else 'keep separate'}**")
-                    if st.button("Undo", key=f"undo_{p.key}"):
-                        reviews["pairs"].pop(p.key, None)
-                        save_and_rerun()
-
-    if to_apply:
-        st.divider()
-        if st.button("Apply my decisions", type="primary", key="apply_bottom"):
-            if run_steps(APPLY_REVIEWS, live):
+    # ---- Existing client ----------------------------------------------------
+    if pick != NEW:
+        if pick != client:
+            schema.set_active_client(pick)
+            st.session_state["step"] = 1  # stay here; Continue moves on
+            st.rerun()
+        if srcs and st.columns([1.4, 3])[0].button("Continue to Target schema →", type="primary",
+                                                   key="s1_main", **WIDE):
+            go(2)
+        if srcs:
+            with st.expander(f"Files for {client} ({len(srcs)})"):
+                for s in srcs:
+                    f = paths.files_dir() / s["file"]
+                    n = len(pd.read_csv(f, dtype=str)) if f.exists() else 0
+                    x, y, z = st.columns([5, 1.2, 1])
+                    x.markdown(f"**{s['file']}** · {s['role']} · {n:,} rows")
+                    if f.exists():
+                        y.download_button("Download", f.read_bytes(), file_name=s["file"], mime="text/csv",
+                                          key=f"dl_{s['file']}", **WIDE)
+                    if z.button("Remove", key=f"rmfile_{s['file']}", **WIDE,
+                                help="Remove this file from the client. The agent stops using it on the next run."):
+                        paths.remove_file(s["file"])
+                        st.rerun()
+        else:
+            st.info("This client has no files yet. Upload some below.")
+        with st.expander(f"Upload more files to {client}", expanded=not srcs):
+            uploads = st.file_uploader("Upload Files (.csv)", type=["csv"], accept_multiple_files=True, key="up_existing")
+            roles = {up.name: st.radio(f"{up.name} holds", ["people", "events"], horizontal=True,
+                                       key=f"role_x_{up.name}") for up in uploads or []}
+            if uploads and st.button("Add these files", type="secondary" if srcs else "primary", key="s1_up_x"):
+                paths.own_files()
+                for up in uploads:
+                    paths.add_file(up.name, up.getvalue(), roles[up.name])
                 st.rerun()
 
-# ---------------------------------------------------------------------------
-# Target schema: core fields (locked) + this client's custom fields
-# ---------------------------------------------------------------------------
-with tab_schema:
-    st.caption(f"What **{schema.active_client()}**'s data is mapped into. Core fields are the same for "
-               "every client, because matching, consent and reporting depend on them. Custom fields are "
-               "extra fields this client cares about. Add them here; changes take effect when you click **Apply**.")
-
-    st.subheader("Custom fields for this client")
-    profiles_out = pd.read_csv(paths.out("matched") / "profiles.csv", keep_default_na=False)
-    events_out = pd.read_csv(paths.out("matched") / "events.csv", keep_default_na=False)
-    if not CUSTOM_FIELDS:
-        st.info("None yet. Add one from the left-out columns below, or create one by hand.")
-    for f in CUSTOM_FIELDS:
-        out = profiles_out if f["table"] == "profiles" else events_out
-        filled = int((out[f["name"]] != "").sum()) if f["name"] in out else 0
-        mapped_from = [k for k, v in reviews["mappings"].items() if v["target"] == f["name"]]
+    # ---- New client: name it and upload files-------------------------------------
+    else:
+        st.markdown("**New client details**")
         with st.container(border=True):
+            st.caption("CSV exports from any system. Say what each file holds: **people** (one row per "
+                       "person, like contacts, students or patients) or **events** (one row per action, "
+                       "like orders, logins or appointments). Don't upload real customer data to a public demo.")
+            st.caption("All fields are required (*).")
+        new_client = st.text_input("New Client Name *", placeholder="Acme Retail")
+        name_slot = st.empty()
+        uploads = st.file_uploader("Upload Files (.csv) *", type=["csv"], accept_multiple_files=True, key="up_new")
+        file_slot = st.empty()
+        roles = {up.name: st.radio(f"{up.name} holds", ["people", "events"], horizontal=True,
+                                   key=f"role_n_{up.name}") for up in uploads or []}
+        if st.button("Create Client and Upload Files", type="primary", key="s1_up_n"):
+            name = new_client.strip()
+            if not name:
+                name_slot.error("Enter a client name.")
+            elif schema.clean_client_name(name) in clients:
+                name_slot.error("A client with this name already exists. Pick another name.")
+            if not uploads:
+                file_slot.error("Upload at least one .csv file.")
+            if name and schema.clean_client_name(name) not in clients and uploads:
+                schema.set_active_client(schema.clean_client_name(name))
+                st.session_state["s1_sync_pick"] = True
+                (paths.client_root() / "sources.json").write_text('{"files": []}')
+                schema.apply_template(schema.recommend_template(source_columns())[0])  # recommended template
+                for up in uploads:
+                    paths.add_file(up.name, up.getvalue(), roles[up.name])
+                st.session_state.pop("step", None)
+                go(2)
+
+
+# ===========================================================================
+# STEP 2 · Target schema
+# ===========================================================================
+elif step == 2:
+    st.subheader("Step 2 · Check the target schema, then run the agent")
+    st.caption("When the template and fields look right, run the agent. It maps each column, cleans the values, "
+               "merges duplicate people, links events to them, then opens Review.")
+    if not HAS_FILES:
+        st.warning("Add this client's files in Step 1 first.")
+    else:
+        can_run = live or has_saved_answers()
+        fresh = RAN and not STALE_FILES
+        widths = [1.4, 1.1, 1.6, 0.9] if fresh else [1.4, 1.6, 2]
+        cols = st.columns(widths, vertical_alignment="bottom") if _v >= (1, 36) else st.columns(widths)
+        r1, r2 = cols[0], cols[1]
+        r3 = cols[2] if fresh else cols[1]  # the AI choice sits right next to the buttons
+        if fresh:
+            label4 = f"Continue to Review ({to_decide}) →" if to_decide else "Continue to Review →"
+            if r1.button(label4, type="primary", key="s2_main", **WIDE):
+                go(4)
+            if r2.button("Run agent again", key="s2_rerun", disabled=not can_run, **WIDE):
+                run_and_review(live)
+        elif r1.button("Run agent →", type="primary", key="s2_main", disabled=not can_run, **WIDE):
+            run_and_review(live)
+        AI_OPTS = {"Demo Replay (free)": False, "Claude live": True}
+        AI_HELP = ("**Demo Replay (free):** reuses Claude's answers from the last live run. Free, takes seconds, "
+                   "same result every time.\n\n"
+                   "**Claude live:** sends a sample of each file to Claude now. A few cents per run, about a minute. "
+                   "Use it for new or changed files.")
+        st.session_state.setdefault("s2_ai", "Claude live" if st.session_state["use_live"] else "Demo Replay (free)")
+        pick = r3.radio("How the agent uses AI", list(AI_OPTS), key="s2_ai", help=AI_HELP, horizontal=True)
+        want_live = AI_OPTS.get(pick, st.session_state["use_live"])
+        if want_live and not HAS_KEY:
+            st.caption("Claude live needs an API key, so this app uses Demo Replay.")
+            want_live = False
+        if want_live != st.session_state["use_live"]:
+            st.session_state["use_live"] = want_live
+            st.rerun()
+        if HAS_KEY and want_live and LIVE_PASSCODE:
+            code = st.text_input("Passcode for live runs (demo owner only)", type="password", key="s2_pass")
+            st.session_state["pass_ok"] = code == LIVE_PASSCODE
+            if not st.session_state["pass_ok"]:
+                st.caption("Without the passcode, runs use Demo Replay.")
+        if not can_run:
+            st.caption("These files have no earlier answers to replay, so the first run needs Claude live.")
+
+    # ---- Industry template: the recommended one first, then the others, each with its description ----
+    TEMPLATES = dict(schema.list_templates())
+    tcore = TEMPLATE.get("core", {})
+    REC_KEY, REC_WHY = schema.recommend_template(source_columns()) if HAS_FILES else ("general", [])
+
+    def what_it_sets(t):
+        tc = t.get("core", {})
+        names = ", ".join("`" + f["name"] + "`" for f in t.get("fields", []))
+        sets = [f"adds {names}" if names else ""]
+        sets += [f"{fld} values: {', '.join(v)}" for fld, v in tc.get("allowed", {}).items()]
+        sets += [f"`{u}` not used" for u in tc.get("unused", [])]
+        sets = [x for x in sets if x]
+        return "; ".join(sets) if sets else "nothing beyond the universal core"
+
+    def reset_button(col, key, where):
+        """'Reset Template' undoes this client's edits; only clickable when there is something to undo."""
+        changed = schema.template_modified()
+        if col.button("Reset Template", key=f"tpl_reset_{where}", disabled=not changed,
+                      help=("Undo this client's field edits and restore the template's settings. Custom fields "
+                            "you added are kept.") if changed else "Nothing has been changed for this client yet."):
+            schema.apply_template(key)
+            for k in list(st.session_state):
+                if k.startswith(("core_desc_", "core_vals_", "core_off_", "core_name_")):
+                    st.session_state.pop(k)
+            st.rerun()
+
+    st.markdown("#### Industry template")
+    st.caption("Choose the template that matches the client's industry. The agent will map their data into that "
+               "industry's standard fields and validation rules. If needed, you can add new fields or customize "
+               "existing ones below.")
+
+    # Clicking a card selects that template for this client; the details below follow the selection.
+    view = TEMPLATE_KEY
+
+    # Mini cards: each is one click target (an invisible button covers the card).
+    # Blue outline = the template this client uses.
+    BLUE = "border:2px solid #2563eb !important;background:rgba(37,99,235,0.06) !important"
+    css = []
+    for k in TEMPLATES:
+        css += [f".st-key-tplcard_{k}{{position:relative;cursor:pointer;min-height:150px}}",
+                f".st-key-tplpick_{k}{{position:absolute !important;inset:0;z-index:5;width:100% !important}}",
+                f".st-key-tplpick_{k} > div{{width:100% !important;height:100% !important}}",
+                f".st-key-tplpick_{k} button{{width:100% !important;height:100% !important;opacity:0;cursor:pointer}}",
+                f".st-key-tplcard_{k}:hover{{border-color:#2563eb !important}}",
+                f".st-key-tplcard_{k} > [data-testid='stLayoutWrapper']:has(.st-key-tplsel_{k}){{margin-top:auto}}",
+                f".st-key-tplsel_{k} p{{text-align:right}}"]
+    css.append(f".st-key-tplcard_{TEMPLATE_KEY}{{{BLUE}}}")
+    css += ["[class*='st-key-tpl_reset_'] button{background:transparent !important;color:#dc2626 !important;"
+            "border:1px solid #dc2626 !important;font-weight:600}",
+            "[class*='st-key-tpl_reset_'] button p{color:#dc2626 !important}",
+            "[class*='st-key-tpl_reset_'] button:hover{background:rgba(220,38,38,0.08) !important}"]
+    css += [".st-key-tpl_actions{align-items:flex-end}",
+            ".st-key-tpl_actions [data-testid='stElementContainer']{align-self:flex-end;width:auto !important}",
+            ".st-key-tpl_actions [data-testid='stButton'],.st-key-tpl_actions .stButton{display:flex;justify-content:flex-end}",
+            "[class*='st-key-tpl_reset_'] button:disabled{color:#9ca3af !important;border-color:#d1d5db !important;"
+            "background:transparent !important;cursor:not-allowed}",
+            "[class*='st-key-tpl_reset_'] button:disabled p{color:#9ca3af !important}"]
+    st.markdown("<style>" + "".join(css) + "</style>", unsafe_allow_html=True)
+
+    for col, (k, t) in zip(st.columns(len(TEMPLATES)), TEMPLATES.items()):
+        with col.container(border=True, key=f"tplcard_{k}"):
+            # name on the left, "Recommended" on the right of the same line
+            rec_tag = ("<span style='color:#2563eb;font-size:0.75rem;font-weight:600;white-space:nowrap'>"
+                       "Recommended</span>") if k == REC_KEY and HAS_FILES else ""
+            st.markdown(f"<div style='display:flex;justify-content:space-between;align-items:baseline;gap:6px'>"
+                        f"<b>{t['name'].split(' / ')[0]}</b>{rec_tag}</div>", unsafe_allow_html=True)
+            st.caption(t.get("short", t.get("description", "")))
+            if k == TEMPLATE_KEY:  # bottom right of the card
+                with st.container(key=f"tplsel_{k}"):
+                    st.markdown(":blue[:material/check_circle: **Selected**]")
+            if st.button(t["name"], key=f"tplpick_{k}") and k != TEMPLATE_KEY:
+                schema.apply_template(k)
+                st.rerun()
+
+    # Details for the selected card
+    t = TEMPLATES[view]
+    with st.container(border=True):
+        x = st.container()
+        heading = t["name"] + ("  ·  :blue[Recommended for this data]" if view == REC_KEY and HAS_FILES else "")
+        x.markdown(f"**{heading}**")
+        x.caption(t.get("description", ""))
+        if view == REC_KEY and REC_WHY:
+            x.caption("Why it's recommended: the files and columns include "
+                      + ", ".join(f"`{w}`" for w in REC_WHY[:6]) + ".")
+        elif view == REC_KEY and HAS_FILES:
+            x.caption("Why it's recommended: the data doesn't clearly match an industry, so the universal core "
+                      "is the safest start.")
+        elif HAS_FILES and REC_KEY in TEMPLATES:
+            x.caption(f"Recommended for this data: {TEMPLATES[REC_KEY]['name']}.")
+        x.markdown(f"**What it sets:** {what_it_sets(t)}.")
+        if t.get("modeled_on"):
+            x.caption("Modeled on: " + ", ".join(f"[{m['name']}]({m['url']})" for m in t["modeled_on"])
+                      + " (simplified for onboarding)")
+
+    # ---- Core fields: editable where it's safe, locked where the agent depends on them ----
+    settings = schema.load_core_settings()
+    unused = schema.unused_fields()
+    values = schema.allowed_values()
+    n_core = len(schema.CORE_PROFILES) + len(schema.CORE_EVENTS) + len(SHARED_FIELDS)
+    TPL_FIELDS = [f for f in CUSTOM_FIELDS if f.get("template")]
+    OWN_FIELDS = [f for f in CUSTOM_FIELDS if not f.get("template")]
+    hx, hy = st.columns([4, 1.2], vertical_alignment="center") if _v >= (1, 36) else st.columns([4, 1.2])
+    hx.markdown(f"#### Target schema for {client} ({n_core + len(CUSTOM_FIELDS)} fields)")
+    with hy.container(key="tpl_actions"):  # inline with the header, right side
+        reset_button(st, TEMPLATE_KEY, "schema")
+    st.caption("Everything the agent maps this client's data into, in three groups: **core fields** every client "
+               f"has, **{TEMPLATE['name']} template fields**, and **custom fields** added for this client. "
+               "Click the pencil to change a field. Locked fields can only be renamed; editable fields can also be "
+               "described or hidden.")
+    if STALE_SCHEMA or STALE_FILES:
+        results_status()
+
+    # One table: status first (locked / editable). Click to rename, describe or hide a field.
+    renames = settings.get("renames", {})
+    editing = st.session_state.get("core_editing")
+    st.markdown("<style>[class*='st-key-coreedit_'] button{padding:0 6px;min-height:30px;border:none;"
+                "background:transparent}</style>", unsafe_allow_html=True)
+    W = [0.6, 1.6, 0.9, 3.4, 2.0]
+
+    def table_header():
+        for c, t in zip(st.columns(W), ["Status", "Field", "Table", "What it means", "Notes"]):
+            c.caption(f"**{t}**")
+    core_open = editing in {**schema.CORE_PROFILES, **schema.CORE_EVENTS} or schema.template_modified()
+    with st.expander(f"Core fields ({n_core}) · same for every client", expanded=bool(core_open)):
+        table_header()
+        core_rows = ([(k, "profiles") for k in schema.CORE_PROFILES] + [(k, "events") for k in schema.CORE_EVENTS])
+        for k, table in core_rows:
+            locked = k in schema.LOCKED
+            hidden = k in unused
+            row = st.columns(W, vertical_alignment="center") if _v >= (1, 36) else st.columns(W)
+            if locked:
+                if row[0].button(":material/edit:", key=f"coreedit_{k}", help="Locked field: rename it in exported files"):
+                    st.session_state["core_editing"] = None if editing == k else k
+                    st.rerun()
+            elif row[0].button(":material/edit:", key=f"coreedit_{k}", help="Edit: rename, describe or hide this field"):
+                st.session_state["core_editing"] = None if editing == k else k
+                st.rerun()
+            shown = renames.get(k)
+            name_md = f"`{shown}`  \n:gray[core: {k}]" if shown else f"`{k}`"
+            row[1].markdown(f"~~{name_md}~~" if hidden else name_md)
+            row[2].caption(table)
+            row[3].caption(schema.core_description(k))
+            notes = []
+            if locked:
+                notes.append(schema.LOCKED[k])
+            if hidden:
+                notes.append("hidden for this client")
+            if shown:
+                notes.append(f"renamed to {shown} in exported files")
+            if not locked and (k in tcore.get("allowed", {}) or k in tcore.get("descriptions", {})):
+                notes.append(f"set by {TEMPLATE['name']} template")
+            row[4].caption(" · ".join(notes))
+
+            if editing == k and locked:
+                with st.container(border=True):
+                    st.markdown(f"**Rename `{k}` for {client}**")
+                    st.caption("This field is locked, so only its name in the exported files can change. The agent "
+                               "keeps using the standard name for matching, linking and consent.")
+                    new_name = st.text_input("Field name in exported files", value=shown or k, key=f"core_name_{k}")
+                    b1, b2, b3, _ = st.columns([1, 1, 1, 2])
+                    if b1.button("Save", key=f"core_save_{k}", type="primary", **WIDE):
+                        clean_new = schema.clean_field_name(new_name)
+                        taken = (schema.all_core_names() | {f["name"] for f in CUSTOM_FIELDS}
+                                 | {v for f2, v in renames.items() if f2 != k}) - {k}
+                        if clean_new and clean_new != k and clean_new in taken:
+                            st.error(f"'{clean_new}' is already used by another field.")
+                        else:
+                            new = schema.load_core_settings()
+                            if clean_new and clean_new != k:
+                                new["renames"][k] = clean_new
+                            else:
+                                new["renames"].pop(k, None)
+                            schema.save_core_settings(new)
+                            st.session_state["core_editing"] = None
+                            st.rerun()
+                    if b2.button("Cancel", key=f"core_cancel_{k}", **WIDE):
+                        st.session_state["core_editing"] = None
+                        st.rerun()
+                    if b3.button("Reset name", key=f"core_reset_{k}", **WIDE):
+                        new = schema.load_core_settings()
+                        new["renames"].pop(k, None)
+                        schema.save_core_settings(new)
+                        st.session_state.pop(f"core_name_{k}", None)
+                        st.session_state["core_editing"] = None
+                        st.rerun()
+
+            if editing == k and not locked:
+                with st.container(border=True):
+                    st.markdown(f"**Edit `{k}` for {client}**")
+                    default_desc = {**schema.CORE_PROFILES, **schema.CORE_EVENTS}[k]
+                    e1, e2 = st.columns([1, 2])
+                    new_name = e1.text_input("Field name in exported files", value=shown or k, key=f"core_name_{k}",
+                                             help="The agent still uses the standard name inside the app; the new "
+                                                  "name is used in the files you export.")
+                    desc = e2.text_input("What it means (Claude reads this when it maps columns)",
+                                         value=settings["descriptions"].get(k, default_desc), key=f"core_desc_{k}")
+                    vals = None
+                    if k in schema.DEFAULT_VALUES:
+                        vals = st.text_input("Allowed values (comma-separated)", value=", ".join(values[k]),
+                                             key=f"core_vals_{k}",
+                                             help="Default: " + ", ".join(schema.DEFAULT_VALUES[k]))
+                    off = st.toggle("Hide this field for this client", value=hidden, key=f"core_off_{k}",
+                                    help="The agent won't map any column to it, and it's left out of this client's "
+                                         "output. Other clients still have it.")
+                    b1, b2, b3, _ = st.columns([1, 1, 1, 2])
+                    if b1.button("Save", key=f"core_save_{k}", type="primary", **WIDE):
+                        clean_new = schema.clean_field_name(new_name)
+                        taken = (schema.all_core_names() | {f["name"] for f in CUSTOM_FIELDS}
+                                 | {v for f2, v in renames.items() if f2 != k}) - {k}
+                        if clean_new and clean_new != k and clean_new in taken:
+                            st.error(f"'{clean_new}' is already used by another field.")
+                        else:
+                            new = schema.load_core_settings()
+                            if clean_new and clean_new != k:
+                                new["renames"][k] = clean_new
+                            else:
+                                new["renames"].pop(k, None)
+                            if desc.strip() and desc.strip() != default_desc:
+                                new["descriptions"][k] = desc.strip()
+                            else:
+                                new["descriptions"].pop(k, None)
+                            if vals is not None:
+                                lst = [schema.clean_field_name(v) if k == "event_type" else v.strip().lower()
+                                       for v in vals.split(",") if v.strip()]
+                                if lst and lst != schema.DEFAULT_VALUES[k]:
+                                    new["allowed"][k] = list(dict.fromkeys(lst))
+                                else:
+                                    new["allowed"].pop(k, None)
+                            new["unused"] = sorted((set(new["unused"]) | {k}) if off else (set(new["unused"]) - {k}))
+                            schema.save_core_settings(new)
+                            st.session_state["core_editing"] = None
+                            st.rerun()
+                    if b2.button("Cancel", key=f"core_cancel_{k}", **WIDE):
+                        st.session_state["core_editing"] = None
+                        st.rerun()
+                    if b3.button("Reset field", key=f"core_reset_{k}", **WIDE,
+                                 help=f"Back to the {TEMPLATE['name']} template's setting for this field."):
+                        new = schema.load_core_settings()
+                        tc = TEMPLATE.get("core", {})
+                        for part in ("descriptions", "allowed", "value_map"):
+                            new[part].pop(k, None)
+                            if k in tc.get(part, {}):
+                                new[part][k] = tc[part][k]
+                        new["renames"].pop(k, None)
+                        new["unused"] = [u for u in new["unused"] if u != k] + ([k] if k in tc.get("unused", []) else [])
+                        schema.save_core_settings(new)
+                        for key in (f"core_name_{k}", f"core_desc_{k}", f"core_vals_{k}", f"core_off_{k}"):
+                            st.session_state.pop(key, None)
+                        st.session_state["core_editing"] = None
+                        st.rerun()
+        for f in SHARED_FIELDS:
+            row = st.columns(W)
+            row[0].caption("Shared")
+            row[1].markdown(f"`{f['name']}`")
+            row[2].caption(f["table"])
+            row[3].caption(f.get("description", ""))
+            row[4].caption("added for all clients")
+
+    # Industry template fields, then this client's own custom fields, in the same table
+    prof_out = pd.read_csv(paths.out("matched") / "profiles.csv", dtype=str, keep_default_na=False) if RAN else None
+    ev_out = pd.read_csv(paths.out("matched") / "events.csv", dtype=str, keep_default_na=False) if RAN else None
+
+    def extra_rows(fields, icon, origin):
+        for f in fields:
+            row = st.columns(W, vertical_alignment="center") if _v >= (1, 36) else st.columns(W)
+            row[0].caption(icon)
+            row[1].markdown(f"`{f['name']}`")
+            row[2].caption(f["table"])
+            row[3].caption(f"{f.get('description', '')} ({f['type']})")
+            filled = ""
+            if RAN:
+                out = prof_out if f["table"] == "profiles" else ev_out
+                n = int((out[f["name"]] != "").sum()) if f["name"] in out else 0
+                filled = f"filled in {n:,} rows" if n else "no values yet"
+            row[4].caption(" · ".join(x for x in (origin, filled) if x))
+
+    st.markdown(f"**{TEMPLATE['name']} template fields ({len(TPL_FIELDS)})**")
+    if TPL_FIELDS or OWN_FIELDS:
+        table_header()
+    if TPL_FIELDS:
+        extra_rows(TPL_FIELDS, "Template", f"from {TEMPLATE['name']} template")
+    else:
+        st.caption("This template adds no fields beyond the core."
+                   if not TEMPLATE.get("fields") else
+                   "This client already has its own fields for these columns (see custom fields).")
+    st.markdown(f"**Custom fields for {client} ({len(OWN_FIELDS)})**")
+    if OWN_FIELDS:
+        extra_rows(OWN_FIELDS, "Custom", "added for this client")
+    else:
+        st.caption("None yet. Add one below, or from a Review card.")
+    st.write("")
+
+    with st.expander(f"Add a core field for all clients ({len(SHARED_FIELDS)} added)"):
+        st.caption("For a field every client should have, like a country. It's added to **every** client's "
+                   "target schema. For a field only this client needs, create a custom field below instead.")
+        for f in SHARED_FIELDS:
             x, y = st.columns([4, 1])
             x.markdown(f"**`{f['name']}`** · {f['table']} · {f['type']}  \n{f.get('description', '')}")
-            x.caption((f"Mapped from {', '.join(mapped_from)} · " if mapped_from else "Not mapped to a column yet · ")
-                      + (f"filled in {filled:,} rows" if filled else "no values loaded yet (click Apply)"))
-            if y.button("Remove", key=f"rm_{f['name']}"):
-                schema.remove_custom(f["name"])
-                for k in mapped_from:
-                    reviews["mappings"].pop(k, None)
-                save_and_rerun()
+            if y.button("Remove", key=f"rm_shared_{f['name']}", **WIDE):
+                schema.remove_shared_core(f["name"])
+                st.rerun()
+        with st.form("new_shared", clear_on_submit=True):
+            sname = st.text_input("Field name", placeholder="country")
+            c1, c2 = st.columns(2)
+            stable = c1.radio("Table", ["profiles", "events"], horizontal=True, key="shared_table")
+            stype = c2.selectbox("Type", schema.FIELD_TYPES, key="shared_type", help=TYPE_HELP)
+            sdesc = st.text_input("What it means", placeholder="Country, as a 2-letter code")
+            look = schema.similar_fields(sname) if sname else []
+            if st.form_submit_button("Add for all clients"):
+                if look:
+                    st.warning("This looks like an existing field: " + ", ".join(look) + ". Not added.")
+                else:
+                    err = schema.add_shared_core(sname, stable, stype, sdesc)
+                    if err:
+                        st.error(err)
+                    else:
+                        st.rerun()
 
-    st.subheader("Columns currently left out")
-    effective = mapping.copy()
-    for k, v in reviews["mappings"].items():
-        effective.loc[effective.key == k, "target_field"] = v["target"]
-    left_out = effective[effective.target_field == "ignore"]
-    if left_out.empty:
-        st.success("Every column is mapped to a field.")
-    for row in left_out.itertuples():
-        s = suggestion_for(row)
-        x, y = st.columns([4, 1])
-        if row.key in SENSITIVE:
-            x.markdown(f"`{row.source_column}` from {row.source_file}  \n"
-                       "🔒 Contains personal data (dates of birth, phone numbers), so it can't be added.")
-            continue
-        x.markdown(f"`{row.source_column}` from {row.source_file} · values like `{row.samples}`  \n"
-                   + (f"💡 Claude suggests: `{s['name']}` ({s['table']}, {s['type']})" if row.suggested_custom
-                      else f"Would become: `{s['name']}` ({s['table']}, {s['type']})"))
-        if y.button("➕ Add as custom field", key=f"qa_{row.key}"):
-            quick_add(row)
+    st.markdown("#### Manage template and custom fields")
+    st.caption("Remove a field, see which column fills it, or create a new one.")
+    profiles_out = pd.read_csv(paths.out("matched") / "profiles.csv", keep_default_na=False) if RAN else None
+    events_out = pd.read_csv(paths.out("matched") / "events.csv", keep_default_na=False) if RAN else None
+    with st.expander(f"Remove or check a field ({len(CUSTOM_FIELDS)})"):
+        if not CUSTOM_FIELDS:
+            st.info("None yet. Create one below" + (", or add one from the left-out columns." if RAN else "."))
+        for f in CUSTOM_FIELDS:
+            mapped_from = [k for k, v in reviews["mappings"].items() if v["target"] == f["name"]]
+            if RAN:
+                mapped_from = list(dict.fromkeys(mapped_from + mapping[mapping.target_field == f["name"]].key.tolist()))
+                out = profiles_out if f["table"] == "profiles" else events_out
+                filled = int((out[f["name"]] != "").sum()) if f["name"] in out else 0
+                status = f"filled in {filled:,} rows" if filled else "no values loaded yet (apply decisions in Step 3 · Review)"
+            else:
+                status = "the agent will look for a matching column when it runs"
+            with st.container(border=True):
+                x, y = st.columns([4, 1])
+                origin = (f"{TEMPLATE['name']} template" if f.get("template") else "added for this client")
+                x.markdown(f"**`{f['name']}`** · {f['table']} · {f['type']} · {origin}  \n{f.get('description', '')}")
+                x.caption((f"Mapped from {', '.join(mapped_from)} · " if mapped_from else "") + status)
+                if y.button("Remove", key=f"rm_{f['name']}"):
+                    schema.remove_custom(f["name"])
+                    for k in mapped_from:
+                        reviews["mappings"].pop(k, None)
+                    save_and_rerun()
 
-    with st.expander("Create a custom field by hand"):
+    with st.expander("Create a custom field", expanded=not CUSTOM_FIELDS):
         with st.form("new_field", clear_on_submit=True):
-            name = st.text_input("Field name", placeholder="e.g. loyalty_tier")
+            name = st.text_input("Field name", placeholder="loyalty_tier")
             c1, c2 = st.columns(2)
             table = c1.radio("Table", ["profiles", "events"], horizontal=True,
                              help="profiles = one row per person; events = one row per action")
-            ftype = c2.selectbox("Type", schema.FIELD_TYPES)
+            ftype = c2.selectbox("Type", schema.FIELD_TYPES, help=TYPE_HELP)
             desc = st.text_input("What it means (optional)")
-            source = st.selectbox("Fill it from column (optional)", ["(none)"] + mapping.key.tolist())
+            source = st.selectbox("Fill it from column (optional)", ["(let the agent find it)"] + source_columns())
             if st.form_submit_button("Add field"):
                 err = schema.add_custom(name, table, ftype, desc)
                 if err:
                     st.error(err)
                 else:
-                    if source != "(none)":
+                    if not source.startswith("("):
                         reviews["mappings"][source] = {"target": schema.clean_field_name(name)}
                     save_and_rerun()
 
-    with st.expander("Core fields (same for every client, locked 🔒)"):
-        core = [{"field": k, "table": "profiles", "meaning": label(k)} for k in schema.CORE_PROFILES]
-        core += [{"field": k, "table": "events", "meaning": label(k)} for k in schema.CORE_EVENTS]
-        st.dataframe(pd.DataFrame(core), hide_index=True, **WIDE)
+    if RAN:
+        st.markdown("#### Columns the agent left out")
+        st.caption("From the last run. Add any the client needs as custom fields.")
+        effective = mapping.copy()
+        for k, v in reviews["mappings"].items():
+            effective.loc[effective.key == k, "target_field"] = v["target"]
+        left_out = effective[effective.target_field == "ignore"]
+        if left_out.empty:
+            st.success("Every column is mapped to a field.")
+        for row in left_out.itertuples():
+            s = suggestion_for(row)
+            x, y = st.columns([4, 1])
+            if row.key in SENSITIVE:
+                x.markdown(f"`{row.source_column}` from {row.source_file}  \n"
+                           "Contains personal data (dates of birth, phone numbers), so it can't be added.")
+                continue
+            x.markdown(f"`{row.source_column}` from {row.source_file} · values like `{row.samples}`  \n"
+                       + (f"Claude suggests: `{s['name']}` ({s['table']}, {s['type']})" if row.suggested_custom
+                          else f"Would become: `{s['name']}` ({s['table']}, {s['type']})"))
+            if y.button("Add as custom field", key=f"qa_{row.key}"):
+                quick_add(row)
 
-# ---------------------------------------------------------------------------
-# Readiness report
-# ---------------------------------------------------------------------------
-with tab_report:
-    report = paths.out("staged") / "quality_report.md"
-    if report.exists():
-        if review_store.path().exists() and review_store.path().stat().st_mtime > report.stat().st_mtime:
-            st.caption("Review decisions changed after this report was written. "
-                       "Apply them (with Live mode) to refresh it.")
-        st.markdown(report.read_text())
+    nav(back=1, next_step=4 if RAN else None, next_label="Next: Review", key="s2")
+
+# ===========================================================================
+# STEP 4 · Review
+# ===========================================================================
+elif step == 4:
+    STATE_TAG = {"pending": "Needs your decision", "saved": "Decided · apply to update the data",
+                 "applied": "Done", "undone": "Undone · apply to update the data"}
+    st.subheader("Step 3 · Review what the agent wasn't sure about")
+    if st.session_state.get("run_summary"):
+        st.success(st.session_state["run_summary"]
+                   + (f" {to_decide} decision(s) need you." if to_decide else " Nothing needs your decision."))
+    results_status()
+    if not RAN:
+        needs_run()
     else:
-        st.info("No report yet.")
+        total = len(map_items) + len(pair_items)
+        decided = total - to_decide
 
-# ---------------------------------------------------------------------------
-# Before / after
-# ---------------------------------------------------------------------------
-with tab_data:
-    st.caption("Each row on the right is the cleaned version of the same row on the left, matched by "
-               "record ID, with columns in the same order. Highlighted cells are values the agent changed.")
-    VIEWS = {f"{s['file']} ({s['role']})": (s["file"], s["role"]) for s in paths.sources()}
-    c1, c2, c3 = st.columns([2, 2, 1])
-    view = c1.selectbox("File", list(VIEWS))
-    find = c2.text_input("Find a record", placeholder="name, email or ID")
-    n_rows = c3.number_input("Rows", 5, 500, 25, step=5)
-    src_file, kind = VIEWS[view]
-    file_map = mapping[mapping.source_file == src_file]
-    id_target = "source_ids" if kind == "people" else "event_id"
-    id_col = next((c for c, t in zip(file_map.source_column, file_map.target_field) if t == id_target), None)
+        def review_action(col, where):
+            """The one main button for this step: apply, or continue once everything is applied."""
+            if to_apply:
+                if col.button(f"Apply {to_apply} decision(s) →", type="primary", key=f"s4_apply_{where}", **WIDE):
+                    if run_steps(APPLY_REVIEWS, live):
+                        go(6)
+            elif not to_decide:
+                if col.button("Continue to Results →", type="primary", key=f"s4_next_{where}", **WIDE):
+                    go(6)
 
-    before = pd.read_csv(paths.files_dir() / src_file, dtype=str, keep_default_na=False)
-    row_key = (before[id_col].str.strip() if id_col else
-               pd.Series([f"{src_file}#{i + 1}" for i in range(len(before))], index=before.index))
-    if find:
-        before = before[before.apply(lambda r: r.str.contains(find, case=False, regex=False).any(), axis=1)]
-    before = before.head(int(n_rows))
+        if total and (to_decide or to_apply):
+            st.markdown(f"**{decided} of {total} decided.** Answer each row below, then click **Apply** to update "
+                        "the data. Your answers are saved for future runs.")
+            st.progress(decided / total)
+        review_action(st.columns([1.4, 3])[0], "top")
 
-    profiles_all = pd.read_csv(paths.out("matched") / "profiles.csv", dtype=str, keep_default_na=False)
-    by_source = {s: p for p in profiles_all.to_dict("records") for s in p["source_ids"].split("|")}
-    by_profile = {p["profile_id"]: p for p in profiles_all.to_dict("records")}
-    events_all = pd.read_csv(paths.out("matched") / "events.csv", dtype=str, keep_default_na=False)
-    # each event's OWN cleaned values (email, phone, name), so a row is checked against itself,
-    # not against the merged profile's chosen email
-    staged_ev = pd.read_csv(paths.out("staged") / "events_staged.csv", dtype=str, keep_default_na=False)
-    staged_by_id = {e["event_id"]: e for e in staged_ev.to_dict("records")}
-    by_event = {e["event_id"]: {**staged_by_id.get(e["event_id"], {}), **e} for e in events_all.to_dict("records")}
-    held_ids = set(pd.read_csv(paths.out("staged") / "events_held_back.csv", dtype=str, keep_default_na=False)
-                   .get("event_id", pd.Series(dtype=str)))
-    targets = dict(zip(mapping[mapping.source_file == src_file].source_column,
-                       mapping[mapping.source_file == src_file].target_field))
+        # ---- Column mappings ----------------------------------------------
+        st.markdown(f"#### Columns to confirm ({int((map_items.state == 'pending').sum())} open)")
+        if map_items.empty:
+            st.caption("No columns need review.")
+        st.caption("One row per column. Click **Yes** to accept Claude's suggestion or **No** to pick a different "
+                   "field. Open **Details** to see sample values and Claude's reasoning.")
+        ROW_CSS = ("[class*='st-key-maprow_'],[class*='st-key-pairrow_']{padding:10px 14px !important;gap:0.35rem !important}"
+                   "[class*='st-key-maprow_'] [data-testid='stExpander'] summary,"
+                   "[class*='st-key-pairrow_'] [data-testid='stExpander'] summary{padding:4px 10px !important}")
+        st.markdown(f"<style>{ROW_CSS}</style>", unsafe_allow_html=True)
+        for m in map_items.sort_values("state", key=lambda s: s != "pending").itertuples():
+            leave_out = m.target_field == "ignore"
+            shown = ("first_name + last_name" if m.target_field == "split:first_name,last_name" else m.target_field)
+            if m.guardrail.startswith("competes with"):
+                rivals = m.guardrail.split(" (")[0].replace("competes with ", "")
+                why_short = f"looks like `{rivals}`"
+                why = (f"`{m.source_column}` and `{rivals}` hold the same kind of value, "
+                       "so a person confirms which is which.")
+            elif "must-review field:" in m.guardrail:
+                why_short = "always reviewed"
+                why = ("This field always gets a person's sign-off, because it "
+                       + m.guardrail.split("must-review field: ")[-1] + ".")
+            else:
+                why_short = f"{m.confidence} confidence"
+                why = f"Claude wasn't fully sure ({m.confidence} confidence)."
+            with st.container(border=True, key=f"maprow_{m.key}"):
+                t, b1, b2 = st.columns([5, 1.5, 1.1], vertical_alignment="center") if _v >= (1, 36) \
+                    else st.columns([5, 1.5, 1.1])
+                dest = ":gray[left out]" if leave_out else f"**`{shown}`**"
+                t.markdown(f"**`{m.source_column}`** → {dest}")
+                your_pick = reviews["mappings"].get(m.key, {}).get("target", m.target_field)
+                if m.state == "pending":
+                    t.caption(f"{m.source_file} · {why_short}")
+                    if b1.button("Yes, leave out" if leave_out else "Yes, map it", key=f"yes_{m.key}", **WIDE):
+                        reviews["mappings"][m.key] = {"target": m.target_field}
+                        save_and_rerun()
+                    if b2.button("No", key=f"no_{m.key}", help="Choose a different field", **WIDE):
+                        st.session_state[f"alt_open_{m.key}"] = not st.session_state.get(f"alt_open_{m.key}")
+                        st.rerun()
+                else:
+                    pick_txt = "leave it out" if your_pick == "ignore" else f"map to `{your_pick}`"
+                    t.caption(f"{m.source_file} · " + (STATE_TAG[m.state] if m.state == "undone"
+                                                       else f"{STATE_TAG[m.state]} · you chose: {pick_txt}"))
+                    if m.state != "undone" and b2.button("Undo", key=f"undo_{m.key}", **WIDE):
+                        reviews["mappings"].pop(m.key, None)
+                        save_and_rerun()
 
-    def cleaned(target, rec, prof):
-        """The output value for one source column, taken from the cleaned record or its profile."""
-        if target == "ignore":
-            return "(left out)"
-        if target == "split:first_name,last_name":
-            src = rec if rec and "first_name" in rec else prof
-            return f"{src.get('first_name', '')} | {src.get('last_name', '')}" if src else ""
-        if rec and target in rec:
-            return rec[target]
-        if prof and target in prof:
-            return prof[target]
-        return ""
+                with st.expander("Details"):
+                    if m.samples:
+                        short = [v if len(v) <= 24 else v[:20] + "…" for v in str(m.samples).split(", ")]
+                        st.markdown("**Values like:** " + ", ".join(f"`{v}`" for v in short[:5]))
+                    if not leave_out:
+                        kind = ("custom field for this client" if m.target_field in CUSTOM_NAMES
+                                else "linking field" if m.target_field in ("person_ref", "email_sha256")
+                                else "core field (added for all clients)" if m.target_field in SHARED_LABELS
+                                else "core field")
+                        meaning = (next((f.get("description") or "" for f in CUSTOM_FIELDS
+                                         if f["name"] == m.target_field), "") if m.target_field in CUSTOM_NAMES
+                                   else label(m.target_field))
+                        st.markdown(f"**`{shown}`** ({kind}): {meaning}")
+                    st.markdown(f"**Why you're seeing this:** {why}  \n**Claude's reasoning:** {m.reason}")
+                    if leave_out and m.key in SENSITIVE:
+                        st.caption("Contains personal data (dates of birth, phone numbers), so it stays out of the load.")
+                    elif leave_out:
+                        sg = suggestion_for(m)
+                        hint = "Claude suggests keeping it" if m.suggested_custom else "Useful for this client?"
+                        st.markdown(f"{hint} as a custom field: `{sg['name']}` ({sg['table']}, {sg['type']}).")
+                        if m.state == "pending" and st.button("Keep as custom field", key=f"custom_{m.key}"):
+                            quick_add(m)
+                if m.state == "pending" and st.session_state.get(f"alt_open_{m.key}"):
+                    st.markdown("**No: choose a different field**")
+                    how = st.radio("Map it to", ["An existing field", "A new field I name"], horizontal=True,
+                                   key=f"how_{m.key}", label_visibility="collapsed")
+                    if how == "An existing field":
+                        choice = st.selectbox("Map it to", ALLOWED_TARGETS, format_func=field_option, key=f"sel_{m.key}",
+                                              index=ALLOWED_TARGETS.index(m.target_field)
+                                              if m.target_field in ALLOWED_TARGETS else 0)
+                        if st.button("Save this choice", key=f"alt_{m.key}"):
+                            reviews["mappings"][m.key] = {"target": choice}
+                            save_and_rerun()
+                    elif m.key in SENSITIVE:
+                        st.caption("This column contains personal data, so it can't become a custom field.")
+                    else:
+                        sug = suggestion_for(m)
+                        nf_name = st.text_input("New field name", value=sug["name"], key=f"nfn_{m.key}",
+                                                help="Lowercase with underscores, like loyalty_tier.")
+                        c1, c2 = st.columns(2)
+                        nf_table = c1.radio("Table", ["profiles", "events"], horizontal=True, key=f"nft_{m.key}",
+                                            index=0 if sug["table"] == "profiles" else 1,
+                                            help="profiles = one row per person; events = one row per action")
+                        nf_type = c2.selectbox("Type", schema.FIELD_TYPES, key=f"nfy_{m.key}", help=TYPE_HELP,
+                                               index=schema.FIELD_TYPES.index(sug["type"]))
+                        look = schema.similar_fields(nf_name)
+                        ok = True
+                        if look:
+                            st.warning("This looks like an existing field: "
+                                       + ", ".join(f"`{f}` ({label(f)})" for f in look)
+                                       + ". If it's the same thing, map to that field instead, so the data "
+                                       "isn't split across two fields.")
+                            ok = st.checkbox("It's a different thing. Create the new field anyway.",
+                                             key=f"nfok_{m.key}")
+                        if st.button("Create field and map", key=f"nfgo_{m.key}", disabled=not ok):
+                            err = schema.add_custom(nf_name, nf_table, nf_type,
+                                                    f"From {m.source_file} column {m.source_column}")
+                            if err:
+                                st.error(err)
+                            else:
+                                reviews["mappings"][m.key] = {"target": schema.clean_field_name(nf_name)}
+                                save_and_rerun()
 
-    after_rows = []
-    for idx, r in before.iterrows():
-        rid = row_key[idx]
-        if kind == "people":
-            rec = prof = by_source.get(rid)
-            extra = {"→ profile_id": prof["profile_id"] if prof else "",
-                     "→ records merged": prof["merged_records"] if prof else "",
-                     "→ alternate emails": prof.get("alternate_emails", "") if prof else ""}
-        elif rid in held_ids:
-            after_rows.append({c: "(held back)" for c in before.columns} | {"→ profile_id": "", "→ how linked": "held back"})
-            continue
+        # ---- Duplicate pairs ----------------------------------------------
+        st.markdown(f"#### Possible duplicates ({int((pair_items.state == 'pending').sum())} open)")
+        if pair_items.empty:
+            st.caption("No duplicate pairs need review.")
+        staged = pd.read_csv(paths.out("staged") / "profiles_staged.csv", dtype=str, keep_default_na=False)
+        staged = staged.set_index("source_ids")
+        fields = [("first_name", "First name"), ("last_name", "Last name"), ("email", "Email"),
+                  ("phone", "Phone"), ("birth_date", "Date of birth"), ("city", "City"),
+                  ("state", "State"), ("postal_code", "ZIP")]
+        def marker(A, B, f):
+            va, vb = A[f], B[f]
+            return "—" if not va or not vb else ("✓" if va == vb else "✗")
+
+        for p in pair_items.sort_values("state", key=lambda s: s != "pending").itertuples():
+            A, B = staged.loc[p.record_a], staged.loc[p.record_b]
+            shown = [(f, name) for f, name in fields if f in staged.columns]
+            same = [name.lower() for f, name in shown if marker(A, B, f) == "✓"]
+            diff = [name.lower() for f, name in shown if marker(A, B, f) == "✗"]
+            who = lambda r: (" ".join(x for x in (r.get("first_name", ""), r.get("last_name", "")) if x)
+                             or r.get("email", "") or "(no name)")
+            with st.container(border=True, key=f"pairrow_{p.key}"):
+                t, b1, b2 = st.columns([5, 1.5, 1.1], vertical_alignment="center") if _v >= (1, 36) \
+                    else st.columns([5, 1.5, 1.1])
+                t.markdown(f"**{who(A)}** and **{who(B)}**: same person?")
+                summary = ((f"Same: {', '.join(same)}" if same else "")
+                           + (" · " if same and diff else "") + (f"Different: {', '.join(diff)}" if diff else ""))
+                your_pick = reviews["pairs"].get(p.key)
+                if p.state == "pending":
+                    t.caption(summary)
+                    if b1.button("Yes, merge", key=f"merge_{p.key}", **WIDE):
+                        reviews["pairs"][p.key] = "merge"
+                        save_and_rerun()
+                    if b2.button("No", key=f"sep_{p.key}", help="Keep them as separate people", **WIDE):
+                        reviews["pairs"][p.key] = "separate"
+                        save_and_rerun()
+                else:
+                    pick_txt = ("merge them" if your_pick == "merge" else "keep them separate") if your_pick else ""
+                    t.caption(STATE_TAG[p.state] + (f" · you chose: {pick_txt}" if pick_txt else ""))
+                    if your_pick and b2.button("Undo", key=f"undo_{p.key}", **WIDE):
+                        reviews["pairs"].pop(p.key, None)
+                        save_and_rerun()
+                with st.expander("Details"):
+                    r1, r2 = st.columns(2)
+                    for box, rec, rid, n in ((r1, A, p.record_a, 1), (r2, B, p.record_b, 2)):
+                        box.caption(f"RECORD {n} · {rec.get('source_file', '')} · ID {rid}")
+                        box.markdown("  \n".join(f"{marker(A, B, f)} **{name}:** {rec[f] or '(blank)'}"
+                                                 for f, name in shown))
+                    st.caption("✓ same · ✗ different · — blank on one side")
+                    reason = getattr(p, "claude_reason", "") or p.decided_by
+                    st.markdown("**Why you're seeing this:** Claude wasn't fully sure, so it didn't merge them on "
+                                f"its own.  \n**Claude's reasoning:** {reason}")
+
+        # ---- Bottom: same main button, so it's there when you finish scrolling ----
+        st.divider()
+        x, mid, y = st.columns([1, 2, 1.4])
+        if x.button("← Back to Target Schema", key="s4_back", **WIDE):
+            go(2)
+        mid.caption(f"{decided} of {total} decided" + (f" · {to_apply} not applied yet" if to_apply else ""))
+        review_action(y, "bottom")
+        if to_decide and not to_apply and y.button("Skip for now →", key="s4_skip", **WIDE):
+            go(6)
+        with st.expander("Advanced: start the review over"):
+            st.caption("Clears every decision you've made for this client and puts the questions back in the queue.")
+            sure = st.checkbox("Yes, clear all my review decisions for this client", key="reset_sure")
+            if st.button("Clear decisions", key="reset_go", disabled=not sure):
+                review_store.clear()
+                if run_steps(APPLY_REVIEWS, live):
+                    st.rerun()
+
+# ===========================================================================
+# STEP 4 · Results: readiness report, before / after, export (tabs)
+# ===========================================================================
+elif step == 6:
+    st.subheader("Step 4 · Results")
+    results_status()
+    if not RAN:
+        needs_run()
+    else:
+        import io
+        import zipfile
+        slug = schema.clean_client_name(client).lower().replace(" ", "-")
+        FILES = [  # (path, download name, what it is)
+            (paths.out("matched") / "profiles.csv", "profiles.csv",
+             "One clean row per person, in the target schema. Load this into the destination system."),
+            (paths.out("matched") / "events.csv", "events.csv",
+             "One clean row per action, each linked to a person by profile_id."),
+            (paths.out("staged") / "events_held_back.csv", "events_held_back.csv",
+             "Rows the agent didn't load (future dates, negative amounts and so on), with the reason."),
+            (paths.out("matched") / "merge_log.csv", "merge_log.csv",
+             "What was kept or set aside when duplicate records were merged."),
+            (paths.out("mappings") / "proposed_mapping.csv", "column_mapping.csv",
+             "Which source column went to which target field, with confidence and reason."),
+            (REPORT, "readiness_report.md", "The readiness report from Results."),
+        ]
+        FILES = [f for f in FILES if f[0].exists()]
+
+        RENAMES = schema.output_names()
+
+        def export_bytes(path, name):
+            """File contents for download, with this client's renamed fields applied."""
+            if not RENAMES or not name.endswith(".csv"):
+                return path.read_bytes()
+            df = pd.read_csv(path, dtype=str, keep_default_na=False)
+            if name == "column_mapping.csv" and "target_field" in df:
+                df["target_field"] = df["target_field"].replace(RENAMES)
+            return df.rename(columns=RENAMES).to_csv(index=False).encode()
+
+        def zip_bytes():
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+                z.writestr("README.txt", f"Cleaned data for {client}\n\n" + "\n".join(
+                    f"{name}: {what}" for _, name, what in FILES) + "\n\nAll data in this demo is synthetic.\n")
+                for path, name, _ in FILES:
+                    z.writestr(name, export_bytes(path, name))
+            return buf.getvalue()
+
+        if to_decide or to_apply:
+            st.markdown(f"**Not ready yet:** {OPEN_TXT} in Review. Finish them and the score, report and files "
+                        "update. You can still download now, but the files won't include those decisions.")
+            g1, g2, _ = st.columns([1.4, 1.4, 2])
+            if g1.button("Go to Review →", type="primary", key="s6_main", **WIDE):
+                go(4)
+            g2.download_button("Download everything (.zip)", zip_bytes(), file_name=f"{slug}_cleaned_data.zip",
+                               mime="application/zip", key="s6_zip", **WIDE)
         else:
-            rec = by_event.get(rid)
-            prof = by_profile.get(rec["profile_id"]) if rec and rec["profile_id"] else None
-            extra = {"→ profile_id": rec["profile_id"] if rec else "", "→ how linked": rec["link_method"] if rec else ""}
-        after_rows.append({c: cleaned(targets.get(c, "ignore"), rec, prof) for c in before.columns} | extra)
+            st.columns([1.4, 3])[0].download_button(
+                "Download everything (.zip)", zip_bytes(), file_name=f"{slug}_cleaned_data.zip",
+                mime="application/zip", type="primary", key="s6_zip", **WIDE)
 
-    after = pd.DataFrame(after_rows, index=before.index)
-    pretty = lambda t: "first_name | last_name" if t == "split:first_name,last_name" else t
-    after.columns = [f"{c} → {pretty(targets.get(c, 'ignore'))}" if c in before.columns and targets.get(c) != "ignore"
-                     else (f"{c} (left out)" if c in before.columns else c) for c in after.columns]
+        tab_r, tab_ba, tab_ex = st.tabs(["Readiness report", "Before and after", "Export files"])
+        with tab_r:
+            st.markdown(f"#### {r['label']}")
+            with st.expander("What's behind this score?", expanded=True):
+                for c in r["components"]:
+                    st.progress(c["share"], text=f"{c['component']}: {c['points']}/{c['weight']} · {c['gap']}")
+            st.markdown("#### The report")
+            if REPORT.exists():
+                if REPORT_STALE:
+                    st.caption("Review decisions changed after this report was written. Apply them in Review "
+                               "with Live mode on to refresh it.")
+                st.markdown(REPORT.read_text())
+            else:
+                st.info("No report yet.")
+            if paths.truth_dir() is not None:
+                st.divider()
+                st.caption("Demo only: sample datasets have a hidden answer key, so you can see how the agent scored.")
+                if st.button("Accuracy check (demo)", key="s6_score"):
+                    go(SCORE_STEP)
+        with tab_ba:
+            st.caption("Spot-check the agent's work. Pick a file: each row on the right is the cleaned version of "
+                       "the same row on the left. **Yellow cells** are values the agent changed.")
+            VIEWS = {f"{s['file']} ({s['role']})": (s["file"], s["role"]) for s in paths.sources()}
+            c1, c2, c3 = st.columns([2, 2, 1])
+            view = c1.selectbox("File", list(VIEWS))
+            find = c2.text_input("Find a record", placeholder="name, email or ID")
+            n_rows = c3.number_input("Rows", 5, 500, 25, step=5)
+            src_file, kind = VIEWS[view]
+            file_map = mapping[mapping.source_file == src_file]
+            id_target = "source_ids" if kind == "people" else "event_id"
+            id_col = next((c for c, t in zip(file_map.source_column, file_map.target_field) if t == id_target), None)
 
-    def highlight(col):
-        if col.name.startswith("→") or "(left out)" in col.name:
-            return [""] * len(col)
-        src = before[col.name.split(" → ")[0]]
-        return ["background-color: rgba(250, 204, 21, 0.30)" if str(a).strip() != str(b).strip() and a not in ("(held back)", "")
-                else "" for a, b in zip(col, src)]
+            before = pd.read_csv(paths.files_dir() / src_file, dtype=str, keep_default_na=False)
+            row_key = (before[id_col].str.strip() if id_col else
+                       pd.Series([f"{src_file}#{i + 1}" for i in range(len(before))], index=before.index))
+            if find:
+                before = before[before.apply(lambda r: r.str.contains(find, case=False, regex=False).any(), axis=1)]
+            before = before.head(int(n_rows))
 
-    left, right = st.columns(2)
-    left.markdown(f"**Before:** {src_file} (as the customer sent it)")
-    left.dataframe(before, hide_index=True, **WIDE)
-    right.markdown("**After:** cleaned, in the same row and column order")
-    right.dataframe(after.style.apply(highlight), hide_index=True, **WIDE)
-    log_file = paths.out("matched") / "merge_log.csv"
-    if log_file.exists():
-        log = pd.read_csv(log_file, dtype=str, keep_default_na=False)
-        with st.expander(f"Merge log: what was kept when records were combined ({len(log)} decisions)"):
-            st.caption("When duplicate records disagree, one value is kept and the rest are set aside, never "
-                       "silently dropped. Emails that lose become the profile's **alternate emails**.")
-            st.dataframe(log, hide_index=True, **WIDE)
-    st.caption("`a → b` means source column *a* became field *b*. **→ profile_id** shows which unified "
-               "person the row ended up in (blank = not linked to anyone). *(held back)* = the row failed "
-               "a validity check, such as a future date or a negative amount, and wasn't loaded.")
+            profiles_all = pd.read_csv(paths.out("matched") / "profiles.csv", dtype=str, keep_default_na=False)
+            by_source = {s: p for p in profiles_all.to_dict("records") for s in p["source_ids"].split("|")}
+            by_profile = {p["profile_id"]: p for p in profiles_all.to_dict("records")}
+            events_all = pd.read_csv(paths.out("matched") / "events.csv", dtype=str, keep_default_na=False)
+            # each event's OWN cleaned values (email, phone, name), so a row is checked against itself,
+            # not against the merged profile's chosen email
+            staged_ev = pd.read_csv(paths.out("staged") / "events_staged.csv", dtype=str, keep_default_na=False)
+            staged_by_id = {e["event_id"]: e for e in staged_ev.to_dict("records")}
+            by_event = {e["event_id"]: {**staged_by_id.get(e["event_id"], {}), **e} for e in events_all.to_dict("records")}
+            held_ids = set(pd.read_csv(paths.out("staged") / "events_held_back.csv", dtype=str, keep_default_na=False)
+                           .get("event_id", pd.Series(dtype=str)))
+            targets = dict(zip(file_map.source_column, file_map.target_field))
 
-# ---------------------------------------------------------------------------
-# Scorecard (demo only)
-# ---------------------------------------------------------------------------
-with tab_score:
+            def cleaned(target, rec, prof):
+                """The output value for one source column, taken from the cleaned record or its profile."""
+                if target == "ignore":
+                    return "(left out)"
+                if target == "split:first_name,last_name":
+                    src = rec if rec and "first_name" in rec else prof
+                    return f"{src.get('first_name', '')} | {src.get('last_name', '')}" if src else ""
+                if rec and target in rec:
+                    return rec[target]
+                if prof and target in prof:
+                    return prof[target]
+                return ""
+
+            after_rows = []
+            for idx, r in before.iterrows():
+                rid = row_key[idx]
+                if kind == "people":
+                    rec = prof = by_source.get(rid)
+                    extra = {"→ profile_id": prof["profile_id"] if prof else "",
+                             "→ records merged": prof.get("merged_records", "") if prof else "",
+                             "→ alternate emails": prof.get("alternate_emails", "") if prof else ""}
+                elif rid in held_ids:
+                    after_rows.append({c: "(held back)" for c in before.columns} | {"→ profile_id": "", "→ how linked": "held back"})
+                    continue
+                else:
+                    rec = by_event.get(rid)
+                    prof = by_profile.get(rec["profile_id"]) if rec and rec["profile_id"] else None
+                    extra = {"→ profile_id": rec["profile_id"] if rec else "", "→ how linked": rec["link_method"] if rec else ""}
+                after_rows.append({c: cleaned(targets.get(c, "ignore"), rec, prof) for c in before.columns} | extra)
+
+            after = pd.DataFrame(after_rows, index=before.index)
+            pretty = lambda t: "first_name | last_name" if t == "split:first_name,last_name" else t
+            after.columns = [f"{c} → {pretty(targets.get(c, 'ignore'))}" if c in before.columns and targets.get(c) != "ignore"
+                             else (f"{c} (left out)" if c in before.columns else c) for c in after.columns]
+
+            def highlight(col):
+                if col.name.startswith("→") or "(left out)" in col.name:
+                    return [""] * len(col)
+                src = before[col.name.split(" → ")[0]]
+                return ["background-color: rgba(250, 204, 21, 0.30)" if str(a).strip() != str(b).strip() and a not in ("(held back)", "")
+                        else "" for a, b in zip(col, src)]
+
+            left, right = st.columns(2)
+            left.markdown(f"**Before:** {src_file} (as the customer sent it)")
+            left.dataframe(before, hide_index=True, **WIDE)
+            right.markdown("**After:** cleaned, in the same row and column order")
+            right.dataframe(after.style.apply(highlight), hide_index=True, **WIDE)
+            st.caption("`a → b` means source column *a* became field *b*. **→ profile_id** shows which unified "
+                       "person the row ended up in (blank = not linked to anyone). *(held back)* = the row failed "
+                       "a validity check, such as a future date or a negative amount, and wasn't loaded.")
+            log_file = paths.out("matched") / "merge_log.csv"
+            if log_file.exists():
+                log = pd.read_csv(log_file, dtype=str, keep_default_na=False)
+                with st.expander(f"Merge log: what was kept when records were combined ({len(log)} decisions)"):
+                    st.caption("When duplicate records disagree, one value is kept and the rest are set aside, never "
+                               "silently dropped. Emails that lose become the profile's **alternate emails**.")
+                    st.dataframe(log, hide_index=True, **WIDE)
+            st.markdown("**Something look wrong?** Change how a column is mapped in Review, or change the field "
+                        "itself in Target Schema, then run again.")
+            w1, w2, _ = st.columns([1.2, 1.2, 3])
+            if w1.button("Go to Review", key="s6_fix_review", **WIDE):
+                go(4)
+            if w2.button("Go to Target Schema", key="s6_fix_schema", **WIDE):
+                go(2)
+        with tab_ex:
+            prof = pd.read_csv(paths.out("matched") / "profiles.csv", dtype=str, keep_default_na=False)
+            ev = pd.read_csv(paths.out("matched") / "events.csv", dtype=str, keep_default_na=False)
+            st.markdown("#### The cleaned data")
+            c1, c2 = st.columns(2)
+            for col, (path, name, what), rows in ((c1, FILES[0], len(prof)), (c2, FILES[1], len(ev))):
+                with col.container(border=True):
+                    st.markdown(f"**{name}** · {rows:,} rows")
+                    st.caption(what)
+                    st.download_button(f"Download {name}", export_bytes(path, name), file_name=f"{slug}_{name}",
+                                       mime="text/csv", key=f"s7_{name}", **WIDE)
+            if RENAMES:
+                st.caption("Renamed fields in these files: " + ", ".join(f"{k} → {v}" for k, v in RENAMES.items()))
+            with st.expander("Preview profiles.csv (first 10 rows)"):
+                st.dataframe(prof.head(10).rename(columns=RENAMES), hide_index=True, **WIDE)
+            with st.expander("Preview events.csv (first 10 rows)"):
+                st.dataframe(ev.head(10).rename(columns=RENAMES), hide_index=True, **WIDE)
+
+            st.markdown("#### Supporting files")
+            for path, name, what in FILES[2:]:
+                x, y = st.columns([5, 1.3])
+                x.markdown(f"**{name}**  \n{what}")
+                y.download_button("Download", export_bytes(path, name), file_name=f"{slug}_{name}",
+                                  mime="text/markdown" if name.endswith(".md") else "text/csv",
+                                  key=f"s7_{name}", **WIDE)
+
+            st.markdown("#### What happens next")
+            st.markdown("- **One-time load:** import profiles.csv and events.csv into the destination system "
+                        "(CDP, CRM or data warehouse). They already match its target schema.\n"
+                        "- **Ongoing integration:** hand column_mapping.csv to the engineers building the API "
+                        "integration. It's a reviewed spec of which client field goes where.\n"
+                        "- **Share the report** with the client, so they know what was fixed, what was held back "
+                        "and why.")
+        st.divider()
+        if st.button("← Back to Review", key="s6_back"):
+            go(4)
+
+# ===========================================================================
+# Accuracy check (demo only)
+# ===========================================================================
+elif step == SCORE_STEP:
+    st.subheader("Accuracy check (demo only)")
     if paths.truth_dir() is None:
         st.info("This client's data was uploaded, so there's no answer key to score against. For real "
                 "data, the review queue and readiness score are how quality is judged.")
+    elif not RAN:
+        needs_run()
     else:
         st.caption("Sample datasets were generated with planted problems and a hidden answer key, so we can "
                    "measure how well the agent did. A real customer has no answer key.")
-        if st.button("Run scorecard"):
+        if st.button("Run the accuracy check", type="primary"):
             out = subprocess.run([sys.executable, "score.py"], cwd=ROOT, capture_output=True, text=True,
                                  env=os.environ.copy())
             st.code(out.stdout or out.stderr)
+    if st.button("← Back to Results"):
+        go(6)

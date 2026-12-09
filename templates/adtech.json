@@ -1,0 +1,70 @@
+{
+  "name": "Ad Tech / Advertiser audiences",
+  "order": 2,
+  "description": "An advertiser's CRM audience plus online conversions and in-store sales, linked by hashed email or phone.",
+  "core": {
+    "allowed": {
+      "event_type": [
+        "page_view",
+        "add_to_cart",
+        "lead",
+        "signup",
+        "purchase"
+      ]
+    }
+  },
+  "fields": [
+    {
+      "name": "loyalty_tier",
+      "table": "profiles",
+      "type": "text",
+      "description": "Gold / Silver / Bronze",
+      "aliases": [
+        "loyalty_tier",
+        "tier"
+      ]
+    },
+    {
+      "name": "device",
+      "table": "events",
+      "type": "text",
+      "description": "Device of the conversion",
+      "aliases": [
+        "device",
+        "device_type"
+      ]
+    },
+    {
+      "name": "store_id",
+      "table": "events",
+      "type": "text",
+      "description": "Store where an in-store sale happened",
+      "aliases": [
+        "store",
+        "store_id",
+        "location"
+      ]
+    }
+  ],
+  "modeled_on": [
+    {
+      "name": "IAB Tech Lab Data Clean Room standards (DCR Guidance and OPJA)",
+      "url": "https://iabtechlab.com/datacleanrooms",
+      "uses": "hashed email as a privacy-safe matching key; audiences plus conversion events"
+    }
+  ],
+  "signals": [
+    "hash",
+    "sha256",
+    "conversion",
+    "campaign",
+    "store_sale",
+    "loyalty",
+    "audience",
+    "attribut",
+    "impression",
+    "click",
+    "advertiser"
+  ],
+  "short": "Advertiser audiences and conversions."
+}

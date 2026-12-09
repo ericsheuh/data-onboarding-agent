@@ -1,0 +1,16 @@
+{
+  "name": "General",
+  "order": 0,
+  "description": "The universal core only: people and the things they do. Start here if no industry fits.",
+  "core": {},
+  "fields": [],
+  "modeled_on": [
+    {
+      "name": "Common CDP / CRM person-and-event model (e.g. Segment Spec)",
+      "url": "https://www.twilio.com/docs/segment/connections/spec",
+      "uses": "one table for who the customer is, one for what they do"
+    }
+  ],
+  "signals": [],
+  "short": "The universal core only, for any business."
+}

@@ -1,0 +1,75 @@
+{
+  "name": "Retail / eCommerce",
+  "order": 1,
+  "description": "Shoppers, orders and site activity, as a CDP or CRM would hold them.",
+  "core": {
+    "allowed": {
+      "event_type": [
+        "page_view",
+        "product_view",
+        "add_to_cart",
+        "purchase",
+        "email_open",
+        "support_ticket"
+      ]
+    },
+    "value_map": {
+      "event_type": {
+        "order_completed": "purchase",
+        "email_opened": "email_open",
+        "pageview": "page_view"
+      }
+    }
+  },
+  "fields": [
+    {
+      "name": "device",
+      "table": "events",
+      "type": "text",
+      "description": "Device used: desktop, mobile or tablet",
+      "aliases": [
+        "device",
+        "device_type"
+      ]
+    },
+    {
+      "name": "ticket_category",
+      "table": "events",
+      "type": "text",
+      "description": "Topic of a support ticket",
+      "aliases": [
+        "category",
+        "ticket_category",
+        "topic"
+      ]
+    }
+  ],
+  "modeled_on": [
+    {
+      "name": "Segment Spec: Identify",
+      "url": "https://www.twilio.com/docs/segment/connections/spec/identify",
+      "uses": "who the shopper is \u2192 profiles"
+    },
+    {
+      "name": "Segment Spec: Track",
+      "url": "https://www.twilio.com/docs/segment/connections/spec/track",
+      "uses": "what they did, with standard event names \u2192 events"
+    }
+  ],
+  "signals": [
+    "order",
+    "cart",
+    "product",
+    "sku",
+    "purchase",
+    "web_event",
+    "page",
+    "ticket",
+    "category",
+    "device",
+    "browser",
+    "shopper",
+    "basket"
+  ],
+  "short": "Shoppers, orders and website activity."
+}

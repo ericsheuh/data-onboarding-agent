@@ -23,7 +23,8 @@ from pathlib import Path
 import pandas as pd
 
 import review_store
-from schema import ALLOWED_TARGETS, EVENTS, PROFILES, SPECIAL_TARGETS
+from schema import (ALLOWED_TARGETS, CUSTOM_FIELDS, EVENTS, PROFILES, SPECIAL_TARGETS, clean_field_name,
+                    unused_fields)
 
 try:  # read the API key from a .env file if present
     from dotenv import load_dotenv
@@ -136,7 +137,7 @@ For every source column, return one object with:
   - suggested_custom_field: when target_field is "ignore" but the column could still be useful
     to the business (a category, a device type, a loyalty tier, a region), suggest adding it as
     a custom field for this client: {{"name": "snake_case_name", "table": "profiles" or "events",
-    "type": "text" | "number" | "true/false" | "date"}}. Use null for columns with no business
+    "type": "text" | "number" | "phone" | "true/false" | "date"}}. Use null for columns with no business
     value (internal timestamps, free-text notes) or that already map to a field.
 Fields marked "custom" were added for this client; map to them when they fit.
 Rules: use each target_field at most once per file (except "ignore"); never map a source ID
@@ -159,8 +160,12 @@ def call_claude(prompt: str) -> str:
 def parse_mapping(text: str) -> list:
     match = re.search(r"\[.*\]", text, re.DOTALL)  # tolerate stray text around the JSON
     mapping = json.loads(match.group(0))
+    unused = unused_fields()
     for m in mapping:  # guard against answers outside the allowed list
-        if m["target_field"] not in ALLOWED_TARGETS:
+        if m["target_field"] in unused:  # the client switched this core field off: leave it out
+            m["reason"] += f" [{m['target_field']} is marked 'not used' for this client, so it's left out]"
+            m["target_field"], m["confidence"] = "ignore", "high"
+        elif m["target_field"] not in ALLOWED_TARGETS:
             m["reason"] += f" [Invalid target '{m['target_field']}' replaced with ignore]"
             m["target_field"], m["confidence"] = "ignore", "low"
     return mapping
@@ -179,6 +184,25 @@ def value_type(col_profile):
     """A column's dominant value type: the most specific pattern matching 80%+ of its values."""
     shares = {k: int(v.rstrip("%")) for k, v in col_profile["patterns"].items()}
     return next((t for t in TYPE_PRIORITY if shares.get(t, 0) >= 80), None)
+
+
+def match_template_fields(mapping, role):
+    """A left-out column whose name matches an industry or custom field (e.g. 'store' -> store_id) is
+    offered for that field, at medium confidence so a person confirms it. Covers answers saved before
+    the field existed."""
+    table = "profiles" if role == "people" else "events"
+    names = {}
+    for f in CUSTOM_FIELDS:
+        if f["table"] == table:
+            for alias in [f["name"]] + f.get("aliases", []):
+                names[clean_field_name(alias)] = f["name"]
+    taken = {m["target_field"] for m in mapping}
+    for m in mapping:
+        hit = names.get(clean_field_name(m["source_column"]))
+        if m["target_field"] == "ignore" and hit and hit not in taken:
+            m["reason"] += f" [Its name matches the '{hit}' field in this client's schema, so it's offered for that field.]"
+            m["target_field"], m["confidence"], m["status"] = hit, "medium", "needs_review"
+            taken.add(hit)
 
 
 def apply_guardrail(profile, mapping):
@@ -267,6 +291,7 @@ def main():
             m["status"] = "accepted" if m["confidence"] == "high" else "needs_review"
             m["guardrail"] = ""
             m["value_issues"] = "; ".join(m.get("value_issues", []))
+        match_template_fields(mapping, role)
         guardrail_overrides += apply_guardrail(profile, mapping)
         guardrail_overrides += apply_must_review(mapping)
         for m in mapping:  # a person's decision always wins over the model and the guardrail

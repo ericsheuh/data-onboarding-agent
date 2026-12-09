@@ -117,7 +117,7 @@ Pipeline completed: field mapping -> value standardizing -> duplicate matching -
 support_ticket event); {len(held)} web events were held back for review, the rest were staged.
 Automatic fixes were applied where the rule is unambiguous (formats, codes, casing).
 All source times were assumed to be UTC.
-Client: {schema.active_client()}. Custom fields added for this client: {", ".join(f"{f['name']} ({f['table']}, {f['type']})" for f in schema.CUSTOM_FIELDS) or "none"}.
+Client: {schema.active_client()}. Custom fields added for this client: {", ".join(f"{f['name']} ({f['table']}, {f['type']})" for f in schema.CUSTOM_FIELDS if not f.get("shared")) or "none"}.
 
 DATA QUALITY ISSUES (one row per check; rows = affected records)
 {summary.to_csv(index=False)}

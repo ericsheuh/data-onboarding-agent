@@ -23,13 +23,18 @@ from datetime import datetime, timezone
 import pandas as pd
 
 import paths
-from schema import CUSTOM_FIELDS
+from schema import CUSTOM_FIELDS, allowed_values, load_core_settings, unused_fields
 
 OUT = paths.out("staged")
 NOW = datetime(2026, 12, 3, 23, 59, tzinfo=timezone.utc)  # "today" for the future-date check
 
 mapping = pd.read_csv(paths.out("mappings") / "proposed_mapping.csv", keep_default_na=False)
-CUSTOM = {f["name"]: f for f in CUSTOM_FIELDS}  # this client's custom fields
+CUSTOM = {f["name"]: f for f in CUSTOM_FIELDS}  # shared core fields + this client's custom fields
+ALLOWED = allowed_values()              # allowed values per fixed-list core field (client edits applied)
+CUSTOMIZED = set(load_core_settings()["allowed"])  # fields whose list this client changed
+UNUSED = unused_fields()                # core fields this client marked "not used"
+VALUE_MAP = {f: {k.lower(): v for k, v in m.items()}  # template / client translations, e.g. "e" -> "enrolled"
+             for f, m in load_core_settings()["value_map"].items()}
 
 # ---------------------------------------------------------------------------
 # Value translation tables (a person confirms the codes via the review queue)
@@ -82,6 +87,8 @@ CHECKS = {
     "revenue_negative": ("medium", "Negative purchase amount with no refund flag (event held back)"),
     "timestamp_future": ("medium", "Event timestamp is in the future (event held back)"),
     "event_type_code": ("low", "Event name translated to standard event type"),
+    "event_type_unlisted": ("low", "Event type not in this client's list of event types (kept as is)"),
+    "channel_unknown": ("medium", "Channel not in the allowed list (left blank)"),
     "name_format": ("low", "Name written 'Last, First' (split and reordered)"),
     "hash_invalid": ("medium", "Hashed email is not a valid SHA-256 value"),
     "sensitive_in_notes": ("high", "Free text contains personal data (date of birth, phone or health details)"),
@@ -208,11 +215,25 @@ def clean_zip(raw, file, sid, col):
 def clean_status(raw, file, sid, col):
     if raw.strip() == "":
         return None
-    v = STATUS_MAP.get(raw.strip().lower())
-    if v is None:
+    allowed = ALLOWED["lifecycle_status"]
+    key = raw.strip().lower()
+    v = key if key in allowed else (VALUE_MAP.get("lifecycle_status", {}).get(key) or STATUS_MAP.get(key))
+    if v not in allowed:
         log(file, sid, col, "status_unknown", raw)
-    elif raw != v:
+        return None
+    if raw != v:
         log(file, sid, col, "status_code", raw, f"translated to {v}")
+    return v
+
+
+def clean_channel(raw, file, sid, col):
+    v = raw.strip().lower()
+    if not v:
+        return None
+    v = VALUE_MAP.get("channel", {}).get(v, v)
+    if v not in ALLOWED["channel"]:
+        log(file, sid, col, "channel_unknown", raw, "left blank; not one of " + ", ".join(ALLOWED["channel"]))
+        return None
     return v
 
 
@@ -246,9 +267,16 @@ def clean_event_type(raw, file, sid, col):
     v = raw.strip()
     if v == "":
         return None
-    std = EVENT_SYNONYMS.get(v.lower()) or re.sub(r"[^a-z0-9]+", "_", v.lower()).strip("_")
+    std = (VALUE_MAP.get("event_type", {}).get(v.lower()) or EVENT_SYNONYMS.get(v.lower())
+           or re.sub(r"[^a-z0-9]+", "_", v.lower()).strip("_"))
+    allowed = ALLOWED["event_type"]
+    if std not in allowed:  # "addtocart" -> "add_to_cart" when that's an allowed value
+        squashed = {a.replace("_", ""): a for a in allowed}
+        std = squashed.get(std.replace("_", ""), std)
     if std != v:
         log(file, sid, col, "event_type_code", raw, f"translated to {std}")
+    if std not in allowed and "event_type" in CUSTOMIZED:
+        log(file, sid, col, "event_type_unlisted", raw, "kept as is; add it to the list if it's valid")
     return std
 
 
@@ -284,6 +312,12 @@ def clean_custom(raw, ftype):
     if ftype == "true/false":
         low = v.lower()
         return True if low in OPT_IN_YES else False if low in OPT_IN_NO else None
+    if ftype == "date":  # standardize to YYYY-MM-DD when the value is a recognizable date
+        for fmt in DATE_FORMATS:
+            try:
+                return datetime.strptime(v, fmt).strftime("%Y-%m-%d")
+            except ValueError:
+                continue
     return v
 
 
@@ -319,7 +353,7 @@ for src in paths.sources():
         ok = True
         for col, target in target_of.items():
             raw = r[col]
-            if target == "ignore":
+            if target == "ignore" or target in UNUSED:
                 continue
             if target == "email":
                 rec["email"] = clean_email(raw, F, sid, col, required=(role == "people"))
@@ -361,7 +395,9 @@ for src in paths.sources():
             elif target in ("person_ref", "source_ids", "event_id", "profile_id"):
                 rec["person_ref" if target == "person_ref" else ("source_ids" if role == "people" else "event_id")] = raw.strip() or None
             elif target == "channel":
-                rec["channel"] = raw.strip().lower() or None
+                rec["channel"] = clean_channel(raw, F, sid, col)
+            elif target in CUSTOM and CUSTOM[target]["type"] == "phone":
+                rec[target] = clean_phone(raw, F, sid, col)  # same rules as the core phone field (E.164)
             elif target in CUSTOM:
                 rec[target] = clean_custom(raw, CUSTOM[target]["type"])
         for col in free_text:
@@ -388,6 +424,7 @@ EVENT_COLS = ["event_id", "source_file", "source_system", "email", "email_sha256
 custom_profile = [f for f, d in CUSTOM.items() if d["table"] == "profiles"]
 custom_event = [f for f, d in CUSTOM.items() if d["table"] == "events"]
 
+# (fields marked "not used" stay as empty columns here; match.py leaves them out of the final output)
 p = pd.DataFrame(profiles).reindex(columns=PROFILE_COLS + custom_profile)
 p.to_csv(OUT / "profiles_staged.csv", index=False)
 pd.DataFrame(events).reindex(columns=EVENT_COLS + custom_event).to_csv(OUT / "events_staged.csv", index=False)

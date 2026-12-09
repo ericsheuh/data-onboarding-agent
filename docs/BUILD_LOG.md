@@ -241,22 +241,256 @@ Tested end to end with test-only stand-in answers built from each answer key: ma
 issue detection and linking all score correctly, with no false merges. The new samples'
 saved AI answers come from their first real Live run.
 
+## 2026-12-07 · App reorganized into a 6-step workflow
+- Replaced the six tabs with a numbered step bar that follows the onboarding order: 1 Add data, 2 Target schema, 3 Run agent, 4 Review, 5 Check results, 6 Readiness report. Each step shows ✓ when done and has Back / Next buttons.
+- "Run" moved from the sidebar into Step 3, with a short summary of what the run found.
+- Target schema now comes before the run, and works before any run (custom fields can be filled from any source column).
+- Applying review decisions is part of leaving Step 4 ("Apply and continue"), so it can't be forgotten.
+- Loading a sample now creates the client and goes to Step 2 instead of running right away.
+- Readiness score sits in the header; the full breakdown and report are in Step 6.
+- Scorecard renamed "Accuracy check (demo)" and moved to the sidebar. The sidebar keeps only the client picker, AI mode, accuracy check and reset.
+- A "Next up" pointer appears when you're on a different step from the one waiting for you.
 
----
+## 2026-12-07 · Clearer actions on every step
+- Every step opens with a "What to do here" box: Required / Optional / Done, one or two lines of instructions, and that step's one main button.
+- One main (blue) button per screen; everything else is quiet. Review cards' Yes buttons are no longer competing main buttons.
+- Step bar restyled as progress: green ✓ = done, blue outline = current step, faded = ahead. The "Next up" banner was removed.
+- Step 1 split into Option A (use a sample, creates a new client) and Option B (upload your own files).
+- Review shows "X of Y decided" with a progress bar, and the Apply button sits at both the top and the bottom.
+- The readiness score in the header says "Not ready yet: N decision(s) open" until Review is finished.
 
-## Real runs on the three new industries, and what changed
+## 2026-12-07 · Left column merged into the steps
+- Removed the sidebar. The title and description are now the page header.
+- Step 1 now holds the client choice: "Work on an existing client" (pick from a list, see and add files) or "Start a new client", then "Use a sample dataset" or "Upload my own files". Duplicate client names are blocked.
+- The AI setting moved to Step 3 in plain words: "Demo replay (free)" or "Call Claude live". Without an API key it just says the app is in demo replay mode. The passcode still guards live runs on the hosted link.
+- "Reset review decisions" moved to the bottom of Step 4 under "Advanced", and now needs a confirmation tick.
+- "Accuracy check (demo)" moved to the bottom of Step 6 (sample clients only).
 
-- **Results:** no false merges, no confident mistakes, and no event linked to the wrong person
-  in any industry. Planted problems were caught across the board.
-- **Must-review guardrail:** Claude mapped person IDs, hashed emails and consent columns
-  correctly but with high confidence, so none reached a person. Those are the costliest
-  mistakes, so any column mapped to `person_ref`, `email_sha256`, `alternate_emails` or
-  `marketing_opt_in` now always goes to review.
-- **The answer key was wrong, not the agent:** health tech's key said `copay` maps to revenue.
-  Claude left it out ("copays are not purchases"), and the reviewer kept it as a custom
-  field, `copay_amount`. The schema defines revenue as purchases only, so the key was fixed.
-- **Stricter scorer:** a custom field now counts as correct only where no core field was
-  expected; before, any custom-field mapping counted as correct.
-- **Safe client names:** a suggested name with "/" ("Retail / CDP demo") created nested
-  folders and duplicate "Retail" clients. Names are now cleaned, and the original default
-  client was renamed "Retail demo".
+## 2026-12-07 · Workflow steps moved to the left navigation
+- The six steps now sit in a left-hand navigation bar, in order: 1. Add Data, 2. Target Schema, 3. Run Agent, 4. Review, 5. Check Results, 6. Readiness Report. Same progress styling (green ✓ done, blue outline current, faded ahead), with the active client shown above the list.
+
+## 2026-12-07 · Step 1 wording, client names and file list
+- Step 1 header: "Select an Existing Client or Create a New One". The choice now reads "Existing Client" / "New Client".
+- Clients renamed: Retail client, Ad Tech client, Ed Tech client, Health Tech client (folders renamed on the Mac; decisions, files and custom fields kept). The default client is now "Retail client", and new clients made from a sample get these names by default.
+- A client's files are now in a collapsed "Files for <client> (N)" section, each with Download and Remove.
+
+## 2026-12-07 · New Client = name + upload only
+- Removed the "Use a sample dataset" option from New Client. A new client is now created by entering a "New Client Name" and uploading CSV files, then clicking "Create Client and Upload Files".
+
+## 2026-12-07 · Step 1 required fields and labels
+- New Client: "New Client Name *" and "Upload Files (.csv) *" are required. Clicking "Create Client and Upload Files" with either missing shows a message under that field (also blocks duplicate names).
+- Upload label renamed from "CSV files" to "Upload Files (.csv)" (both New Client and Existing Client).
+- Header: "Step 1 · Select an Existing Client or Create a New Client". Choice label: "Choose a Client".
+
+## 2026-12-07 · Step 3 text and AI explanation
+- Step 3 subtext is now just the four stages (Map, Clean, Match and link, Write a report).
+- "How should the agent use AI?" now explains both options side by side: Demo replay (free, same results every time, best for demos, only for files run live before) and Call Claude live (a few cents, fresh decisions, best for new or changed files, needs an API key / passcode).
+
+## 2026-12-07 · Demo Replay is the default
+- "Demo Replay (free)" is now selected by default in Step 3, even when an API key is set up. Choose "Call Claude live" to spend credits.
+
+## 2026-12-07 · Create a new field from a Review card
+- Every Review card's "No, choose a different field" now offers "An existing field" or "A new field I name" (name prefilled with Claude's suggestion, plus table and type). "Create field and map" adds it to the client's target schema and records the decision; it lands in the data on Apply.
+- Guardrails: a look-alike check warns when the name resembles an existing field (e.g. zip → postal_code, dob → birth_date) and needs a tick to go ahead; columns flagged with personal data can't become custom fields; "Yes, approve" and existing fields stay the first choices.
+- schema.py: added CORE_ALIASES and similar_fields().
+
+## 2026-12-07 · Clearer Review questions (From → To)
+- Each column card now asks "Should this column be mapped to this target schema field?" (or "...left out of the target schema?") and shows two boxes: FROM · the client's file (source column, file name, example values) → TO · the target schema (field name, what it means, core / custom / linking field).
+- Buttons now say "✓ Yes, map it" or "✓ Yes, leave it out". Long example values (like hashed emails) are shortened.
+
+## 2026-12-07 · Duplicate cards match the column cards
+- "Possible duplicates" cards now use the same layout as column cards: one clear question ("Should these two records be merged into one person?"), two side-by-side boxes (RECORD 1 / RECORD 2 with source file and ID), each field marked ✓ same / ✗ different / — blank, plus a one-line summary.
+- Buttons: "✓ Yes, merge them" / "✗ No, keep them separate"; column cards use "✓ Yes, map it" / "✗ No, choose a different field". Decided cards read "Your decision: …" in the same style.
+- Fixed: the "X of Y decided" line at the bottom of Review could show the wrong count.
+
+## 2026-12-07 · Step 7 · Export
+- New final step, "7. Export": "Download everything (.zip)" (profiles, events, held-back rows, merge log, column mapping, readiness report and a README), plus separate downloads for profiles.csv and events.csv with row counts and previews, and each supporting file.
+- "What happens next": one-time load into the destination system, column_mapping.csv as the spec for an ongoing API integration, and sharing the report with the client.
+- If review decisions are still open, a "Heads up" note says the files don't include them yet (download still allowed). Step 6 now leads to Export.
+
+## 2026-12-07 · AI choice as clickable cards
+- In Step 3, the two explanation boxes are now the options: click anywhere on a card to select it (blue outline and "✅ Selected"). The separate radio buttons were removed. Demo Replay stays the default.
+- Without an API key, the Call Claude live card says "Not available here (no API key)" and clicking it shows a short note instead of switching. The passcode box still appears under the cards when live is chosen on the hosted link.
+
+## 2026-12-07 · Cleaner left navigation
+- Removed the checkmarks and green "done" fill: the rules behind them were inconsistent (data present vs. visited vs. review finished).
+- The navigation is now a plain numbered list. The current step is outlined in blue. Status shows only where a step needs you: "start here" (no files), "ready to run" (files but no run), "🟠 N open" / "🟠 N to apply" on Review. Before the agent runs, steps 4–7 are faded with a one-line note.
+
+## 2026-12-07 · Core fields editor (Step 2)
+- Core fields are now split into 🔒 Locked (11 fields matching, event linking, consent and traceability depend on: profile_id, email, alternate_emails, phone, first_name, last_name, birth_date, source_ids, marketing_opt_in, event_id, event_timestamp) and ✏️ Editable (city, state, postal_code, lifecycle_status, created_at, event_type, revenue, channel).
+- "Edit a core field for this client": change what a field means (Claude reads it when mapping), change allowed values for lifecycle_status, event_type and channel, or mark a field "Not used for this client". Saved per client in clients/<client>/schema.json ("core"). "Reset to default" undoes it.
+- "Add a core field for all clients": shared fields stored in core_fields.json, added to every client (with the look-alike check).
+- Pipeline: values a client allows are kept as is (e.g. a "former" status); event types are matched to the list ignoring underscores (addtocart → add_to_cart); channel is checked against its list; fields marked not used are left out of mapping and output. With default settings, outputs are byte-for-byte identical to before (checked on Retail, Ad Tech and Health Tech).
+- "Apply schema changes" button re-applies the data after edits.
+
+## 2026-12-07 · Industry templates
+- New templates/ folder with five target-schema templates: General, Retail / eCommerce, Ad Tech / Advertiser audiences, Ed Tech / K-12 (modeled on OneRoster / Ed-Fi), Health Tech / Clinics (modeled on HL7 FHIR). Each sets industry fields, allowed values, translation tables (e.g. "E" → enrolled) and fields not used (revenue for Ed Tech and Health).
+- Three layers: universal core (locked) → industry template → client custom fields. A client's own field for the same column wins over a template field, so nothing is duplicated.
+- Step 1 New Client: "Industry Template *" is required. Step 2: a template panel shows what the template sets, with "Switch template" and "Reset to template"; template fields are tagged 🏷️; the core table marks values "set by template". Header shows the client's template.
+- Mapper: a left-out column whose name matches a template or custom field (e.g. store → store_id, copay → copay_amount) is offered for that field at medium confidence, so a person confirms it.
+- Checked on all four samples: accuracy scores the same or better (Health mapping 23/24 → 24/24). Ed Tech statuses now enrolled / withdrawn / applicant and event names standardized (Logged In → login, QuizCompleted → quiz_completed); Ad Tech's two add-to-cart spellings merged.
+
+## 2026-12-07 · One core fields table
+- Merged "See all core fields" and "Edit a core field" into one table. Status is the first column: 🔒 locked or ✏️ editable (➕ for fields added for all clients).
+- Clicking ✏️ opens an editor under that row: rename the field (used in exported files; the app keeps the standard name internally), change what it means, change allowed values (status, event type, channel), or hide it for this client. Save / Cancel / Reset field (back to the template's setting). Hidden fields are struck through; renamed fields show "core: <name>".
+- Export applies renames to profiles.csv, events.csv and column_mapping.csv, and the previews. Names already used by another field are blocked.
+
+## 2026-12-09 · Template fields shown in the schema table
+- The Step 2 table is now "Target schema for <client> (N fields)", in three groups: Core fields (🔒 / ✏️), <Template> template fields (🏷️), and Custom fields for this client (✨), each with how many rows are filled. Switching templates now visibly changes the industry group.
+- The old card list moved into a collapsed "Remove or check a field" section under "Manage template and custom fields".
+
+## 2026-12-09 · "Modeled on" references for each template
+- Each template now lists what it's modeled on, with links and what it borrows: General (common CDP/CRM person-and-event model, e.g. Segment Spec), Retail (Segment Spec Identify and Track), Ad Tech (IAB Tech Lab Data Clean Room standards: DCR Guidance and OPJA), Ed Tech (1EdTech OneRoster, Ed-Fi Data Standard), Health Tech (HL7 FHIR R4 Patient, Appointment and Encounter).
+- Shown in the Step 2 template panel (with a note that templates are simplified, not the full standard) and under the template picker in Step 1 New Client.
+
+## 2026-12-09 · Phone field type
+- New field type "phone" for custom and shared fields (Step 2 forms and Review cards). Values are cleaned with the same rules as the core phone field: formatted as E.164 (+12125551234), invalid numbers left blank and logged. Tested on Ed Tech's Guardian_Phone (312 numbers in mixed formats standardized).
+- Choosing "number" for a phone strips the formatting and treats it as a quantity, which is why it looked wrong. The Type dropdown now explains each format.
+- Also fixed: custom "date" fields are now standardized to YYYY-MM-DD (they were kept as typed).
+
+## 2026-12-09 · Rename locked core fields
+- Locked fields now show 🔒✏️: clicking opens a rename-only editor ("Field name in exported files", Save / Cancel / Reset name). Meaning, values and hide stay locked.
+- Safe because a rename only changes the exported column header (e.g. email → email_address, profile_id → customer_id); the agent keeps the standard name for matching, linking and consent. Names already in use are blocked. Checked in the Step 7 zip.
+
+## 2026-12-09 · Recommended template on the Target Schema page
+- The template dropdown is replaced by cards. First, "⭐ Recommended for this data", picked from the client's file and column names (each template has "signals", e.g. student/grade/enroll for Ed Tech, patient/MRN/copay for Health), with the reason ("the files and columns include sis_students.csv, Grade_Lvl…"), what it's modeled on and what it sets. Then "Other templates", each with its description, sources and what it sets.
+- Each card has "Use this template"; the template in use shows "✅ In use" and "Reset to template". If the client uses a different template from the recommended one, the recommended card says so.
+- Falls back to General when the data doesn't clearly match an industry. Recommendations checked on all four samples (all correct).
+- Checked all scripts compile on Python 3.9 (the Mac's version).
+
+## 2026-12-09 · Template cards aligned
+- "Other templates" cards now sit in rows of two with equal heights, and each "Use this template" button is pinned to the bottom of its card.
+
+## 2026-12-09 · Simpler layout and honest results
+- Every step now has the same shape: header, "What to do" and "What happens" lines, one main (blue) button, and a "More options" switch that reveals the extra tools. The "What to do here" boxes and repeated text are gone; a quiet "← Back" link sits at the bottom.
+  - Step 1: choose a client (or create one); files, uploads and Start over under More options. New clients get the recommended template automatically.
+  - Step 2: the recommended template + Continue; other templates and the full field table under More options.
+  - Step 3: Run (or Continue + Run again) and the results summary; the AI choice under More options.
+  - Step 4: progress bar and Apply at the top; only open questions shown; decided items and "start the review over" under More options.
+  - Step 5: pick a file and compare; search, row count and merge log under More options.
+  - Step 6: score, label and report; score breakdown and accuracy check under More options.
+  - Step 7: Download everything (.zip) and what's next; single files and previews under More options.
+- Results are labelled "🕘 Results from the last run: <time> · Demo Replay / Claude live" (saved in out/staged/last_run.json).
+- Out-of-date warning: if files change after a run → "Run the agent again"; if the schema or template changes → "Update results" (re-applies without new AI calls).
+- Step 1 › More options › Start over: clears a client's results (keeps its files and the AI's saved answers; optional tick to clear Review decisions).
+- No more auto-run on first visit: the hosted link starts at the workflow and visitors click Run themselves (Demo Replay, free).
+- Smaller page title. Tested every step for all four clients, plus run → review → apply, the out-of-date warning and Start over. Compiles on Python 3.9.
+
+## 2026-12-09 · Simpler layout reverted
+- Reverted app.py to the previous version (aligned template cards, "What to do here" boxes, full Step 2 page). The "simpler layout and honest results" changes above are no longer in the app.
+
+## 2026-12-09 · Review fixes #1–4 (layout unchanged)
+1. All four sample clients always exist: on launch, any missing sample client (Retail, Ad Tech, Ed Tech, Health Tech) is created from its dataset with its template. Existing clients are never touched. The hosted link now shows all four industries.
+2. Earlier results are honest: "🕘 Results from the last run: <time> · Demo Replay / Claude live" on Steps 3–7; an out-of-date warning when files change (→ Run again) or the schema/template changes (→ Update results, which replaces the old "Apply schema changes" note and survives a refresh); Step 1 › "🔄 Start over with this client" clears results (keeps files, settings and the AI's saved answers; optional tick to clear Review decisions). No more auto-run on first visit.
+3. Readiness can't overstate: the score only appears after a run, and any open review decision makes the label "Not ready - N review decision(s) open".
+4. Step 3: the Run / Continue box and the run summary now come before the AI choice cards, so the main action is visible without scrolling.
+
+## 2026-12-09 · Reset all past runs
+- Step 1 now has a "🔄 Reset all past runs" button next to the heading. After a confirmation ("Yes, reset everything" / Cancel) it clears the results, scores and Review decisions for every client, so the app starts from scratch. Clients, their files, their schema settings and the AI's saved answers (for Demo Replay) stay.
+- Replaces the per-client "Start over" section.
+
+## 2026-12-09 · Removed the "Done" boxes
+- Steps 1, 3, 4, 6 and 7 no longer show a "✅ Done · What to do here" box once a step is complete. Only the next action shows (e.g. "Continue to Target schema →"). Step 1 hides Continue while you are creating a new client.
+
+## 2026-12-09 · Removed "In use" label
+- The template card the client uses no longer shows "✅ In use"; it shows only its Reset to template button.
+
+## 2026-12-09 · Button renamed
+- "Reset to template" is now "Reset Template".
+
+## 2026-12-09 · Other templates as collapsed lines
+- "Other templates" are now one collapsed line each (expanders, closed by default). Opening one shows its description, sources, what it sets and its button. The card grid and its alignment CSS were removed.
+
+## 2026-12-09 · One client dropdown in Step 1
+- Removed the Existing Client / New Client radio buttons. The Client dropdown lists every client plus "➕ Add a new client"; choosing it opens "New client details" (name, industry template, files) underneath.
+- Continue to Target schema now sits right under the dropdown (hidden while adding a new client). Picking another client keeps you on Step 1; a newly created client is selected in the dropdown automatically.
+
+## 2026-12-09 · Removed the client line under the title
+- Dropped "Client: <name> · <template> template · sample data (<key>)" from the header on every page. The client is shown in the left navigation and the template in Step 2.
+
+## 2026-12-09 · Remove files for every client
+- "🗑 Remove" now shows next to every file in Step 1 › Files for <client>, including the older Retail client that reads the built-in sample directly. The first remove (or upload) gives that client its own copy of the files (paths.own_files), so the built-in sample is never changed.
+
+## 2026-12-09 · No emoji; client names end in "demo"
+- Removed emoji and symbols from every button, section label and dropdown option (Reset all past runs, Remove, Run the agent, Yes, map it / No, choose a different field, Download everything (.zip), Accuracy check (demo), Add a new client, etc.), and from headings and status text. The field table's icon buttons are now "Rename" (locked fields) and "Edit"; template and custom rows say "Template" / "Custom". Kept only the ✓ / ✗ same/different marks in the duplicate comparison and the browser-tab icon.
+- Widened the field table's first column so "Rename" fits.
+- Sample clients renamed: Retail client demo, Ad Tech client demo, Ed Tech client demo, Health Tech client demo (code defaults and the Mac's client folders; files, settings and decisions kept).
+
+## 2026-12-09 · Pencil icons in the field table
+- The Rename / Edit buttons in the core fields table are now a plain pencil icon (Streamlit Material icon, not an emoji). Locked fields open the rename-only editor; editable fields open the full editor. Hover text says which.
+
+## 2026-12-09 · Blue only on the selected template
+- The recommended template card is outlined in blue only when the client uses it. If the client uses another template, that template's line under Other templates gets the blue outline instead, and the recommended card stays plain.
+
+## 2026-12-09 · Template mini cards
+- The industry template section is now five small cards in one row (General, Retail, Ad Tech, Ed Tech, Health Tech), each with a one-line description (new "short" field in each template file). The recommended one is marked "Recommended"; the template in use has the blue outline.
+- Clicking a card opens a detail panel underneath: full name, description, why it's recommended (or which template is), what it sets, what it's modeled on, and the "Use this template" / "Reset Template" button. The panel opens on the template in use by default.
+- Replaces the large recommended card and the "Other templates" lines. All cards are the same height.
+
+## 2026-12-09 · Recommended by default, Selected marker, clearer buttons
+- Starting from scratch uses the recommended template: "Reset all past runs" now also puts each client back on the template recommended for its data (fields the client added are kept), and new clients get the recommended template automatically (the New client form no longer asks for one; change it in Step 2).
+- The card in use shows a checkmark icon and "Selected" (Material icon, not an emoji) plus the blue outline.
+- "Use this template" is a solid blue button; "Reset Template" is a red-outlined button. Cards are a uniform height.
+
+## 2026-12-09 · Template card indicators repositioned
+- "Recommended" now sits at the top right of its card, on the same line as the template name. "Selected" (checkmark icon) sits at the bottom right of the card in use. Cards are a uniform, shorter height.
+
+## 2026-12-09 · Step 2 blurb removed, new template subtext, blue buttons everywhere
+- Removed the "Optional · What to do here" box on Step 2; only the "Continue to Run agent →" button remains.
+- Industry template subtext: "Choose the industry template that best turns this client's data into your industry's standard, validated format. You can still rename fields and add custom fields if you need to."
+- Main (primary) buttons are forced blue in the app's own styling, so they stay blue in dark mode or any Streamlit theme setting (they showed red on the Mac).
+
+## 2026-12-09 - Template cards select on click
+- Removed the "Use this template" button. Clicking a template card now selects it for the client (blue outline + "Selected").
+- The details panel always shows the selected template. "Reset Template" stays at its top right.
+
+## 2026-12-09 - Reset Template moved to the schema header
+- Reset Template now sits on the right of the "Target schema for <client>" header, not in the template details panel.
+- It's grayed out until something has changed for this client (core field edits, renames, or template fields). New schema.template_modified() checks this.
+- Custom fields don't count as changes, because Reset keeps them.
+
+## 2026-12-09 - Industry template subtext
+- New subtext: "Choose the template that matches the client's industry. The agent will map their data into that industry's standard fields and validation rules. If needed, you can add new fields or customize existing ones below."
+
+## 2026-12-09 - Run Agent merged into Target Schema (7 steps -> 6)
+- Removed the Run Agent page. Target Schema is now "Check the target schema, then run the agent", with a "Run agent →" button and a Demo Replay / Claude live toggle at the top.
+- After a run: "Continue to Review (N) →" plus "Run agent again".
+- While it runs, the four steps tick off one at a time (pending, running, done).
+- After a run, Review opens with a one-line summary (columns mapped, people merged, events linked, rows held back, decisions open). It stays until you leave Review.
+- The sidebar shows 6 steps: Add Data, Target Schema, Review, Check Results, Readiness Report, Export. Internal step ids are unchanged; displayed numbers follow the list.
+- The stale-files warning now has a "Run agent again" button that runs right there.
+
+## 2026-12-09 - AI choice as radio buttons
+- The Demo Replay / Claude live toggle is now horizontal radio buttons labeled "How the agent uses AI". Demo Replay is the default.
+- Hovering the ? icon shows a short description of both options.
+
+## 2026-12-09 - New header subtext
+- Subtext under the title: "Turns a new client's messy data exports into clean, standardized, load-ready data, and flags only the decisions that need your review."
+- "Demo data is synthetic." moved to the bottom of the sidebar.
+
+## 2026-12-09 - Compact Review rows
+- Column decisions are now one compact row each: `source column` → `target field`, file name and reason in small text, and a "Yes, map it" / "Yes, leave out" button.
+- Everything else (sample values, field meaning, why it's flagged, Claude's reasoning, Keep as custom field, choose a different field) sits in a closed "Details" expander on the row.
+- Duplicate pairs use the same layout: "Name and Name: same person?", the matching / different fields in small text, "Yes, merge" / "No", and the side-by-side records in Details.
+- Decided rows show "you chose: ..." with Undo.
+
+## 2026-12-09 - Field dropdown names + blue controls
+- The "Map it to" dropdown in Review now shows the field name first, then its meaning (e.g. "lifecycle_status · customer status (lead / active / churned)"). "ignore" shows as "Leave it out (not loaded)".
+- Radio buttons, checkboxes, toggles and progress bars are forced blue (#2563eb), whatever the local Streamlit theme says. Selectors cover both newer (stRadioOption) and older (baseweb) markup.
+
+## 2026-12-09 - One Results step (6 steps -> 4)
+- Check Results, Readiness Report and Export are now one step, "Step 4 · Results", with three tabs: Readiness report, Before and after, Export files.
+- Top of Results: if decisions are open, a "Not ready yet" box with "Go to Review →" and a secondary "Download everything (.zip)". When all are done, "Download everything (.zip)" is the main button.
+- The Before and after tab ends with "Something look wrong?" and buttons to Review and Target Schema.
+- Review's "Continue", "Apply" and "Skip for now" now go to Results. Old step ids 5 and 7 redirect to Results.
+- Sidebar: Add Data, Target Schema, Review, Results.
+
+## 2026-12-09 - UI review fixes
+- Header: added "How the demo works: pick a demo client, check the schema and run the agent, answer what it flags, then download the results. About 2 minutes."
+- Target Schema: core fields are in a closed "Core fields (N)" section. It opens when you're editing a core field or the client has changes. Template and custom fields stay visible.
+- Removed the "Required · What to do here" boxes from Review and Results. Plain text plus buttons instead.
+- One wording for open work everywhere (sidebar, header, Results): "N open, M to apply". The readiness label no longer carries a count ("Not ready - review decisions still open").
+- Results: the score is no longer repeated inside the Readiness report tab.
+- Add Data: removed the duplicate bottom "Next: Target schema" button.
+- Review: column rows have a visible "No" button that opens the choose-a-different-field options under the row. Details now only holds information.
+- README rewritten for the 4-step flow, the industry templates, Demo Replay and the readiness score.

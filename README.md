@@ -1,10 +1,10 @@
 # Data Onboarding Agent
 
-**Turns a new customer's messy data exports into clean, matched, load-ready data, and tells you exactly what still needs a human.**
+**Turns a new client's messy data exports into clean, standardized, load-ready data, and flags only the decisions that need your review.**
 
 Built with Python and Claude as a portfolio project. All customer data is synthetic.
 
-🔗 **Live demo:** _link coming soon_
+**Live demo:** _link coming soon_
 
 ---
 
@@ -45,20 +45,7 @@ Everything is driven by the mapping, not by file names, so the same pipeline wor
 
 Each sample has planted problems and a hidden answer key, so the Scorecard measures the agent instead of eyeballing it. You can also **upload your own CSVs** for any client and tell the app which files hold people and which hold events.
 
-## Results across four industries (real API runs)
-
-| | Retail | Ed tech | Ad tech | Health tech |
-| --- | --- | --- | --- | --- |
-| Column mapping accuracy | 26/26 | 22/23 (the miss went to review) | 21/21 | 23/24 (copay: kept as a custom field on review) |
-| Confident mistakes | 0 | 0 | 0 | 0 |
-| Planted problem types caught | 13/13 | 9/9 | 12/12 | 10/10 |
-| False merges | 0 | 0 | 0 | 0 |
-| People resolved exactly | 500/500 after review | 304/304 | 419/420 (1 pair awaiting review) | 366/366 |
-| Events linked to the right person | 92.1%, none wrong | 100% | 91.0%, none wrong | 100% |
-
-Ad tech's unlinked conversions are a real finding: customers with no email in the CRM, and conversions the advertiser hashed without normalizing the email first.
-
-## Results: retail sample in detail (real API run)
+## Results: retail sample (real API run)
 
 | Measure | Result |
 | --- | --- |
@@ -76,7 +63,6 @@ Scores come from a hidden answer key: the synthetic data was generated with 20 p
 
 ## Design decisions
 
-- **Some fields always get a person's sign-off.** Columns mapped to a linking key (person ID, hashed email, alternate emails) or to consent go to review whatever the model's confidence, because a mistake there puts one person's activity on another or misstates consent. On the real runs, Claude was confident (and right) on these; the rule exists for the day it's confidently wrong. In ed tech it caught a guardian's email mapped as a student's alternate email, which would have mixed up siblings.
 - **The model's confidence isn't the only safety check.** On the first real run, Claude mapped two competing date columns correctly but marked both "high confidence," so neither went to review. A rule-based guardrail now forces review whenever two columns compete for the same field.
 - **AI summaries are grounded in actual results.** The first report ran before duplicate matching and recommended "merge on email," which would have merged households sharing one address. The report now runs last and is given what matching actually did.
 - **A false merge is worse than a missed one.** Only high-confidence merges happen automatically. Run-to-run, the model's confidence varied on the same pairs, so medium-confidence merges always wait for a person.
@@ -84,13 +70,19 @@ Scores come from a hidden answer key: the synthetic data was generated with 20 p
 - **Nothing is silently dropped.** When merged records disagree, the primary email is the one the person actually uses; the others are kept as `alternate_emails`, and a merge log records every choice.
 - **Core schema, custom fields.** Every client shares a fixed core schema (matching and consent depend on it), and each client can add custom fields, like a ticket category or device type. Columns containing personal data can't be added.
 
-## The app
+## The app: four steps
 
-- **Review queue:** each judgment call is a yes/no question with sample values, why it was flagged, and Claude's reasoning. Duplicates get a side-by-side ✓/✗ comparison. Every decision can be undone.
-- **Target schema:** per-client custom fields, added from left-out columns in one click. Sample datasets start with their industry's custom fields (e.g. grade level, loyalty tier, insurance plan).
-- **Data sources:** load a sample dataset into a new client, or upload a client's own CSV files.
-- **Before / after:** the customer's file next to the cleaned output, row for row and column for column, with changed values highlighted.
-- **Readiness report** and a **scorecard** against the answer key.
+1. **Add Data:** pick one of the four demo clients, or create a new client and upload its CSV files.
+2. **Target Schema, then run the agent:** choose an industry template (General, Retail, Ad Tech, Ed Tech, Health Tech; the app recommends one from the file and column names), adjust fields if needed (rename, describe, hide, or add custom fields), then click **Run agent**. Each stage ticks off as it runs. Choose **Demo Replay** (free, replays Claude's saved answers) or **Claude live**.
+3. **Review:** one compact row per judgment call. Yes accepts Claude's suggestion, No lets you pick a different field or create one, and Details shows sample values, why it was flagged and Claude's reasoning. Duplicates get the same treatment with a side-by-side comparison. Every decision can be undone, and decisions are reused on every run.
+4. **Results:** three tabs.
+   - **Readiness report:** the score with its breakdown, plus the report Claude writes.
+   - **Before and after:** the client's file next to the cleaned output, row for row, with changed values highlighted and the merge log.
+   - **Export files:** download profiles.csv, events.csv and the supporting files, or everything as one zip.
+
+**Readiness score (0-100):** weighted share of columns confirmed (15), profiles with a usable email (25), profiles with known consent (15), valid events (15), events linked to a person (25) and duplicate pairs decided (5). It reads "Not ready" while any review decision is open. The weights reflect go-live impact and are a design choice, not an industry standard.
+
+A demo-only **accuracy check** scores the agent against each sample's hidden answer key.
 
 ## Run it locally
 
@@ -100,7 +92,7 @@ bash setup.sh          # one-time: creates a virtual environment and installs de
 bash run_app.sh        # opens the app at http://localhost:8501
 ```
 
-Without an API key, the app runs in **Saved** mode, replaying the AI's last real answers. `bash run_all.sh` runs the whole pipeline in the terminal with scores.
+Without an API key, the app runs in **Demo Replay** mode, replaying Claude's answers from the last real run. `bash run_all.sh` runs the whole pipeline in the terminal with scores.
 
 ## Project structure
 
