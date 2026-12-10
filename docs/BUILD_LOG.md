@@ -561,3 +561,36 @@ The accuracy check grades each source column against the sample's answer key, so
 - "Reset All Past Runs" now deletes clients you created that were never run: no last run and no saved Claude answers. Demo clients, and clients that have had a live run, are kept (results and decisions cleared as before).
 - If the active client is removed, the app switches to Retail client demo.
 - The confirmation text says so. Tested: create Test Co → upload → remove file → reset leaves only the four demo clients; a client with saved answers survives.
+
+## 2026-12-10 - Classic portal theme (early-2000s look)
+- New theme_classic.css, loaded by app.py right after its global styles:
+  - teal desktop, the main area as a gray beveled window, the page title as a navy gradient title bar with _ □ ×;
+  - gray raised buttons that look pressed when clicked; primary actions in navy;
+  - white beveled panels for cards and review rows, sunken white input fields, raised tabs;
+  - yellow tooltip-style messages, segmented navy progress bars, Tahoma/Verdana fonts.
+- The sidebar's "Workflow" heading is a title bar, and the current step shows as a pressed button.
+- .streamlit/config.toml: base light, navy primary, gray backgrounds, black text. Forcing light mode keeps the look the same for every visitor.
+- The accent changed from blue (#2563eb) to navy (#000080) everywhere. The selected template card has a navy frame. Reset Template uses dark red text on a classic button.
+- Every bordered container now has a key (win_*) so the theme can style it.
+- Fixed: on Streamlit 1.50 (Eric's Mac) the sidebar step numbers vanished, because "1. Add Data" was read as a numbered list. The number is now escaped.
+- Checked on Streamlit 1.50 and 1.68, desktop and phone.
+- Fix: with Streamlit in dark mode (the viewer's setting, or an app started before the new config loaded), text came out white on the theme's white panels. The theme now sets dark text explicitly in the main window and sidebar (captions dark gray), so it reads the same in light or dark mode. Tested with Streamlit forced to dark on 1.50 and 1.68.
+- No more gray text: captions, labels, help icons, metric labels and markdown gray spans are black. The three :gray[...] spans in app.py are now plain or italic text. Placeholders are dark gray. Disabled buttons keep their engraved gray look, since that's how they read as disabled.
+- Expander bodies are transparent, so they take the color of what they sit on: gray in the main window (e.g. Target Schema > Core fields, which was plain white) and white inside panels. Scanned every step on 1.50 and 1.68: no gray text left besides the intentional white title bars.
+
+## 2026-12-10 - Theme consistency pass
+- Rule: the gray window is the background; content blocks sit in white beveled panels; collapsible sections are framed gray bars.
+  - New white panels: the readiness report, Supporting files, What happens next, and Add Data's "What the agent is up against" (problems list and data preview).
+- Header: the navy title bar spans the full width; the readiness score sits in its own white panel under it, next to the intro.
+- Target Schema: template fields and custom fields are framed sections like core fields (open by default). "Manage template and custom fields" and "Columns the agent left out" are one heading level smaller, under section 2.
+- Leftover modern styling themed:
+  - data tables: square, gray header row, framed;
+  - file upload box: sunken white;
+  - small forms: etched group box;
+  - radio buttons: empty white circle when not chosen.
+- config.toml: Tahoma/Verdana font, Courier New for code, square corners everywhere, gray borders and table headers, classic link blue; Streamlit's blue text is now navy.
+- Same font in the template cards; "Recommended for this data" in navy.
+- Bottom Back buttons are wider so their labels stay on one line.
+- Expander frames are 1px dark gray, so they show on gray and white alike. This fixes the open Details in Review rows, which only showed a left edge.
+- Hid the local "Deploy" button.
+- Checked every page on Streamlit 1.50 and 1.68.

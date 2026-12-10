@@ -38,25 +38,31 @@ WIDE = {"width": "stretch"} if _v >= (1, 46) else {"use_container_width": True}
 
 st.set_page_config(page_title="Data Onboarding Agent", page_icon="🧭", layout="wide",
                    initial_sidebar_state="auto")  # auto: open on desktop, closed on phones
-st.markdown("<style>button[kind='primary'],button[data-testid='stBaseButton-primary']{background:#2563eb !important;"
-            "border-color:#2563eb !important;color:#fff !important}"
-            "button[kind='primary']:hover,button[data-testid='stBaseButton-primary']:hover{background:#1d4ed8 !important;"
-            "border-color:#1d4ed8 !important}"
+st.markdown("<style>button[kind='primary'],button[data-testid='stBaseButton-primary']{background:#000080 !important;"
+            "border-color:#000080 !important;color:#fff !important}"
+            "button[kind='primary']:hover,button[data-testid='stBaseButton-primary']:hover{background:#000060 !important;"
+            "border-color:#000060 !important}"
             "button[kind='primary']:disabled,button[data-testid='stBaseButton-primary']:disabled{"
             "background:#e5e7eb !important;border-color:#e5e7eb !important;color:#9ca3af !important;"
             "cursor:not-allowed}"
             "button[data-testid='stBaseButton-primary']:disabled p{color:#9ca3af !important}"
             "[data-testid='stRadioOption'][data-selected='true'] > div > div:first-child{"
-            "background-color:#2563eb !important;border-color:#2563eb !important}"
+            "background-color:#000080 !important;border-color:#000080 !important}"
             "[data-testid='stProgressBarTrack'] > div,"
-            "[data-testid='stProgress'] [role='progressbar'] > div > div > div{background-color:#2563eb !important}"
-            "[data-baseweb='radio']:has(input:checked) > div:first-child{background-color:#2563eb !important;"
-            "border-color:#2563eb !important}"
-            "[data-baseweb='checkbox']:has(input:checked) > span:first-child{background-color:#2563eb !important;"
-            "border-color:#2563eb !important}"
+            "[data-testid='stProgress'] [role='progressbar'] > div > div > div{background-color:#000080 !important}"
+            "[data-baseweb='radio']:has(input:checked) > div:first-child{background-color:#000080 !important;"
+            "border-color:#000080 !important}"
+            "[data-baseweb='checkbox']:has(input:checked) > span:first-child{background-color:#000080 !important;"
+            "border-color:#000080 !important}"
             "[data-baseweb='checkbox']:has(input[role='switch']:checked) > div:first-child,"
-            "[data-baseweb='checkbox']:has(input:checked) > div:first-child{background-color:#2563eb !important}"
+            "[data-baseweb='checkbox']:has(input:checked) > div:first-child{background-color:#000080 !important}"
             "</style>", unsafe_allow_html=True)
+
+# Classic portal theme (early-2000s desktop look): see theme_classic.css
+try:
+    st.markdown("<style>" + (ROOT / "theme_classic.css").read_text() + "</style>", unsafe_allow_html=True)
+except FileNotFoundError:
+    pass
 
 # Public demo: every browser session works in its own copy of the demo clients, so visitors never see each
 # other's runs, decisions or uploads. Copies older than 6 hours are cleaned up. Locally, one shared folder.
@@ -141,7 +147,7 @@ def run_steps(steps, live):
     with st.status("Running the agent...", expanded=True) as status:
         rows = [st.empty() for _ in steps]
         for row, (label_, *_r) in zip(rows, steps):
-            row.markdown(f":gray[:material/radio_button_unchecked: {label_}]")
+            row.markdown(f":material/radio_button_unchecked: {label_}")
         for row, (label_, script, uses_ai) in zip(rows, steps):
             row.markdown(f":blue[:material/progress_activity:] **{label_}**")
             args = [sys.executable, script]
@@ -257,7 +263,7 @@ TAGS = {"required": "**Required**", "optional": "**Optional**", "done": "**Done*
 
 def task_box(tag, text):
     """The 'What to do here' box at the top of every step. Returns the column for the step's main button."""
-    box = st.container(border=True)
+    box = st.container(border=True, key=f"win_task_{tag}")
     a, b = box.columns([3, 1.3], vertical_alignment="center") if _v >= (1, 36) else box.columns([3, 1.3])
     a.markdown(f"{TAGS[tag]} · What to do here  \n{text}")
     return b
@@ -266,7 +272,7 @@ def task_box(tag, text):
 def nav(back=None, next_step=None, next_label="Continue", primary=False, key="nav"):
     """Back / Next buttons at the bottom of a step (quiet; the step's main button is in the task box)."""
     st.divider()
-    x, _, y = st.columns([1, 3, 1.4])
+    x, _, y = st.columns([1.6, 2.4, 1.4])
     if back and x.button(f"← Back to {STEPS[back]}", key=f"{key}_back", **WIDE):
         go(back)
     if next_step and y.button(f"{next_label} →", key=f"{key}_next", type="primary" if primary else "secondary", **WIDE):
@@ -468,8 +474,8 @@ seen.add(step)
 # ---------------------------------------------------------------------------
 # Header: client, readiness score, and the step bar
 # ---------------------------------------------------------------------------
+st.title("Data Onboarding Agent")
 h1, h2 = st.columns([3, 1])
-h1.title("Data Onboarding Agent")
 h1.caption("Turns a new client's messy data exports into clean, standardized, load-ready data, and flags only "
            "the decisions that need your review.")
 h1.caption("**How the demo works:** pick a demo client, check the schema and run the agent, answer what it flags, "
@@ -483,6 +489,7 @@ if RAN:
     r = readiness.compute(ROOT)
     BASE = baseline_score()
     GAIN = r["score"] - BASE if BASE is not None and r["score"] > BASE else 0
+    h2 = h2.container(border=True, key="win_score")
     h2.metric("Readiness score", f"{r['score']}/100", help=r["label"],
               delta=f"+{GAIN} from your review" if GAIN else None)
     h2.caption(f"Not ready: {OPEN_TXT} in Review" if OPEN_TXT else r["label"])
@@ -494,7 +501,9 @@ css = ["[data-testid='stSidebar'] [class*='st-key-stepbtn_'] button{justify-cont
 for n in STEPS:
     sel = f".st-key-stepbtn_{n} button"
     if n == step:
-        css.append(f"{sel}{{border:2px solid #2563eb !important;background:rgba(37,99,235,0.12) !important;font-weight:600}}")
+        css.append(f".stApp {sel}{{border-color:#404040 #ffffff #ffffff #404040 !important;background:#dfdfdf !important;"
+                   "box-shadow:inset 1px 1px 0 #808080 !important}}"
+                   f".stApp {sel} p{{font-weight:700 !important}}")
     elif n >= 4 and not RAN:
         css.append(f"{sel}{{opacity:0.45}}")
 st.markdown("<style>" + "".join(css) + "</style>", unsafe_allow_html=True)
@@ -510,7 +519,7 @@ with st.sidebar:
             status = " · ready to run"
         elif n == 4 and (to_decide or to_apply):
             status = f" · {OPEN_TXT}"
-        if st.button(f"{SHOWN[n]}. {name}{status}", key=f"stepbtn_{n}", **WIDE):
+        if st.button(f"{SHOWN[n]}\\. {name}{status}", key=f"stepbtn_{n}", **WIDE):
             go(n)
     if not RAN:
         st.caption("Steps 3–4 open up after the agent runs.")
@@ -616,7 +625,7 @@ if step == 1:
                  help="Clear every client's results and Review decisions, so you start from scratch."):
         st.session_state["confirm_reset"] = True
     if st.session_state.get("confirm_reset"):
-        with st.container(border=True):
+        with st.container(border=True, key="win_reset"):
             st.markdown("**Reset all past runs?** This clears the results, scores and Review decisions for "
                         "every client, and puts each client back on its recommended template. Clients you created "
                         "that were never run are removed. The demo clients, and clients that have been run, keep "
@@ -660,28 +669,29 @@ if step == 1:
                                                    key="s1_main", **WIDE):
             go(2)
         if srcs:
-            st.markdown("#### What the agent is up against")
-            ds = paths.dataset_key()
-            meta = {}
-            try:
-                meta = json.loads((paths.DATASETS / ds / "sources.json").read_text()) if ds else {}
-            except Exception:
-                pass
-            if meta.get("description"):
-                st.caption(meta["description"] + " The files below are what the client sent, as is.")
-            probs = planted_problems()
-            if probs:
-                st.markdown("**Problems hidden in this data**" + (f" (top 6 of {len(probs)} kinds)" if len(probs) > 6 else ""))
-                top = probs[:6]
-                half = (len(top) + 1) // 2
-                pc1, pc2 = st.columns(2)
-                pc1.markdown("\n".join(f"- **{n:,}** {lbl}" for lbl, n in top[:half]))
-                pc2.markdown("\n".join(f"- **{n:,}** {lbl}" for lbl, n in top[half:]))
-            people = next((x for x in srcs if x["role"] == "people"), srcs[0])
-            pf = paths.files_dir() / people["file"]
-            if pf.exists():
-                st.caption(f"First rows of **{people['file']}** ({people['role']}):")
-                st.dataframe(pd.read_csv(pf, dtype=str, keep_default_na=False).head(8), hide_index=True, **WIDE)
+            with st.container(border=True, key="win_upagainst"):
+                st.markdown("#### What the agent is up against")
+                ds = paths.dataset_key()
+                meta = {}
+                try:
+                    meta = json.loads((paths.DATASETS / ds / "sources.json").read_text()) if ds else {}
+                except Exception:
+                    pass
+                if meta.get("description"):
+                    st.caption(meta["description"] + " The files below are what the client sent, as is.")
+                probs = planted_problems()
+                if probs:
+                    st.markdown("**Problems hidden in this data**" + (f" (top 6 of {len(probs)} kinds)" if len(probs) > 6 else ""))
+                    top = probs[:6]
+                    half = (len(top) + 1) // 2
+                    pc1, pc2 = st.columns(2)
+                    pc1.markdown("\n".join(f"- **{n:,}** {lbl}" for lbl, n in top[:half]))
+                    pc2.markdown("\n".join(f"- **{n:,}** {lbl}" for lbl, n in top[half:]))
+                people = next((x for x in srcs if x["role"] == "people"), srcs[0])
+                pf = paths.files_dir() / people["file"]
+                if pf.exists():
+                    st.caption(f"First rows of **{people['file']}** ({people['role']}):")
+                    st.dataframe(pd.read_csv(pf, dtype=str, keep_default_na=False).head(8), hide_index=True, **WIDE)
             with st.expander(f"Files for {client} ({len(srcs)})"):
                 for s in srcs:
                     f = paths.files_dir() / s["file"]
@@ -713,7 +723,7 @@ if step == 1:
     # ---- New client: name it and upload files-------------------------------------
     else:
         st.markdown("**New client details**")
-        with st.container(border=True):
+        with st.container(border=True, key="win_newclient"):
             st.caption("CSV exports from any system. Say what each file holds: **people** (one row per "
                        "person, like contacts, students or patients) or **events** (one row per action, "
                        "like orders, logins or appointments). Don't upload real customer data to a public demo.")
@@ -832,21 +842,19 @@ elif step == 2:
 
     # Mini cards: each is one click target (an invisible button covers the card).
     # Blue outline = the template this client uses.
-    BLUE = "border:2px solid #2563eb !important;background:rgba(37,99,235,0.06) !important"
+    BLUE = "border:2px solid #000080 !important;background:rgba(0,0,128,0.06) !important"
     css = []
     for k in TEMPLATES:
         css += [f".st-key-tplcard_{k}{{position:relative;cursor:pointer;min-height:150px}}",
                 f".st-key-tplpick_{k}{{position:absolute !important;inset:0;z-index:5;width:100% !important}}",
                 f".st-key-tplpick_{k} > div{{width:100% !important;height:100% !important}}",
                 f".st-key-tplpick_{k} button{{width:100% !important;height:100% !important;opacity:0;cursor:pointer}}",
-                f".st-key-tplcard_{k}:hover{{border-color:#2563eb !important}}",
+                f".st-key-tplcard_{k}:hover{{border-color:#000080 !important}}",
                 f".st-key-tplcard_{k} > [data-testid='stLayoutWrapper']:has(.st-key-tplsel_{k}){{margin-top:auto}}",
                 f".st-key-tplsel_{k} p{{text-align:right}}"]
-    css.append(f".st-key-tplcard_{TEMPLATE_KEY}{{{BLUE}}}")
-    css += ["[class*='st-key-tpl_reset_'] button{background:transparent !important;color:#dc2626 !important;"
-            "border:1px solid #dc2626 !important;font-weight:600}",
-            "[class*='st-key-tpl_reset_'] button p{color:#dc2626 !important}",
-            "[class*='st-key-tpl_reset_'] button:hover{background:rgba(220,38,38,0.08) !important}"]
+    css.append(f".stApp .st-key-tplcard_{TEMPLATE_KEY}{{border:2px solid #000080 !important;"
+               "box-shadow:inset 0 0 0 1px #000080 !important;background:#ffffff !important}}")
+    css += [".stApp [class*='st-key-tpl_reset_'] button:not(:disabled) p{color:#800000 !important;font-weight:700}"]
     css += [".st-key-tpl_actions{align-items:flex-end}",
             ".st-key-tpl_actions [data-testid='stElementContainer']{align-self:flex-end;width:auto !important}",
             ".st-key-tpl_actions [data-testid='stButton'],.st-key-tpl_actions .stButton{display:flex;justify-content:flex-end}",
@@ -858,7 +866,7 @@ elif step == 2:
     for col, (k, t) in zip(st.columns(len(TEMPLATES)), TEMPLATES.items()):
         with col.container(border=True, key=f"tplcard_{k}"):
             # name on the left, "Recommended" on the right of the same line
-            rec_tag = ("<span style='color:#2563eb;font-size:0.75rem;font-weight:600;white-space:nowrap'>"
+            rec_tag = ("<span style='color:#000080;font-size:0.75rem;font-weight:600;white-space:nowrap'>"
                        "Recommended</span>") if k == REC_KEY and HAS_FILES else ""
             st.markdown(f"<div style='display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap'>"
                         f"<b style='white-space:nowrap'>{t['name'].split(' / ')[0]}</b>{rec_tag}</div>", unsafe_allow_html=True)
@@ -872,10 +880,10 @@ elif step == 2:
 
     # Details for the selected card
     t = TEMPLATES[view]
-    with st.container(border=True):
+    with st.container(border=True, key="win_tpldetail"):
         x = st.container()
-        heading = t["name"] + ("  ·  :blue[Recommended for this data]" if view == REC_KEY and HAS_FILES else "")
-        x.markdown(f"**{heading}**")
+        x.markdown(f"<b>{t['name']}</b>" + ("  ·  <b style='color:#000080'>Recommended for this data</b>"
+                   if view == REC_KEY and HAS_FILES else ""), unsafe_allow_html=True)
         x.caption(t.get("description", ""))
         if view == REC_KEY and REC_WHY:
             x.caption("Why it's recommended: the files and columns include "
@@ -933,7 +941,7 @@ elif step == 2:
                 st.session_state["core_editing"] = None if editing == k else k
                 st.rerun()
             shown = renames.get(k)
-            name_md = f"`{shown}`  \n:gray[core: {k}]" if shown else f"`{k}`"
+            name_md = f"`{shown}`  \ncore: {k}" if shown else f"`{k}`"
             row[1].markdown(f"~~{name_md}~~" if hidden else name_md)
             row[2].caption(table)
             row[3].caption(schema.core_description(k))
@@ -949,7 +957,7 @@ elif step == 2:
             row[4].caption(" · ".join(notes))
 
             if editing == k and locked:
-                with st.container(border=True):
+                with st.container(border=True, key=f"win_rename_{k}"):
                     st.markdown(f"**Rename `{k}` for {client}**")
                     st.caption("This field is locked, so only its name in the exported files can change. The agent "
                                "keeps using the standard name for matching, linking and consent.")
@@ -982,7 +990,7 @@ elif step == 2:
                         st.rerun()
 
             if editing == k and not locked:
-                with st.container(border=True):
+                with st.container(border=True, key=f"win_edit_{k}"):
                     st.markdown(f"**Edit `{k}` for {client}**")
                     default_desc = {**schema.CORE_PROFILES, **schema.CORE_EVENTS}[k]
                     e1, e2 = st.columns([1, 2])
@@ -1071,20 +1079,21 @@ elif step == 2:
                 filled = f"filled in {n:,} rows" if n else "no values yet"
             row[4].caption(" · ".join(x for x in (origin, filled) if x))
 
-    st.markdown(f"**{TEMPLATE['name']} template fields ({len(TPL_FIELDS)})**")
-    if TPL_FIELDS or OWN_FIELDS:
-        table_header()
-    if TPL_FIELDS:
-        extra_rows(TPL_FIELDS, "Template", f"from {TEMPLATE['name']} template")
-    else:
-        st.caption("This template adds no fields beyond the core."
-                   if not TEMPLATE.get("fields") else
-                   "This client already has its own fields for these columns (see custom fields).")
-    st.markdown(f"**Custom fields for {client} ({len(OWN_FIELDS)})**")
-    if OWN_FIELDS:
-        extra_rows(OWN_FIELDS, "Custom", "added for this client")
-    else:
-        st.caption("None yet. Add one below, or from a Review card.")
+    # Same framed, collapsible section as the core fields, open by default since these are client-specific
+    with st.expander(f"{TEMPLATE['name'].split(' / ')[0]} template fields ({len(TPL_FIELDS)})", expanded=True):
+        if TPL_FIELDS:
+            table_header()
+            extra_rows(TPL_FIELDS, "Template", f"from {TEMPLATE['name']} template")
+        else:
+            st.caption("This template adds no fields beyond the core."
+                       if not TEMPLATE.get("fields") else
+                       "This client already has its own fields for these columns (see custom fields).")
+    with st.expander(f"Custom fields for {client} ({len(OWN_FIELDS)})", expanded=True):
+        if OWN_FIELDS:
+            table_header()
+            extra_rows(OWN_FIELDS, "Custom", "added for this client")
+        else:
+            st.caption("None yet. Add one below, or from a Review card.")
     st.write("")
 
     with st.expander(f"Add a core field for all clients ({len(SHARED_FIELDS)} added)"):
@@ -1113,7 +1122,7 @@ elif step == 2:
                     else:
                         st.rerun()
 
-    st.markdown("#### Manage template and custom fields")
+    st.markdown("##### Manage template and custom fields")
     st.caption("Remove a field, see which column fills it, or create a new one.")
     profiles_out = pd.read_csv(paths.out("matched") / "profiles.csv", keep_default_na=False) if RAN else None
     events_out = pd.read_csv(paths.out("matched") / "events.csv", keep_default_na=False) if RAN else None
@@ -1129,7 +1138,7 @@ elif step == 2:
                 status = f"filled in {filled:,} rows" if filled else "no values loaded yet (apply decisions in Step 3 · Review)"
             else:
                 status = "the agent will look for a matching column when it runs"
-            with st.container(border=True):
+            with st.container(border=True, key=f"win_field_{f['name']}"):
                 x, y = st.columns([4, 1])
                 origin = (f"{TEMPLATE['name']} template" if f.get("template") else "added for this client")
                 x.markdown(f"**`{f['name']}`** · {f['table']} · {f['type']} · {origin}  \n{f.get('description', '')}")
@@ -1159,7 +1168,7 @@ elif step == 2:
                     save_and_rerun()
 
     if RAN:
-        st.markdown("#### Columns the agent left out")
+        st.markdown("##### Columns the agent left out")
         st.caption("From the last run. Add any the client needs as custom fields.")
         effective = mapping.copy()
         for k, v in reviews["mappings"].items():
@@ -1243,7 +1252,7 @@ elif step == 4:
             with st.container(border=True, key=f"maprow_{m.key}"):
                 t, b1, b2 = st.columns([5, 1.5, 1.1], vertical_alignment="center") if _v >= (1, 36) \
                     else st.columns([5, 1.5, 1.1])
-                dest = ":gray[left out]" if leave_out else f"**`{shown}`**"
+                dest = "*left out*" if leave_out else f"**`{shown}`**"
                 t.markdown(f"**`{m.source_column}`** → {dest}")
                 your_pick = reviews["mappings"].get(m.key, {}).get("target", m.target_field)
                 if m.state == "pending":
@@ -1379,7 +1388,7 @@ elif step == 4:
 
         # ---- Bottom: same main button, so it's there when you finish scrolling ----
         st.divider()
-        x, mid, y = st.columns([1, 2, 1.4])
+        x, mid, y = st.columns([1.6, 1.6, 1.4])
         if x.button("← Back to Target Schema", key="s4_back", **WIDE):
             go(2)
         mid.caption(f"{decided} of {total} decided" + (f" · {to_apply} not applied yet" if to_apply else ""))
@@ -1464,16 +1473,17 @@ elif step == 6:
             with st.expander("What's behind this score?", expanded=True):
                 for c in r["components"]:
                     st.progress(c["share"], text=f"{c['component']}: {c['points']}/{c['weight']} · {c['gap']}")
-            st.markdown("#### The report")
-            if REPORT.exists():
-                if REPORT_STALE:
-                    st.caption("Review decisions changed after this report was written. Apply them in Review "
-                               "with Live mode on to refresh it.")
-                # Claude's report uses # and ## headings; shrink them so they sit under the page's own headings
-                st.markdown(re.sub(r"(?m)^(#{1,4}) ", lambda h: "#" * min(len(h.group(1)) + 3, 6) + " ",
-                                   REPORT.read_text()))
-            else:
-                st.info("No report yet.")
+            with st.container(border=True, key="win_report"):
+                st.markdown("#### The report")
+                if REPORT.exists():
+                    if REPORT_STALE:
+                        st.caption("Review decisions changed after this report was written. Apply them in Review "
+                                   "with Live mode on to refresh it.")
+                    # Claude's report uses # and ## headings; shrink them so they sit under the page's own headings
+                    st.markdown(re.sub(r"(?m)^(#{1,4}) ", lambda h: "#" * min(len(h.group(1)) + 3, 6) + " ",
+                                       REPORT.read_text()))
+                else:
+                    st.info("No report yet.")
             if paths.truth_dir() is not None:
                 st.divider()
                 st.caption("Demo only: sample datasets have a hidden answer key, so you can see how the agent scored.")
@@ -1582,7 +1592,7 @@ elif step == 6:
             st.markdown("#### The cleaned data")
             c1, c2 = st.columns(2)
             for col, (path, name, what), rows in ((c1, FILES[0], len(prof)), (c2, FILES[1], len(ev))):
-                with col.container(border=True):
+                with col.container(border=True, key=f"win_file_{name}"):
                     st.markdown(f"**{name}** · {rows:,} rows")
                     st.caption(what)
                     st.download_button(f"Download {name}", export_bytes(path, name), file_name=f"{slug}_{name}",
@@ -1594,21 +1604,23 @@ elif step == 6:
             with st.expander("Preview events.csv (first 10 rows)"):
                 st.dataframe(ev.head(10).rename(columns=RENAMES), hide_index=True, **WIDE)
 
-            st.markdown("#### Supporting files")
-            for path, name, what in FILES[2:]:
-                x, y = st.columns([5, 1.3])
-                x.markdown(f"**{name}**  \n{what}")
-                y.download_button("Download", export_bytes(path, name), file_name=f"{slug}_{name}",
-                                  mime="text/markdown" if name.endswith(".md") else "text/csv",
-                                  key=f"s7_{name}", **WIDE)
+            with st.container(border=True, key="win_support"):
+                st.markdown("#### Supporting files")
+                for path, name, what in FILES[2:]:
+                    x, y = st.columns([5, 1.3])
+                    x.markdown(f"**{name}**  \n{what}")
+                    y.download_button("Download", export_bytes(path, name), file_name=f"{slug}_{name}",
+                                      mime="text/markdown" if name.endswith(".md") else "text/csv",
+                                      key=f"s7_{name}", **WIDE)
 
-            st.markdown("#### What happens next")
-            st.markdown("- **One-time load:** import profiles.csv and events.csv into the destination system "
-                        "(CDP, CRM or data warehouse). They already match its target schema.\n"
-                        "- **Ongoing integration:** hand column_mapping.csv to the engineers building the API "
-                        "integration. It's a reviewed spec of which client field goes where.\n"
-                        "- **Share the report** with the client, so they know what was fixed, what was held back "
-                        "and why.")
+            with st.container(border=True, key="win_next"):
+                st.markdown("#### What happens next")
+                st.markdown("- **One-time load:** import profiles.csv and events.csv into the destination system "
+                            "(CDP, CRM or data warehouse). They already match its target schema.\n"
+                            "- **Ongoing integration:** hand column_mapping.csv to the engineers building the API "
+                            "integration. It's a reviewed spec of which client field goes where.\n"
+                            "- **Share the report** with the client, so they know what was fixed, what was held back "
+                            "and why.")
         st.divider()
         if st.button("← Back to Review", key="s6_back"):
             go(4)

@@ -5,4 +5,18 @@ gatherUsageStats = false
 headless = true
 
 [theme]
-primaryColor = "#2563eb"
+base = "light"
+primaryColor = "#000080"
+backgroundColor = "#c0c0c0"
+secondaryBackgroundColor = "#dfdfdf"
+textColor = "#000000"
+font = "Tahoma, Verdana, Geneva, sans-serif"
+codeFont = "Courier New, Courier, monospace"
+baseRadius = "none"
+buttonRadius = "none"
+borderColor = "#808080"
+showWidgetBorder = true
+dataframeBorderColor = "#808080"
+dataframeHeaderBackgroundColor = "#c0c0c0"
+linkColor = "#0000ee"
+blueTextColor = "#000080"

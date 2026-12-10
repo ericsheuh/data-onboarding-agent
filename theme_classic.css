@@ -1,0 +1,206 @@
+/* Classic portal theme: early-2000s desktop look. Gray beveled windows, navy title bars, Tahoma.
+   Loaded by app.py after its own styles. Raised edge = light top/left, dark bottom/right; sunken = reversed. */
+
+/* Desktop and fonts */
+.stApp { background: #008080 !important; }
+[data-testid="stHeader"] { background: transparent !important; }
+.stApp :is(p, li, label, h1, h2, h3, h4, h5, h6, input, textarea, button, td, th, summary, a) {
+  font-family: Tahoma, Verdana, "Segoe UI", Geneva, sans-serif !important;
+}
+.stApp :is(code, pre), .stApp code * { font-family: "Courier New", Courier, monospace !important; }
+.stApp :is(h1, h2, h3, h4, h5, h6) { font-weight: 700 !important; letter-spacing: 0 !important; color: #000; }
+.stApp a { color: #0000ee !important; }
+.stApp code { background: #ffffff !important; color: #000 !important; border: 1px solid #808080; border-radius: 0 !important; }
+
+/* Text is always dark on this theme's light surfaces, even if the viewer's Streamlit is in dark mode */
+.stApp :is([data-testid="stMainBlockContainer"], [data-testid="stSidebar"]) :is(p, li, label, span, summary, td, th, h1, h2, h3, h4, h5, h6, strong, em, small, div) {
+  color: #000000;
+}
+/* No gray text: captions, help text, labels and placeholders are black too */
+.stApp :is([data-testid="stMainBlockContainer"], [data-testid="stSidebar"]) [data-testid="stCaptionContainer"],
+.stApp :is([data-testid="stMainBlockContainer"], [data-testid="stSidebar"]) [data-testid="stCaptionContainer"] :is(p, span, strong, em, a:not([href])) {
+  color: #000000 !important; opacity: 1 !important;
+}
+.stApp :is([data-testid="stWidgetLabel"], [data-testid="stMetricLabel"], [data-testid="stMetricDelta"]) * { color: #000000 !important; }
+.stApp [data-testid="stTooltipIcon"] svg { color: #000000 !important; stroke: #000000; }
+.stApp :is(input, textarea)::placeholder { color: #555555 !important; opacity: 1; }
+.stApp [data-testid="stMarkdownContainer"] span.stMarkdownColoredText[style*="0.6"] { color: #000000 !important; }
+.stApp [data-testid="stMetricValue"], .stApp [data-testid="stMetricValue"] * { color: #000000 !important; }
+.stApp [data-testid="stMetricLabel"] * { color: #000000 !important; }
+/* Expander bodies take the color of whatever they sit on: gray in the main window, white inside a panel */
+.stApp [data-testid="stExpander"] details, .stApp [data-testid="stExpander"] details > div,
+.stApp [data-testid="stExpander"] [data-testid="stExpanderDetails"] { background: transparent !important; }
+
+/* Main window */
+.stApp [data-testid="stMainBlockContainer"] {
+  background: #c0c0c0;
+  border: 2px solid; border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080, 2px 2px 0 rgba(0, 0, 0, 0.35);
+  margin-top: 2.25rem; margin-bottom: 2rem;
+  max-width: calc(100% - 2.5rem);
+  padding: 1.25rem 1.75rem 2rem !important;
+}
+
+/* Page title as a window title bar */
+.stApp [data-testid="stMainBlockContainer"] h1 {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  color: #ffffff !important;
+  font-size: 1.35rem !important; line-height: 1.6 !important;
+  padding: 2px 8px !important; margin: 0 0 0.6rem 0 !important;
+  position: relative;
+}
+.stApp [data-testid="stMainBlockContainer"] h1 * { color: #ffffff !important; }
+.stApp [data-testid="stMainBlockContainer"] h1::after {
+  content: "_  \25A1  \00D7";
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  font-size: 0.9rem; letter-spacing: 2px; color: #ffffff;
+}
+
+/* Sidebar */
+.stApp [data-testid="stSidebar"] {
+  background: #c0c0c0 !important;
+  border-right: 2px solid #404040;
+  box-shadow: inset -1px 0 0 #808080;
+}
+.stApp [data-testid="stSidebar"] h3 {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  color: #ffffff !important; font-size: 0.95rem !important;
+  padding: 3px 8px !important; margin-bottom: 0.5rem !important;
+}
+.stApp [data-testid="stSidebar"] h3 * { color: #ffffff !important; }
+.stApp [data-testid="stSidebar"] hr { border-top: 1px solid #808080; border-bottom: 1px solid #ffffff; }
+
+/* Buttons: raised gray, pressed = sunken */
+.stApp button:is([data-testid^="stBaseButton"], [kind="secondary"], [kind="primary"]) {
+  border-radius: 0 !important;
+  background: #c0c0c0 !important; color: #000000 !important;
+  border: 2px solid !important; border-color: #ffffff #404040 #404040 #ffffff !important;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf !important;
+}
+.stApp button:is([data-testid^="stBaseButton"], [kind="secondary"], [kind="primary"]) p { color: #000000 !important; }
+.stApp button:is([data-testid^="stBaseButton"], [kind="secondary"], [kind="primary"]):hover { background: #d4d0c8 !important; }
+.stApp button:is([data-testid^="stBaseButton"], [kind="secondary"], [kind="primary"]):active {
+  border-color: #404040 #ffffff #ffffff #404040 !important;
+  box-shadow: inset 1px 1px 0 #808080 !important;
+}
+.stApp button:is([data-testid="stBaseButton-primary"], [kind="primary"]) {
+  background: #000080 !important; color: #ffffff !important; font-weight: 700;
+  border-color: #6a6ad8 #00002a #00002a #6a6ad8 !important;
+  box-shadow: inset -1px -1px 0 #000050, inset 1px 1px 0 #3a3ab0 !important;
+}
+.stApp button:is([data-testid="stBaseButton-primary"], [kind="primary"]) p { color: #ffffff !important; font-weight: 700; }
+.stApp button:is([data-testid="stBaseButton-primary"], [kind="primary"]):hover { background: #0000a0 !important; }
+.stApp button:is([data-testid^="stBaseButton"], [kind="secondary"], [kind="primary"]):disabled {
+  background: #c0c0c0 !important; cursor: not-allowed;
+  border-color: #ffffff #808080 #808080 #ffffff !important; box-shadow: none !important;
+}
+.stApp button:disabled p { color: #808080 !important; text-shadow: 1px 1px 0 #ffffff; font-weight: 400 !important; }
+
+/* Exceptions: pencil icons stay flat, template-card click targets stay invisible */
+.stApp [class*="st-key-coreedit_"] button {
+  border: none !important; box-shadow: none !important; background: transparent !important;
+}
+.stApp [class*="st-key-tplpick_"] button { opacity: 0 !important; }
+
+/* Panels: white "windows" with a raised edge */
+.stApp :is([class*="st-key-win_"], .st-key-why_box, [class*="st-key-maprow_"], [class*="st-key-pairrow_"],
+           [class*="st-key-tplcard_"], .st-key-acc_box) {
+  background: #ffffff !important;
+  border: 2px solid !important; border-color: #ffffff #404040 #404040 #ffffff !important;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf !important;
+  border-radius: 0 !important;
+}
+.stApp [class*="st-key-tplcard_"]:hover { border-color: #000080 !important; }
+
+/* Expanders */
+.stApp [data-testid="stExpander"] details {
+  border-radius: 0 !important;
+  border: 1px solid #808080 !important;
+  box-shadow: 1px 1px 0 #ffffff, inset 1px 1px 0 #ffffff !important;
+}
+.stApp [data-testid="stExpander"] summary { background: #dfdfdf; border-radius: 0 !important; }
+.stApp [data-testid="stExpander"] summary:hover { background: #d4d0c8; }
+
+/* Inputs: sunken white fields */
+.stApp :is([data-testid="stTextInputRootElement"], [data-baseweb="input"], [data-baseweb="textarea"],
+           [data-testid="stSelectbox"] [data-baseweb="select"] > div, [data-testid="stNumberInputContainer"]) {
+  border-radius: 0 !important; background: #ffffff !important;
+  border: 2px solid !important; border-color: #808080 #ffffff #ffffff #808080 !important;
+  box-shadow: inset 1px 1px 0 #404040 !important;
+}
+.stApp :is(input, textarea) { background: #ffffff !important; color: #000000 !important; }
+
+/* Tabs: raised tabs, selected one sits forward */
+.stApp [role="tab"] {
+  background: #c0c0c0 !important; border-radius: 0 !important; padding: 4px 14px !important; margin-right: 2px;
+  border: 2px solid !important; border-bottom: none !important; border-color: #ffffff #404040 transparent #ffffff !important;
+}
+.stApp [role="tab"][aria-selected="true"] { background: #dfdfdf !important; font-weight: 700; }
+.stApp [role="tab"] p { color: #000000 !important; }
+.stApp [data-baseweb="tab-highlight"] { background: transparent !important; }
+.stApp [data-baseweb="tab-border"] { background: #808080 !important; }
+
+/* Messages: yellow tooltip boxes */
+.stApp [data-testid="stAlertContainer"] {
+  background: #ffffe1 !important; border: 1px solid #000000 !important; border-radius: 0 !important;
+}
+.stApp [data-testid="stAlertContainer"] :is(p, li, span, div) { color: #000000 !important; }
+
+/* Metrics and progress */
+.stApp [data-testid="stMetricValue"] { font-family: Tahoma, Verdana, sans-serif !important; }
+.stApp [data-testid="stProgressBarTrack"], .stApp [data-testid="stProgress"] [role="progressbar"] > div {
+  border-radius: 0 !important; background: #ffffff !important;
+  border: 1px solid; border-color: #808080 #ffffff #ffffff #808080;
+}
+.stApp [data-testid="stProgressBarTrack"] > div, .stApp [data-testid="stProgress"] [role="progressbar"] > div > div > div {
+  border-radius: 0 !important; background: repeating-linear-gradient(90deg, #000080 0 10px, transparent 10px 12px) !important;
+}
+
+/* Data tables keep their own look, framed like a sunken field */
+.stApp [data-testid="stDataFrame"], .stApp [data-testid="stTable"] {
+  border: 2px solid; border-color: #808080 #ffffff #ffffff #808080; background: #ffffff;
+}
+
+/* Phones: less frame, more room */
+@media (max-width: 640px) {
+  .stApp [data-testid="stMainBlockContainer"] { max-width: 100%; margin-top: 2.5rem; padding: 0.9rem 0.8rem 1.5rem !important; }
+  .stApp [data-testid="stMainBlockContainer"] h1::after { display: none; }
+}
+
+/* Same font everywhere, including the HTML bits inside markdown (template cards, tags) */
+.stApp [data-testid="stMarkdownContainer"] :is(div, b, strong, em, span:not([data-testid="stIconMaterial"])) {
+  font-family: Tahoma, Verdana, Geneva, sans-serif;
+}
+
+/* Radio buttons: empty white circle when not chosen (the chosen one stays navy) */
+.stApp [data-testid="stRadioOption"]:not([data-selected="true"]) > div > div:first-child,
+.stApp [data-baseweb="radio"]:not(:has(input:checked)) > div:first-child {
+  background: #ffffff !important; border: 1px solid #404040 !important;
+  box-shadow: inset 1px 1px 0 #808080 !important;
+}
+.stApp [data-baseweb="radio"]:not(:has(input:checked)) > div:first-child > div { background: transparent !important; }
+
+/* File upload box: a sunken white drop area */
+.stApp [data-testid="stFileUploaderDropzone"] {
+  background: #ffffff !important; border-radius: 0 !important;
+  border: 2px solid !important; border-color: #808080 #ffffff #ffffff #808080 !important;
+  box-shadow: inset 1px 1px 0 #404040 !important;
+}
+
+/* Small forms: an etched group box, like a classic settings dialog */
+.stApp [data-testid="stForm"] {
+  border-radius: 0 !important; background: transparent !important;
+  border: 1px solid #808080 !important;
+  box-shadow: 1px 1px 0 #ffffff, inset 1px 1px 0 #ffffff !important;
+}
+
+/* Data tables: square, framed */
+.stApp [data-testid="stDataFrame"], .stApp [data-testid="stDataFrame"] * { border-radius: 0 !important; }
+.stApp [data-testid="stDataFrame"] { border: 2px solid; border-color: #808080 #ffffff #ffffff #808080; }
+
+/* Score panel in the header sits level with the intro text */
+.stApp .st-key-win_score { padding: 0.5rem 0.9rem !important; }
+
+/* The local "Deploy" button isn't part of the app */
+.stApp [data-testid="stAppDeployButton"] { display: none !important; }
+.stApp [data-testid="stToolbar"] { background: transparent !important; }
