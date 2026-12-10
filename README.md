@@ -43,7 +43,7 @@ Everything is driven by the mapping, not by file names, so the same pipeline wor
 | **Ad tech** | CRM audience, online conversions, in-store sales | Conversions keyed by **hashed** emails (some hashed without normalizing first), sales keyed only by phone |
 | **Health tech** | Clinic A patients, Clinic B patients, appointments | Patients seen at both clinics, parents and juniors with the same name, two-digit birth years, diagnoses in free-text notes |
 
-Each sample has planted problems and a hidden answer key, so the Scorecard measures the agent instead of eyeballing it. You can also **upload your own CSVs** for any client and tell the app which files hold people and which hold events.
+Each sample has planted problems and a hidden answer key, so the Scorecard measures the agent instead of eyeballing it. You can also **upload your own CSVs** for a new client and tell the app which files hold people and which hold events. New files need a Claude live run: locally that uses your own API key; on the public demo it's passcode-protected (contact me for the passcode). Use synthetic data only on the public demo.
 
 ## Results: retail sample (real API run)
 

@@ -15,6 +15,7 @@ The app follows the onboarding workflow, one step at a time:
 """
 
 import json
+import re
 import os
 import subprocess
 import sys
@@ -41,6 +42,10 @@ st.markdown("<style>button[kind='primary'],button[data-testid='stBaseButton-prim
             "border-color:#2563eb !important;color:#fff !important}"
             "button[kind='primary']:hover,button[data-testid='stBaseButton-primary']:hover{background:#1d4ed8 !important;"
             "border-color:#1d4ed8 !important}"
+            "button[kind='primary']:disabled,button[data-testid='stBaseButton-primary']:disabled{"
+            "background:#e5e7eb !important;border-color:#e5e7eb !important;color:#9ca3af !important;"
+            "cursor:not-allowed}"
+            "button[data-testid='stBaseButton-primary']:disabled p{color:#9ca3af !important}"
             "[data-testid='stRadioOption'][data-selected='true'] > div > div:first-child{"
             "background-color:#2563eb !important;border-color:#2563eb !important}"
             "[data-testid='stProgressBarTrack'] > div,"
@@ -82,6 +87,9 @@ paths.ensure_sample_clients()  # all four industries are always there (also on t
 paths.seed_saved_answers()     # sample clients can replay the AI's saved answers; visitors click Run themselves
 PUBLIC_UPLOAD_NOTE = ("On this public demo, uploads stay in your browser session only and are deleted when "
                       "you leave. Use synthetic data, never real customer data.")
+PASSCODE_NOTE = ("New files need a **Claude live** run, which is passcode-protected on this demo. To get the "
+                 "passcode, [contact Eric Shia on LinkedIn](https://www.linkedin.com/in/ericshia/). The four demo "
+                 "clients run free with Demo Replay.")
 
 # ---------------------------------------------------------------------------
 # API key: Streamlit Cloud secrets first, then a local .env file
@@ -203,21 +211,6 @@ def planted_problems():
         return []
     counts = pd.read_csv(f, dtype=str)["check"].value_counts()
     return [(PROBLEM_LABELS.get(k, k.replace("_", " ")), int(n)) for k, n in counts.items()]
-
-
-def accuracy():
-    """For sample clients: how the latest results score against the hidden answer key (None for uploads)."""
-    if paths.truth_dir() is None or not RAN:
-        return None
-    f = paths.out("staged") / "accuracy.json"
-    newest = max(_mtime(paths.out("matched") / "profiles.csv"), _mtime(paths.out("mappings") / "proposed_mapping.csv"))
-    if not f.exists() or _mtime(f) < newest:
-        env = {**os.environ, "ONBOARDING_CLIENTS_DIR": str(schema.clients_root())}
-        subprocess.run([sys.executable, "score.py"], cwd=ROOT, capture_output=True, text=True, env=env)
-    try:
-        return json.loads(f.read_text())
-    except Exception:
-        return None
 
 
 def run_and_review(live_):
@@ -411,19 +404,32 @@ def results_status():
     if STALE_FILES:
         a, b = st.columns([4, 1.3])
         a.warning("These results are from before the files changed. Run the agent again to update them.")
-        if b.button("Run agent again", key=f"stale_go_{step}", **WIDE):
+        if b.button("Run Agent Again", key=f"stale_go_{step}", **WIDE):
             run_and_review(live)
     elif STALE_SCHEMA:
         a, b = st.columns([4, 1.3])
         a.warning("These results are from before the target schema changed. Update them to use it.")
-        if b.button("Update results", key=f"stale_upd_{step}", **WIDE):
+        if b.button("Update Results", key=f"stale_upd_{step}", **WIDE):
             if run_steps(APPLY_REVIEWS, live):
                 st.rerun()
 
 
 def reset_all_runs():
-    """Start from scratch: remove every client's run results and Review decisions. Clients, their files,
-    their schema settings and the AI's saved answers (for Demo Replay) stay."""
+    """Start from scratch: remove every client's run results and Review decisions. Demo clients and clients
+    that have been run keep their files, schema settings and the AI's saved answers (for Demo Replay).
+    Clients you created that were never run are removed entirely."""
+    import shutil
+    demo_names = {n for _k, n in paths.SAMPLE_CLIENTS} | {schema.DEFAULT_CLIENT}
+    for d in list(schema.clients_root().iterdir()) if schema.clients_root().exists() else []:
+        if not d.is_dir() or d.name in demo_names:
+            continue
+        ran = (d / "out" / "staged" / "last_run.json").exists() or \
+            any((d / "out" / "mappings").glob("*.response.json")) if (d / "out").exists() else False
+        if not ran:
+            shutil.rmtree(d, ignore_errors=True)  # created, never run: nothing worth keeping
+    if schema.active_client() not in schema.list_clients() or \
+            not (schema.clients_root() / schema.active_client()).exists():
+        schema.set_active_client(paths.SAMPLE_CLIENTS[0][1])
     for d in schema.clients_root().iterdir() if schema.clients_root().exists() else []:
         if not d.is_dir():
             continue
@@ -530,7 +536,7 @@ def modeled_on_md(t):
 def needs_run():
     """Shown on steps 4-6 before the agent has run."""
     st.info("The agent hasn't run for this client yet, so there's nothing to show here.")
-    if st.button("Go to Target Schema to run the agent", type="primary"):
+    if st.button("Go to Target Schema to Run the Agent", type="primary"):
         go(2)
 
 
@@ -606,16 +612,17 @@ if step == 1:
                    "without spending weeks cleaning it by hand.")
     t1, t2 = st.columns([4, 1.3], vertical_alignment="bottom") if _v >= (1, 36) else st.columns([4, 1.3])
     t1.subheader("Step 1 · Pick a client or create a new one")
-    if t2.button("Reset all past runs", key="reset_all", **WIDE,
+    if t2.button("Reset All Past Runs", key="reset_all", **WIDE,
                  help="Clear every client's results and Review decisions, so you start from scratch."):
         st.session_state["confirm_reset"] = True
     if st.session_state.get("confirm_reset"):
         with st.container(border=True):
             st.markdown("**Reset all past runs?** This clears the results, scores and Review decisions for "
-                        "every client, and puts each client back on its recommended template. Clients, their files "
-                        "and the custom fields you added stay.")
+                        "every client, and puts each client back on its recommended template. Clients you created "
+                        "that were never run are removed. The demo clients, and clients that have been run, keep "
+                        "their files and custom fields.")
             c1, c2, _ = st.columns([1.3, 1, 3])
-            if c1.button("Yes, reset everything", type="primary", key="reset_yes", **WIDE):
+            if c1.button("Yes, Reset Everything", type="primary", key="reset_yes", **WIDE):
                 reset_all_runs()
                 for k in ("confirm_reset", "step", "seen"):
                     st.session_state.pop(k, None)
@@ -636,7 +643,10 @@ if step == 1:
             or st.session_state.get("s1_pick") not in clients + [NEW]):
         st.session_state["s1_pick"] = client
     st.session_state["s1_last_client"] = client
-    pick = st.selectbox("Client", clients + [NEW], key="s1_pick",
+    OPTIONS = clients + [NEW]
+    if st.session_state.get("s1_pick") not in OPTIONS:
+        st.session_state["s1_pick"] = client
+    pick = st.selectbox("Client", OPTIONS, key="s1_pick",
                         help="Each client is one customer account, with its own files, custom fields and "
                              "review decisions. Choose \"Add a new client\" to create one.")
 
@@ -646,7 +656,7 @@ if step == 1:
             schema.set_active_client(pick)
             st.session_state["step"] = 1  # stay here; Continue moves on
             st.rerun()
-        if srcs and st.columns([1.4, 3])[0].button("Continue to Target schema →", type="primary",
+        if srcs and st.columns([1.4, 3])[0].button("Continue to Target Schema →", type="primary",
                                                    key="s1_main", **WIDE):
             go(2)
         if srcs:
@@ -689,11 +699,12 @@ if step == 1:
             st.info("This client has no files yet. Upload some below.")
         with st.expander(f"Upload more files to {client}", expanded=not srcs):
             if PUBLIC_DEMO:
+                st.info(PASSCODE_NOTE)
                 st.caption(PUBLIC_UPLOAD_NOTE)
             uploads = st.file_uploader("Upload Files (.csv)", type=["csv"], accept_multiple_files=True, key="up_existing")
             roles = {up.name: st.radio(f"{up.name} holds", ["people", "events"], horizontal=True,
                                        key=f"role_x_{up.name}") for up in uploads or []}
-            if uploads and st.button("Add these files", type="secondary" if srcs else "primary", key="s1_up_x"):
+            if uploads and st.button("Add These Files", type="secondary" if srcs else "primary", key="s1_up_x"):
                 paths.own_files()
                 for up in uploads:
                     paths.add_file(up.name, up.getvalue(), roles[up.name])
@@ -710,6 +721,7 @@ if step == 1:
         new_client = st.text_input("New Client Name *", placeholder="Acme Retail")
         name_slot = st.empty()
         if PUBLIC_DEMO:
+            st.info(PASSCODE_NOTE)
             st.caption(PUBLIC_UPLOAD_NOTE)
         uploads = st.file_uploader("Upload Files (.csv) *", type=["csv"], accept_multiple_files=True, key="up_new")
         file_slot = st.empty()
@@ -754,9 +766,9 @@ elif step == 2:
             label4 = f"Continue to Review ({to_decide}) →" if to_decide else "Continue to Review →"
             if r1.button(label4, type="primary", key="s2_main", **WIDE):
                 go(4)
-            if r2.button("Run agent again", key="s2_rerun", disabled=not can_run, **WIDE):
+            if r2.button("Run Agent Again", key="s2_rerun", disabled=not can_run, **WIDE):
                 run_and_review(live)
-        elif r1.button("Run agent →", type="primary", key="s2_main", disabled=not can_run, **WIDE):
+        elif r1.button("Run Agent →", type="primary", key="s2_main", disabled=not can_run, **WIDE):
             run_and_review(live)
         AI_OPTS = {"Demo Replay (free)": False, "Claude live": True}
         AI_HELP = ("**Demo Replay (free):** reuses Claude's answers from the last live run. Free, takes seconds, "
@@ -764,7 +776,7 @@ elif step == 2:
                    "**Claude live:** sends a sample of each file to Claude now. A few cents per run, about a minute. "
                    "Use it for new or changed files.")
         st.session_state.setdefault("s2_ai", "Claude live" if st.session_state["use_live"] else "Demo Replay (free)")
-        pick = r3.radio("How the agent uses AI", list(AI_OPTS), key="s2_ai", help=AI_HELP, horizontal=True)
+        pick = r3.radio("How the Agent Uses AI", list(AI_OPTS), key="s2_ai", help=AI_HELP, horizontal=True)
         want_live = AI_OPTS.get(pick, st.session_state["use_live"])
         if want_live and not HAS_KEY:
             st.caption("Claude live needs an API key, so this app uses Demo Replay.")
@@ -773,12 +785,14 @@ elif step == 2:
             st.session_state["use_live"] = want_live
             st.rerun()
         if HAS_KEY and want_live and LIVE_PASSCODE:
-            code = st.text_input("Passcode for live runs (demo owner only)", type="password", key="s2_pass")
+            code = st.text_input("Passcode for Live Runs (demo owner only)", type="password", key="s2_pass")
             st.session_state["pass_ok"] = code == LIVE_PASSCODE
             if not st.session_state["pass_ok"]:
                 st.caption("Without the passcode, runs use Demo Replay.")
         if not can_run:
             st.caption("These files have no earlier answers to replay, so the first run needs Claude live.")
+            if PUBLIC_DEMO:
+                st.info(PASSCODE_NOTE)
 
     # ---- Industry template: the recommended one first, then the others, each with its description ----
     TEMPLATES = dict(schema.list_templates())
@@ -806,10 +820,12 @@ elif step == 2:
                     st.session_state.pop(k)
             st.rerun()
 
-    st.markdown("#### Industry template")
-    st.caption("Choose the template that matches the client's industry. The agent will map their data into that "
-               "industry's standard fields and validation rules. If needed, you can add new fields or customize "
-               "existing ones below.")
+    st.markdown("#### 1. Choose an industry template")
+    st.caption("**Click a card to select it.** "
+               + (f"Based on the file and column names, **{TEMPLATES[REC_KEY]['name'].split(' / ')[0]}** is "
+                  "recommended and selected for you. " if HAS_FILES and REC_KEY in TEMPLATES else "")
+               + "The agent will map the client's data into that industry's standard fields and validation rules. "
+                 "If needed, you can add new fields or customize existing ones in step 2 below.")
 
     # Clicking a card selects that template for this client; the details below follow the selection.
     view = TEMPLATE_KEY
@@ -844,8 +860,8 @@ elif step == 2:
             # name on the left, "Recommended" on the right of the same line
             rec_tag = ("<span style='color:#2563eb;font-size:0.75rem;font-weight:600;white-space:nowrap'>"
                        "Recommended</span>") if k == REC_KEY and HAS_FILES else ""
-            st.markdown(f"<div style='display:flex;justify-content:space-between;align-items:baseline;gap:6px'>"
-                        f"<b>{t['name'].split(' / ')[0]}</b>{rec_tag}</div>", unsafe_allow_html=True)
+            st.markdown(f"<div style='display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap'>"
+                        f"<b style='white-space:nowrap'>{t['name'].split(' / ')[0]}</b>{rec_tag}</div>", unsafe_allow_html=True)
             st.caption(t.get("short", t.get("description", "")))
             if k == TEMPLATE_KEY:  # bottom right of the card
                 with st.container(key=f"tplsel_{k}"):
@@ -882,13 +898,12 @@ elif step == 2:
     TPL_FIELDS = [f for f in CUSTOM_FIELDS if f.get("template")]
     OWN_FIELDS = [f for f in CUSTOM_FIELDS if not f.get("template")]
     hx, hy = st.columns([4, 1.2], vertical_alignment="center") if _v >= (1, 36) else st.columns([4, 1.2])
-    hx.markdown(f"#### Target schema for {client} ({n_core + len(CUSTOM_FIELDS)} fields)")
+    hx.markdown("#### 2. Review the fields the data will map into")
     with hy.container(key="tpl_actions"):  # inline with the header, right side
         reset_button(st, TEMPLATE_KEY, "schema")
-    st.caption("Everything the agent maps this client's data into, in three groups: **core fields** every client "
-               f"has, **{TEMPLATE['name']} template fields**, and **custom fields** added for this client. "
-               "Click the pencil to change a field. Locked fields can only be renamed; editable fields can also be "
-               "described or hidden.")
+    st.caption(f"**{n_core + len(CUSTOM_FIELDS)} fields:** the **{TEMPLATE['name'].split(' / ')[0]}** template you "
+               "chose above, plus any changes you make here. Changes apply to this client only. Click the pencil to "
+               "change a field. Locked fields can only be renamed; editable fields can also be described or hidden.")
     if STALE_SCHEMA or STALE_FILES:
         results_status()
 
@@ -897,7 +912,7 @@ elif step == 2:
     editing = st.session_state.get("core_editing")
     st.markdown("<style>[class*='st-key-coreedit_'] button{padding:0 6px;min-height:30px;border:none;"
                 "background:transparent}</style>", unsafe_allow_html=True)
-    W = [0.6, 1.6, 0.9, 3.4, 2.0]
+    W = [0.8, 1.6, 0.9, 3.3, 2.0]
 
     def table_header():
         for c, t in zip(st.columns(W), ["Status", "Field", "Table", "What it means", "Notes"]):
@@ -938,7 +953,7 @@ elif step == 2:
                     st.markdown(f"**Rename `{k}` for {client}**")
                     st.caption("This field is locked, so only its name in the exported files can change. The agent "
                                "keeps using the standard name for matching, linking and consent.")
-                    new_name = st.text_input("Field name in exported files", value=shown or k, key=f"core_name_{k}")
+                    new_name = st.text_input("Field Name in Exported Files", value=shown or k, key=f"core_name_{k}")
                     b1, b2, b3, _ = st.columns([1, 1, 1, 2])
                     if b1.button("Save", key=f"core_save_{k}", type="primary", **WIDE):
                         clean_new = schema.clean_field_name(new_name)
@@ -958,7 +973,7 @@ elif step == 2:
                     if b2.button("Cancel", key=f"core_cancel_{k}", **WIDE):
                         st.session_state["core_editing"] = None
                         st.rerun()
-                    if b3.button("Reset name", key=f"core_reset_{k}", **WIDE):
+                    if b3.button("Reset Name", key=f"core_reset_{k}", **WIDE):
                         new = schema.load_core_settings()
                         new["renames"].pop(k, None)
                         schema.save_core_settings(new)
@@ -971,14 +986,14 @@ elif step == 2:
                     st.markdown(f"**Edit `{k}` for {client}**")
                     default_desc = {**schema.CORE_PROFILES, **schema.CORE_EVENTS}[k]
                     e1, e2 = st.columns([1, 2])
-                    new_name = e1.text_input("Field name in exported files", value=shown or k, key=f"core_name_{k}",
+                    new_name = e1.text_input("Field Name in Exported Files", value=shown or k, key=f"core_name_{k}",
                                              help="The agent still uses the standard name inside the app; the new "
                                                   "name is used in the files you export.")
-                    desc = e2.text_input("What it means (Claude reads this when it maps columns)",
+                    desc = e2.text_input("What It Means (Claude reads this when it maps columns)",
                                          value=settings["descriptions"].get(k, default_desc), key=f"core_desc_{k}")
                     vals = None
                     if k in schema.DEFAULT_VALUES:
-                        vals = st.text_input("Allowed values (comma-separated)", value=", ".join(values[k]),
+                        vals = st.text_input("Allowed Values (comma-separated)", value=", ".join(values[k]),
                                              key=f"core_vals_{k}",
                                              help="Default: " + ", ".join(schema.DEFAULT_VALUES[k]))
                     off = st.toggle("Hide this field for this client", value=hidden, key=f"core_off_{k}",
@@ -1015,7 +1030,7 @@ elif step == 2:
                     if b2.button("Cancel", key=f"core_cancel_{k}", **WIDE):
                         st.session_state["core_editing"] = None
                         st.rerun()
-                    if b3.button("Reset field", key=f"core_reset_{k}", **WIDE,
+                    if b3.button("Reset Field", key=f"core_reset_{k}", **WIDE,
                                  help=f"Back to the {TEMPLATE['name']} template's setting for this field."):
                         new = schema.load_core_settings()
                         tc = TEMPLATE.get("core", {})
@@ -1082,13 +1097,13 @@ elif step == 2:
                 schema.remove_shared_core(f["name"])
                 st.rerun()
         with st.form("new_shared", clear_on_submit=True):
-            sname = st.text_input("Field name", placeholder="country")
+            sname = st.text_input("Field Name", placeholder="country")
             c1, c2 = st.columns(2)
             stable = c1.radio("Table", ["profiles", "events"], horizontal=True, key="shared_table")
             stype = c2.selectbox("Type", schema.FIELD_TYPES, key="shared_type", help=TYPE_HELP)
-            sdesc = st.text_input("What it means", placeholder="Country, as a 2-letter code")
+            sdesc = st.text_input("What It Means", placeholder="Country, as a 2-letter code")
             look = schema.similar_fields(sname) if sname else []
-            if st.form_submit_button("Add for all clients"):
+            if st.form_submit_button("Add for All Clients"):
                 if look:
                     st.warning("This looks like an existing field: " + ", ".join(look) + ". Not added.")
                 else:
@@ -1127,14 +1142,14 @@ elif step == 2:
 
     with st.expander("Create a custom field", expanded=not CUSTOM_FIELDS):
         with st.form("new_field", clear_on_submit=True):
-            name = st.text_input("Field name", placeholder="loyalty_tier")
+            name = st.text_input("Field Name", placeholder="loyalty_tier")
             c1, c2 = st.columns(2)
             table = c1.radio("Table", ["profiles", "events"], horizontal=True,
                              help="profiles = one row per person; events = one row per action")
             ftype = c2.selectbox("Type", schema.FIELD_TYPES, help=TYPE_HELP)
-            desc = st.text_input("What it means (optional)")
-            source = st.selectbox("Fill it from column (optional)", ["(let the agent find it)"] + source_columns())
-            if st.form_submit_button("Add field"):
+            desc = st.text_input("What It Means (optional)")
+            source = st.selectbox("Fill It from Column (optional)", ["(let the agent find it)"] + source_columns())
+            if st.form_submit_button("Add Field"):
                 err = schema.add_custom(name, table, ftype, desc)
                 if err:
                     st.error(err)
@@ -1162,7 +1177,7 @@ elif step == 2:
             x.markdown(f"`{row.source_column}` from {row.source_file} · values like `{row.samples}`  \n"
                        + (f"Claude suggests: `{s['name']}` ({s['table']}, {s['type']})" if row.suggested_custom
                           else f"Would become: `{s['name']}` ({s['table']}, {s['type']})"))
-            if y.button("Add as custom field", key=f"qa_{row.key}"):
+            if y.button("Add as Custom Field", key=f"qa_{row.key}"):
                 quick_add(row)
 
     nav(back=1, next_step=4 if RAN else None, next_label="Next: Review", key="s2")
@@ -1187,7 +1202,7 @@ elif step == 4:
         def review_action(col, where):
             """The one main button for this step: apply, or continue once everything is applied."""
             if to_apply:
-                if col.button(f"Apply {to_apply} decision(s) →", type="primary", key=f"s4_apply_{where}", **WIDE):
+                if col.button(f"Apply {to_apply} Decision(s) →", type="primary", key=f"s4_apply_{where}", **WIDE):
                     if run_steps(APPLY_REVIEWS, live):
                         go(6)
             elif not to_decide:
@@ -1220,7 +1235,7 @@ elif step == 4:
                        "so a person confirms which is which.")
             elif "must-review field:" in m.guardrail:
                 why_short = "always reviewed"
-                why = ("This field always gets a person's sign-off, because it "
+                why = ("A person always signs off on this, because it "
                        + m.guardrail.split("must-review field: ")[-1] + ".")
             else:
                 why_short = f"{m.confidence} confidence"
@@ -1233,7 +1248,7 @@ elif step == 4:
                 your_pick = reviews["mappings"].get(m.key, {}).get("target", m.target_field)
                 if m.state == "pending":
                     t.caption(f"{m.source_file} · {why_short}")
-                    if b1.button("Yes, leave out" if leave_out else "Yes, map it", key=f"yes_{m.key}", **WIDE):
+                    if b1.button("Yes, Leave Out" if leave_out else "Yes, Map It", key=f"yes_{m.key}", **WIDE):
                         reviews["mappings"][m.key] = {"target": m.target_field}
                         save_and_rerun()
                     if b2.button("No", key=f"no_{m.key}", help="Choose a different field", **WIDE):
@@ -1267,24 +1282,24 @@ elif step == 4:
                         sg = suggestion_for(m)
                         hint = "Claude suggests keeping it" if m.suggested_custom else "Useful for this client?"
                         st.markdown(f"{hint} as a custom field: `{sg['name']}` ({sg['table']}, {sg['type']}).")
-                        if m.state == "pending" and st.button("Keep as custom field", key=f"custom_{m.key}"):
+                        if m.state == "pending" and st.button("Keep as Custom Field", key=f"custom_{m.key}"):
                             quick_add(m)
                 if m.state == "pending" and st.session_state.get(f"alt_open_{m.key}"):
                     st.markdown("**No: choose a different field**")
                     how = st.radio("Map it to", ["An existing field", "A new field I name"], horizontal=True,
                                    key=f"how_{m.key}", label_visibility="collapsed")
                     if how == "An existing field":
-                        choice = st.selectbox("Map it to", ALLOWED_TARGETS, format_func=field_option, key=f"sel_{m.key}",
+                        choice = st.selectbox("Map It To", ALLOWED_TARGETS, format_func=field_option, key=f"sel_{m.key}",
                                               index=ALLOWED_TARGETS.index(m.target_field)
                                               if m.target_field in ALLOWED_TARGETS else 0)
-                        if st.button("Save this choice", key=f"alt_{m.key}"):
+                        if st.button("Save This Choice", key=f"alt_{m.key}"):
                             reviews["mappings"][m.key] = {"target": choice}
                             save_and_rerun()
                     elif m.key in SENSITIVE:
                         st.caption("This column contains personal data, so it can't become a custom field.")
                     else:
                         sug = suggestion_for(m)
-                        nf_name = st.text_input("New field name", value=sug["name"], key=f"nfn_{m.key}",
+                        nf_name = st.text_input("New Field Name", value=sug["name"], key=f"nfn_{m.key}",
                                                 help="Lowercase with underscores, like loyalty_tier.")
                         c1, c2 = st.columns(2)
                         nf_table = c1.radio("Table", ["profiles", "events"], horizontal=True, key=f"nft_{m.key}",
@@ -1301,7 +1316,7 @@ elif step == 4:
                                        "isn't split across two fields.")
                             ok = st.checkbox("It's a different thing. Create the new field anyway.",
                                              key=f"nfok_{m.key}")
-                        if st.button("Create field and map", key=f"nfgo_{m.key}", disabled=not ok):
+                        if st.button("Create Field and Map", key=f"nfgo_{m.key}", disabled=not ok):
                             err = schema.add_custom(nf_name, nf_table, nf_type,
                                                     f"From {m.source_file} column {m.source_column}")
                             if err:
@@ -1339,7 +1354,7 @@ elif step == 4:
                 your_pick = reviews["pairs"].get(p.key)
                 if p.state == "pending":
                     t.caption(summary)
-                    if b1.button("Yes, merge", key=f"merge_{p.key}", **WIDE):
+                    if b1.button("Yes, Merge", key=f"merge_{p.key}", **WIDE):
                         reviews["pairs"][p.key] = "merge"
                         save_and_rerun()
                     if b2.button("No", key=f"sep_{p.key}", help="Keep them as separate people", **WIDE):
@@ -1369,12 +1384,12 @@ elif step == 4:
             go(2)
         mid.caption(f"{decided} of {total} decided" + (f" · {to_apply} not applied yet" if to_apply else ""))
         review_action(y, "bottom")
-        if to_decide and not to_apply and y.button("Skip for now →", key="s4_skip", **WIDE):
+        if to_decide and not to_apply and y.button("Skip for Now →", key="s4_skip", **WIDE):
             go(6)
         with st.expander("Advanced: start the review over"):
             st.caption("Clears every decision you've made for this client and puts the questions back in the queue.")
             sure = st.checkbox("Yes, clear all my review decisions for this client", key="reset_sure")
-            if st.button("Clear decisions", key="reset_go", disabled=not sure):
+            if st.button("Clear Decisions", key="reset_go", disabled=not sure):
                 review_store.clear()
                 if run_steps(APPLY_REVIEWS, live):
                     st.rerun()
@@ -1402,7 +1417,7 @@ elif step == 6:
              "What was kept or set aside when duplicate records were merged."),
             (paths.out("mappings") / "proposed_mapping.csv", "column_mapping.csv",
              "Which source column went to which target field, with confidence and reason."),
-            (REPORT, "readiness_report.md", "The readiness report from Results."),
+            (REPORT, "readiness_report.md", "The readiness report, ready to share with the client."),
         ]
         FILES = [f for f in FILES if f[0].exists()]
 
@@ -1439,23 +1454,6 @@ elif step == 6:
                 "Download All (.zip)", zip_bytes(), file_name=f"{slug}_cleaned_data.zip",
                 mime="application/zip", type="primary", key="s6_zip", **WIDE)
 
-        acc = accuracy()
-        if acc:
-            with st.container(border=True, key="acc_box"):
-                st.markdown("**How well did the agent do?** This sample has a hidden answer key, so the results "
-                            "can be checked, not eyeballed.")
-                m1, m2, m3, m4 = st.columns(4)
-                m1.metric("Columns mapped correctly", f"{acc['mapping_right']} of {acc['mapping_total']}")
-                if "tricky_total" in acc:
-                    m2.metric("Tricky columns sent to a person", f"{acc['tricky_flagged']} of {acc['tricky_total']}")
-                m3.metric("False merges", f"{acc['false_merges']}",
-                          help="Two different people wrongly joined into one profile: the most damaging mistake.")
-                ev_pct = acc["events_right"] / max(acc["events_with_person"], 1)
-                m4.metric("Events linked correctly", f"{ev_pct:.0%}",
-                          help=f"{acc['events_wrong']} linked to the wrong person; the rest were left unlinked "
-                               "rather than guessed.")
-                if st.button("See the full accuracy check", key="acc_more"):
-                    go(SCORE_STEP)
         tab_r, tab_ba, tab_ex = st.tabs(["Readiness Report", "Before and After", "Export Files"])
         with tab_r:
             st.markdown(f"#### {r['label']}")
@@ -1471,13 +1469,15 @@ elif step == 6:
                 if REPORT_STALE:
                     st.caption("Review decisions changed after this report was written. Apply them in Review "
                                "with Live mode on to refresh it.")
-                st.markdown(REPORT.read_text())
+                # Claude's report uses # and ## headings; shrink them so they sit under the page's own headings
+                st.markdown(re.sub(r"(?m)^(#{1,4}) ", lambda h: "#" * min(len(h.group(1)) + 3, 6) + " ",
+                                   REPORT.read_text()))
             else:
                 st.info("No report yet.")
             if paths.truth_dir() is not None:
                 st.divider()
                 st.caption("Demo only: sample datasets have a hidden answer key, so you can see how the agent scored.")
-                if st.button("Accuracy check (demo)", key="s6_score"):
+                if st.button("Accuracy Check (Demo)", key="s6_score"):
                     go(SCORE_STEP)
         with tab_ba:
             st.caption("Spot-check the agent's work. Pick a file: each row on the right is the cleaned version of "
@@ -1485,7 +1485,7 @@ elif step == 6:
             VIEWS = {f"{s['file']} ({s['role']})": (s["file"], s["role"]) for s in paths.sources()}
             c1, c2, c3 = st.columns([2, 2, 1])
             view = c1.selectbox("File", list(VIEWS))
-            find = c2.text_input("Find a record", placeholder="name, email or ID")
+            find = c2.text_input("Find a Record", placeholder="name, email or ID")
             n_rows = c3.number_input("Rows", 5, 500, 25, step=5)
             src_file, kind = VIEWS[view]
             file_map = mapping[mapping.source_file == src_file]
@@ -1626,7 +1626,7 @@ elif step == SCORE_STEP:
     else:
         st.caption("Sample datasets were generated with planted problems and a hidden answer key, so we can "
                    "measure how well the agent did. A real customer has no answer key.")
-        if st.button("Run the accuracy check", type="primary"):
+        if st.button("Run the Accuracy Check", type="primary"):
             out = subprocess.run([sys.executable, "score.py"], cwd=ROOT, capture_output=True, text=True,
                                  env={**os.environ, "ONBOARDING_CLIENTS_DIR": str(schema.clients_root())})
             st.code(out.stdout or out.stderr)

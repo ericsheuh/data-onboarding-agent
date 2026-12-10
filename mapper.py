@@ -251,6 +251,41 @@ def apply_must_review(mapping):
     return overridden
 
 
+# Same personal-data patterns checks.py uses to keep free text out of the load
+DOB_RX = re.compile(r"\b(DOB|date of birth|born)\b[^.]{0,20}\d{1,2}/\d{1,2}/\d{2,4}", re.IGNORECASE)
+PHONE_RX = re.compile(r"(\+?1[\s\-]?)?\(?\d{3}\)?[\s\-]?\d{3}[\s\-]?\d{4}")
+HEALTH_RX = re.compile(r"\b(diagnos\w*|prescri\w*|\d+\s?mg\b|medication|symptom\w*|allerg\w*|ICD-?10)\b", re.IGNORECASE)
+
+
+def has_personal_data(series):
+    """Free text (long values with spaces) where some rows mention a birth date, phone or health detail."""
+    vals = series[series.str.strip() != ""]
+    if not len(vals) or vals.str.len().mean() <= 25 or vals.str.contains(" ").mean() <= 0.8:
+        return False
+    return bool(vals.apply(lambda v: bool(DOB_RX.search(v) or PHONE_RX.search(v) or HEALTH_RX.search(v))).any())
+
+
+def apply_judgment_rules(mapping, df):
+    """Two more calls a person should confirm even when the model is sure:
+    - splitting one name column into first and last name (the agent is assuming the order);
+    - leaving out a free-text column that holds personal data (the client needs to be told).
+    Returns how many it overrode."""
+    overridden = 0
+    for m in mapping:
+        why = None
+        if str(m["target_field"]).startswith("split:"):
+            why = "splits one name column into first and last name, and a person confirms which part is which"
+        elif m["target_field"] == "ignore" and m["source_column"] in df.columns and has_personal_data(df[m["source_column"]]):
+            why = ("holds personal data in free text (birth dates, phone numbers or health details), so leaving "
+                   "it out of the load needs a person's sign-off")
+        if why:
+            if m["status"] == "accepted":
+                overridden += 1
+            m["status"] = "needs_review"
+            m["guardrail"] = (m["guardrail"] + "; " if m["guardrail"] else "") + f"must-review field: {why}"
+    return overridden
+
+
 # ---------------------------------------------------------------------------
 # Step 3 - Route: accept high confidence, send the rest to human review
 # ---------------------------------------------------------------------------
@@ -264,7 +299,7 @@ def main():
     reviews = review_store.load()
     srcs = paths.sources()
     if not srcs:
-        raise SystemExit("This client has no files yet. Add files in the app's Data sources tab.")
+        raise SystemExit("This client has no files yet. Add files in the app's Add Data step.")
     for src in srcs:
         name, role = src["file"], src["role"]
         profile = profile_file(paths.files_dir() / name)
@@ -294,6 +329,8 @@ def main():
         match_template_fields(mapping, role)
         guardrail_overrides += apply_guardrail(profile, mapping)
         guardrail_overrides += apply_must_review(mapping)
+        raw = pd.read_csv(paths.files_dir() / name, dtype=str, keep_default_na=False)
+        guardrail_overrides += apply_judgment_rules(mapping, raw)
         for m in mapping:  # a person's decision always wins over the model and the guardrail
             m["flagged_for_review"] = m["status"] == "needs_review"
             decision = reviews["mappings"].get(f"{name}::{m['source_column']}")

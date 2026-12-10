@@ -10,6 +10,14 @@ Works for any sample dataset whose truth/ folder has:
 Uploaded data has no answer key, so there's nothing to score: the review queue and the
 readiness score are how a real customer's data is judged.
 
+How edits in the app affect the score (graded per source column, so the total never changes):
+  - A left-out column turned into a custom field (e.g. Loyalty Tier -> loyalty_tier) counts as correct.
+  - A column that belongs in a core field, moved to a custom field instead (e.g. the real email column
+    -> contact_email), counts as a miss: matching and linking depend on the core field.
+  - Adding a custom field doesn't add a column to the score; it only changes where a column goes.
+  - Renaming a field has no effect: renames only change names in exported files.
+  - Hiding a core field can cause a miss: the column that belongs there gets left out instead.
+
 Usage:
     python score.py
 """

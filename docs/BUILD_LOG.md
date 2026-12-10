@@ -520,3 +520,44 @@ saved AI answers come from their first real Live run.
 
 ## 2026-12-10 - Rewrote the intro boxes on Add Data
 - The problem / What the agent does / Who it's for rewritten in Eric's wording: more operational and conversational, and shorter.
+
+## 2026-12-10 - Template vs target schema made explicit
+- Target Schema sections are now numbered: "1. Choose an industry template" and "2. Review the fields the data will map into".
+- Template subtext starts with "Click a card to select it." and names the recommended template ("Based on the file and column names, Ad Tech is recommended and selected for you.").
+- Schema caption now opens with "Built from the <template> template you chose above, plus any fields you add or change for <client>."
+- At laptop width: a card name no longer splits next to "Recommended" (the tag moves under it), and the Status column is wide enough for "Template".
+- Labels: "Continue to Target Schema →", "Run Agent →".
+
+## 2026-12-10 - Capitalization pass
+- Rule: Title Case for buttons, tabs, sidebar steps and short form-field labels (e.g. "Run Agent Again", "Yes, Map It", "Field Name"). Sentence case for headings, expanders, captions, messages, metrics, and checkbox/toggle statements. Step and tab names (Add Data, Target Schema, Review, Results) are capitalized when text refers to them.
+- 26 button labels and 13 field labels updated; headings were already consistent.
+
+## 2026-12-10 - Final review fixes
+- Removed the "How well did the agent do?" box from the top of Results; it raised more questions than it answered for first-time visitors. The accuracy check is still at the bottom of the Readiness Report tab, and the results table is in the README.
+- **Two new review rules** in mapper.py (apply_judgment_rules), alongside the competing-column guardrail and must-review fields:
+  - splitting one name column into first and last name always goes to a person (the agent is assuming the order);
+  - leaving out a free-text column that holds personal data (birth dates, phones, health details) always goes to a person.
+  - Effect on routing: Health Tech went from 1 of 3 to 3 of 3 tricky columns sent to review; Retail, Ad Tech and Ed Tech stay at 100%. Review rows: Retail 9 → 11, Ed Tech +1, Health Tech 6 → 8.
+- Public demo: "Add a new client" and file uploads are hidden, with a note pointing to the local setup steps. New uploads need a live run, which visitors can't do, so it was a dead end. Locally, nothing changes.
+- The readiness report's headings are shrunk so they sit under the page's own headings. readiness_report.md is now described as "The readiness report, ready to share with the client."
+- README: notes that uploads are local-only, and includes the live demo link.
+
+## Reference: how field edits affect the accuracy check
+The accuracy check grades each source column against the sample's answer key, so the total (e.g. 26 for Retail) never changes.
+- **Left-out column turned into a custom field** (Loyalty Tier -> loyalty_tier): correct. The key expected it left out or in a non-core field.
+- **Core-field column moved to a custom field** (the real email column -> a custom contact_email): a miss. Matching and linking depend on the core field.
+- **Adding a custom field:** doesn't add a column to the score; it only changes where an existing column goes.
+- **Renaming a field (pencil):** no effect. Renames only change names in exported files; the agent and the score use standard names internally.
+- **Hiding a core field:** can cause a miss. The column that belongs there gets left out instead.
+(Also in the docstring at the top of score.py.)
+
+## 2026-12-10 - Uploads back on the public demo, with a passcode note
+- Reversed the earlier change: "Add a new client" and file uploads are available on the public demo again.
+- On the public demo, a note explains that new files need a Claude live run, which is passcode-protected, with a link to contact Eric Shia on LinkedIn for the passcode. It shows in the new-client form, in "Upload more files", and on Target Schema when a client's files have no saved answers.
+- Disabled primary buttons now show gray. The forced-blue style made a disabled Run Agent button look clickable.
+- README updated to match.
+
+## 2026-12-10 - Reset removes clients that were never run
+- "Reset All Past Runs" now deletes clients you created that were never run: no last run and no saved Claude answers. Demo clients, and clients that have had a live run, are kept (results and decisions cleared as before).
+- If the active client is removed, the app switches to Retail client demo.
+- The confirmation text says so. Tested: create Test Co → upload → remove file → reset leaves only the four demo clients; a client with saved answers survives.
