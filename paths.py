@@ -124,7 +124,7 @@ SAMPLE_CLIENTS = [("retail", "Retail client demo"), ("adtech", "Ad Tech client d
 def ensure_sample_clients() -> None:
     """Make sure every sample dataset has a client, so a fresh install (or the hosted link) shows all four
     industries. Clients that already exist are left exactly as they are."""
-    root = schema.CLIENTS
+    root = schema.clients_root()
     have = set()
     for d in root.iterdir() if root.exists() else []:
         if (d / "dataset.txt").exists():

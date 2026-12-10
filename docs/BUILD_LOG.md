@@ -494,3 +494,16 @@ saved AI answers come from their first real Live run.
 - Add Data: removed the duplicate bottom "Next: Target schema" button.
 - Review: column rows have a visible "No" button that opens the choose-a-different-field options under the row. Details now only holds information.
 - README rewritten for the 4-step flow, the industry templates, Demo Replay and the readiness score.
+
+## 2026-12-10 - Recruiter-readiness pass
+- **Separate sessions on the public demo.** Each browser session gets its own copy of the demo clients in a temp folder, cleaned up after 6 hours. Visitors no longer see each other's runs, decisions, client choice, added core fields or uploads.
+  - schema.clients_root() / use_clients_root() replace the fixed CLIENTS path. Pipeline scripts get the session folder through ONBOARDING_CLIENTS_DIR. core_fields.json now lives with the clients.
+  - Public mode turns on when the app runs from /mount/src (Streamlit Cloud), or when PUBLIC_DEMO=1 is set as an env var or secret. Locally, one shared folder as before.
+  - Upload boxes on the public demo say that files stay in the session and to use synthetic data only.
+- **Sidebar credit:** "Built by Eric Shia", with LinkedIn, GitHub and "How it works" (the README) links.
+- **Add Data** is now the first screen for every visit:
+  - a three-part box: The problem / What the agent does / Who it's for;
+  - "What the agent is up against": the sample's description, the top planted problems with counts (from truth/planted_checks.csv), and the first rows of the people file.
+- **Results:** a "How well did the agent do?" strip for sample clients (columns mapped correctly, tricky columns sent to a person, false merges, events linked correctly), with a link to the full accuracy check. score.py now also writes out/staged/accuracy.json.
+- The accuracy check now scores the session's own client (it was missing the session folder).
+- Step 1 heading is now sentence case. The sidebar starts collapsed on phones.

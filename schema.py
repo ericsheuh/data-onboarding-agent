@@ -17,11 +17,26 @@ clients/active.txt names the client currently being onboarded.
 """
 
 import json
+import os
+import threading
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-CLIENTS = ROOT / "clients"
+_DEFAULT_CLIENTS = ROOT / "clients"
+_local = threading.local()
+
+
+def clients_root() -> Path:
+    """Folder that holds every client. On the public demo each browser session gets its own folder
+    (set by the app with use_clients_root); pipeline scripts get it from ONBOARDING_CLIENTS_DIR."""
+    return (getattr(_local, "root", None) or Path(os.environ.get("ONBOARDING_CLIENTS_DIR") or _DEFAULT_CLIENTS))
+
+
+def use_clients_root(path) -> None:
+    """Point this session (this thread) at its own clients folder."""
+    _local.root = Path(path)
+    _local.root.mkdir(parents=True, exist_ok=True)
 DEFAULT_CLIENT = "Retail client demo"
 FIELD_TYPES = ["text", "number", "phone", "true/false", "date"]
 
@@ -83,7 +98,9 @@ DEFAULT_VALUES = {
 }
 
 # Shared core fields added in the app (for every client) live here
-SHARED_CORE_FILE = ROOT / "core_fields.json"
+def shared_core_file() -> Path:
+    """Core fields added for all clients. Lives with the clients, so each demo session has its own."""
+    return clients_root() / "core_fields.json"
 
 # Industry templates: templates/<key>.json = core settings + industry fields
 TEMPLATES_DIR = ROOT / "templates"
@@ -95,7 +112,7 @@ DATASET_TEMPLATE = {"retail": "retail", "adtech": "adtech", "edtech": "edtech", 
 # ---------------------------------------------------------------------------
 def active_client() -> str:
     try:
-        name = (CLIENTS / "active.txt").read_text().strip()
+        name = (clients_root() / "active.txt").read_text().strip()
         return name or DEFAULT_CLIENT
     except FileNotFoundError:
         return DEFAULT_CLIENT
@@ -109,19 +126,19 @@ def clean_client_name(name: str) -> str:
 
 def set_active_client(name: str) -> None:
     name = clean_client_name(name)
-    CLIENTS.mkdir(exist_ok=True)
-    (CLIENTS / "active.txt").write_text(name)
+    clients_root().mkdir(parents=True, exist_ok=True)
+    (clients_root() / "active.txt").write_text(name)
     client_dir(name)
 
 
 def client_dir(name: str = None) -> Path:
-    d = CLIENTS / clean_client_name(name or active_client())
+    d = clients_root() / clean_client_name(name or active_client())
     d.mkdir(parents=True, exist_ok=True)
     return d
 
 
 def list_clients() -> list:
-    names = sorted(p.name for p in CLIENTS.iterdir() if p.is_dir()) if CLIENTS.exists() else []
+    names = sorted(p.name for p in clients_root().iterdir() if p.is_dir()) if clients_root().exists() else []
     return [DEFAULT_CLIENT] + [n for n in names if n != DEFAULT_CLIENT]
 
 
@@ -261,13 +278,14 @@ def save_core_settings(settings: dict, name: str = None) -> None:
 
 def load_shared_core() -> list:
     try:
-        return json.loads(SHARED_CORE_FILE.read_text()).get("fields", [])
+        return json.loads(shared_core_file().read_text()).get("fields", [])
     except (FileNotFoundError, json.JSONDecodeError):
         return []
 
 
 def save_shared_core(fields: list) -> None:
-    SHARED_CORE_FILE.write_text(json.dumps({"fields": fields}, indent=2))
+    shared_core_file().parent.mkdir(parents=True, exist_ok=True)
+    shared_core_file().write_text(json.dumps({"fields": fields}, indent=2))
 
 
 def all_core_names() -> set:

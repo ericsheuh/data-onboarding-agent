@@ -14,6 +14,7 @@ Usage:
     python score.py
 """
 
+import json
 import sys
 
 import pandas as pd
@@ -56,6 +57,9 @@ if tricky_file.exists():
     for f, c in sorted(tricky - flagged):
         print(f"  Not flagged: {f} :: {c}")
 confident_wrong = int(((~m["correct"]) & (m["confidence"] == "high")).sum())
+acc = {"mapping_right": right, "mapping_total": total, "confident_wrong": confident_wrong}
+if tricky_file.exists():
+    acc.update(tricky_flagged=len(tricky & flagged), tricky_total=len(tricky))
 print(f"CONFIDENT MISTAKES (wrong AND high confidence): {confident_wrong}\n")
 
 # ---------------------------------------------------------------------------
@@ -72,6 +76,7 @@ if planted_file.exists():
         rows.append({"check": check, "planted": len(want), "caught": len(want & got),
                      "recall": f"{len(want & got) / len(want):.0%}", "extra": len(got - want)})
     sc = pd.DataFrame(rows)
+    acc.update(issue_types_caught=int((sc.caught > 0).sum()), issue_types_total=len(sc))
     print(f"ISSUES DETECTED: {(sc.caught > 0).sum()} of {len(sc)} planted problem types")
     print(sc.to_string(index=False) + "\n")
 
@@ -111,3 +116,8 @@ print(f"  Linked to the WRONG person: {int((linked & (events.true_person != even
 print(f"  Left unlinked (person exists but couldn't be matched): {int((has_person & ~linked).sum())}")
 print(f"  Orphans correctly left unlinked: {int((~has_person & ~linked).sum())} of {int((~has_person).sum())}")
 print("  By link method: " + ", ".join(f"{k}: {v}" for k, v in events.link_method.value_counts().items()))
+
+acc.update(real_people=len(real), profiles=len(profiles), exact_profiles=exact, false_merges=int(false_merges),
+           missed_merges=missed, events_with_person=int(has_person.sum()), events_right=right_ev,
+           events_wrong=int((linked & (events.true_person != events.linked_person)).sum()))
+(paths.out("staged") / "accuracy.json").write_text(json.dumps(acc))

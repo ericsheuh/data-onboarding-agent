@@ -36,7 +36,7 @@ _v = tuple(int(x) for x in st.__version__.split(".")[:2])
 WIDE = {"width": "stretch"} if _v >= (1, 46) else {"use_container_width": True}
 
 st.set_page_config(page_title="Data Onboarding Agent", page_icon="🧭", layout="wide",
-                   initial_sidebar_state="expanded")
+                   initial_sidebar_state="auto")  # auto: open on desktop, closed on phones
 st.markdown("<style>button[kind='primary'],button[data-testid='stBaseButton-primary']{background:#2563eb !important;"
             "border-color:#2563eb !important;color:#fff !important}"
             "button[kind='primary']:hover,button[data-testid='stBaseButton-primary']:hover{background:#1d4ed8 !important;"
@@ -52,6 +52,36 @@ st.markdown("<style>button[kind='primary'],button[data-testid='stBaseButton-prim
             "[data-baseweb='checkbox']:has(input[role='switch']:checked) > div:first-child,"
             "[data-baseweb='checkbox']:has(input:checked) > div:first-child{background-color:#2563eb !important}"
             "</style>", unsafe_allow_html=True)
+
+# Public demo: every browser session works in its own copy of the demo clients, so visitors never see each
+# other's runs, decisions or uploads. Copies older than 6 hours are cleaned up. Locally, one shared folder.
+def _secret(name):
+    try:
+        return st.secrets.get(name)
+    except Exception:
+        return None
+
+
+PUBLIC_DEMO = (str(ROOT).startswith("/mount/src") or os.environ.get("PUBLIC_DEMO") == "1"
+               or str(_secret("PUBLIC_DEMO")) == "1")
+if PUBLIC_DEMO:
+    import shutil
+    import tempfile
+    import time
+    import uuid
+    _base = Path(tempfile.gettempdir()) / "onboarding_sessions"
+    if "sid" not in st.session_state:
+        st.session_state["sid"] = uuid.uuid4().hex
+        for old in _base.glob("*") if _base.exists() else []:
+            if old.is_dir() and time.time() - old.stat().st_mtime > 6 * 3600:
+                shutil.rmtree(old, ignore_errors=True)
+    _mine = _base / st.session_state["sid"]
+    schema.use_clients_root(_mine)
+    _mine.touch()  # keeps an active session's folder from being cleaned up
+paths.ensure_sample_clients()  # all four industries are always there (also on the hosted link)
+paths.seed_saved_answers()     # sample clients can replay the AI's saved answers; visitors click Run themselves
+PUBLIC_UPLOAD_NOTE = ("On this public demo, uploads stay in your browser session only and are deleted when "
+                      "you leave. Use synthetic data, never real customer data.")
 
 # ---------------------------------------------------------------------------
 # API key: Streamlit Cloud secrets first, then a local .env file
@@ -109,7 +139,8 @@ def run_steps(steps, live):
             args = [sys.executable, script]
             if uses_ai == "offline" or (uses_ai and not live):
                 args.append("--offline")
-            result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, env=os.environ.copy())
+            env = {**os.environ, "ONBOARDING_CLIENTS_DIR": str(schema.clients_root())}  # this session's clients
+            result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, env=env)
             if result.returncode != 0:
                 row.markdown(f":red[:material/error:] **{label_}**")
                 status.update(label=f"Stopped at: {label_}", state="error")
@@ -150,6 +181,43 @@ def run_summary():
     if len(parts) > 1:
         parts[-1] = "and " + parts[-1]
     return "The agent " + ", ".join(parts) + "."
+
+
+PROBLEM_LABELS = {
+    "date_format": "dates written in mixed formats", "phone_format": "phone numbers in mixed formats",
+    "status_code": "status codes like A, 1 or Former", "opt_in_code": "consent written many ways (Y, granted, 1)",
+    "revenue_text": "amounts stored as text, like $1,234.00", "state_format": "state names mixed with codes",
+    "zip_leading_zero": "ZIP codes that lost their leading zero", "email_missing": "people with no email",
+    "opt_in_blank": "blank consent", "timestamp_future": "events dated in the future",
+    "sensitive_in_notes": "personal data hidden in free-text notes", "email_invalid": "typo'd emails",
+    "revenue_negative": "negative purchase amounts", "hash_invalid": "hashed emails that won't match",
+    "name_format": "names written \"Last, First\"", "century_fixed": "two-digit birth years",
+}
+
+
+def planted_problems():
+    """For sample clients: the problems planted in the data, most common first, in plain words."""
+    truth = paths.truth_dir()
+    f = truth / "planted_checks.csv" if truth else None
+    if not f or not f.exists():
+        return []
+    counts = pd.read_csv(f, dtype=str)["check"].value_counts()
+    return [(PROBLEM_LABELS.get(k, k.replace("_", " ")), int(n)) for k, n in counts.items()]
+
+
+def accuracy():
+    """For sample clients: how the latest results score against the hidden answer key (None for uploads)."""
+    if paths.truth_dir() is None or not RAN:
+        return None
+    f = paths.out("staged") / "accuracy.json"
+    newest = max(_mtime(paths.out("matched") / "profiles.csv"), _mtime(paths.out("mappings") / "proposed_mapping.csv"))
+    if not f.exists() or _mtime(f) < newest:
+        env = {**os.environ, "ONBOARDING_CLIENTS_DIR": str(schema.clients_root())}
+        subprocess.run([sys.executable, "score.py"], cwd=ROOT, capture_output=True, text=True, env=env)
+    try:
+        return json.loads(f.read_text())
+    except Exception:
+        return None
 
 
 def run_and_review(live_):
@@ -246,12 +314,6 @@ def field_option(f):
     return f if meaning == f else f"{f} · {meaning}"
 
 # ---------------------------------------------------------------------------
-# First visit to the hosted demo: replay the saved AI answers (free) so there's something to see
-# ---------------------------------------------------------------------------
-paths.ensure_sample_clients()  # all four industries are always there (also on the hosted link)
-paths.seed_saved_answers()     # sample clients can replay the AI's saved answers; visitors click Run themselves
-
-# ---------------------------------------------------------------------------
 # Where things stand for this client
 #   pending  = nobody has decided yet
 #   saved    = decided, but "Apply" hasn't been clicked yet
@@ -325,7 +387,7 @@ _inputs = [paths.client_root() / "sources.json"] + (
     list((paths.client_root() / "files").glob("*")) if (paths.client_root() / "files").exists() else [])
 STALE_FILES = RAN and max(map(_mtime, _inputs), default=0) > _last
 STALE_SCHEMA = RAN and not STALE_FILES and max(
-    _mtime(paths.client_root() / "schema.json"), _mtime(schema.SHARED_CORE_FILE)) > _last
+    _mtime(paths.client_root() / "schema.json"), _mtime(schema.shared_core_file())) > _last
 
 
 def results_status():
@@ -350,7 +412,7 @@ def results_status():
 def reset_all_runs():
     """Start from scratch: remove every client's run results and Review decisions. Clients, their files,
     their schema settings and the AI's saved answers (for Demo Replay) stay."""
-    for d in schema.CLIENTS.iterdir() if schema.CLIENTS.exists() else []:
+    for d in schema.clients_root().iterdir() if schema.clients_root().exists() else []:
         if not d.is_dir():
             continue
         for f in (d / "out").rglob("*") if (d / "out").exists() else []:
@@ -377,7 +439,7 @@ elif to_decide or to_apply:
 else:
     NEXT = 6
 if "step" not in st.session_state:
-    st.session_state["step"] = NEXT
+    st.session_state["step"] = 1  # every visit starts at the beginning, where the problem is explained
 if st.session_state["step"] == 3:  # the old Run Agent step now lives in Target Schema
     st.session_state["step"] = 2
 if st.session_state["step"] in (5, 7):  # Check Results and Export are now tabs in Results
@@ -432,6 +494,12 @@ with st.sidebar:
     if not RAN:
         st.caption("Steps 3–4 open up after the agent runs.")
     st.caption("Demo data is synthetic.")
+    st.divider()
+    st.markdown("**Built by Eric Shia**  \n"
+                "[LinkedIn](https://www.linkedin.com/in/ericshia/) · "
+                "[GitHub](https://github.com/ericsheuh/data-onboarding-agent) · "
+                "[How it works](https://github.com/ericsheuh/data-onboarding-agent#readme)")
+    st.caption("A portfolio project: Python, Streamlit and Claude.")
 
 
 def modeled_on_md(t):
@@ -507,8 +575,21 @@ def source_columns():
 # STEP 1 · Add data
 # ===========================================================================
 if step == 1:
+    with st.container(border=True, key="why_box"):
+        w1, w2, w3 = st.columns(3)
+        w1.markdown("**The problem**")
+        w1.caption("When a company onboards onto a data platform (a CDP, CRM or ad platform), its data comes from "
+                   "systems that name and format everything differently. Problems like missing emails, unclear "
+                   "consent and duplicate people usually surface weeks in, delaying go-live.")
+        w2.markdown("**What the agent does**")
+        w2.caption("On day one, it maps each column to the target schema, cleans the values, merges duplicate "
+                   "people and links their activity. It fixes what has one right answer, and sends the "
+                   "judgment calls to a person.")
+        w3.markdown("**Who it's for**")
+        w3.caption("Implementation, solutions and onboarding teams who get a new client's data exports and need "
+                   "them load-ready, with a clear list of what the client still has to fix.")
     t1, t2 = st.columns([4, 1.3], vertical_alignment="bottom") if _v >= (1, 36) else st.columns([4, 1.3])
-    t1.subheader("Step 1 · Select an Existing Client or Create a New Client")
+    t1.subheader("Step 1 · Pick a client or create a new one")
     if t2.button("Reset all past runs", key="reset_all", **WIDE,
                  help="Clear every client's results and Review decisions, so you start from scratch."):
         st.session_state["confirm_reset"] = True
@@ -553,6 +634,28 @@ if step == 1:
                                                    key="s1_main", **WIDE):
             go(2)
         if srcs:
+            st.markdown("#### What the agent is up against")
+            ds = paths.dataset_key()
+            meta = {}
+            try:
+                meta = json.loads((paths.DATASETS / ds / "sources.json").read_text()) if ds else {}
+            except Exception:
+                pass
+            if meta.get("description"):
+                st.caption(meta["description"] + " The files below are what the client sent, as is.")
+            probs = planted_problems()
+            if probs:
+                st.markdown("**Problems hidden in this data**" + (f" (top 6 of {len(probs)} kinds)" if len(probs) > 6 else ""))
+                top = probs[:6]
+                half = (len(top) + 1) // 2
+                pc1, pc2 = st.columns(2)
+                pc1.markdown("\n".join(f"- **{n:,}** {lbl}" for lbl, n in top[:half]))
+                pc2.markdown("\n".join(f"- **{n:,}** {lbl}" for lbl, n in top[half:]))
+            people = next((x for x in srcs if x["role"] == "people"), srcs[0])
+            pf = paths.files_dir() / people["file"]
+            if pf.exists():
+                st.caption(f"First rows of **{people['file']}** ({people['role']}):")
+                st.dataframe(pd.read_csv(pf, dtype=str, keep_default_na=False).head(8), hide_index=True, **WIDE)
             with st.expander(f"Files for {client} ({len(srcs)})"):
                 for s in srcs:
                     f = paths.files_dir() / s["file"]
@@ -569,6 +672,8 @@ if step == 1:
         else:
             st.info("This client has no files yet. Upload some below.")
         with st.expander(f"Upload more files to {client}", expanded=not srcs):
+            if PUBLIC_DEMO:
+                st.caption(PUBLIC_UPLOAD_NOTE)
             uploads = st.file_uploader("Upload Files (.csv)", type=["csv"], accept_multiple_files=True, key="up_existing")
             roles = {up.name: st.radio(f"{up.name} holds", ["people", "events"], horizontal=True,
                                        key=f"role_x_{up.name}") for up in uploads or []}
@@ -588,6 +693,8 @@ if step == 1:
             st.caption("All fields are required (*).")
         new_client = st.text_input("New Client Name *", placeholder="Acme Retail")
         name_slot = st.empty()
+        if PUBLIC_DEMO:
+            st.caption(PUBLIC_UPLOAD_NOTE)
         uploads = st.file_uploader("Upload Files (.csv) *", type=["csv"], accept_multiple_files=True, key="up_new")
         file_slot = st.empty()
         roles = {up.name: st.radio(f"{up.name} holds", ["people", "events"], horizontal=True,
@@ -1316,6 +1423,23 @@ elif step == 6:
                 "Download everything (.zip)", zip_bytes(), file_name=f"{slug}_cleaned_data.zip",
                 mime="application/zip", type="primary", key="s6_zip", **WIDE)
 
+        acc = accuracy()
+        if acc:
+            with st.container(border=True, key="acc_box"):
+                st.markdown("**How well did the agent do?** This sample has a hidden answer key, so the results "
+                            "can be checked, not eyeballed.")
+                m1, m2, m3, m4 = st.columns(4)
+                m1.metric("Columns mapped correctly", f"{acc['mapping_right']} of {acc['mapping_total']}")
+                if "tricky_total" in acc:
+                    m2.metric("Tricky columns sent to a person", f"{acc['tricky_flagged']} of {acc['tricky_total']}")
+                m3.metric("False merges", f"{acc['false_merges']}",
+                          help="Two different people wrongly joined into one profile: the most damaging mistake.")
+                ev_pct = acc["events_right"] / max(acc["events_with_person"], 1)
+                m4.metric("Events linked correctly", f"{ev_pct:.0%}",
+                          help=f"{acc['events_wrong']} linked to the wrong person; the rest were left unlinked "
+                               "rather than guessed.")
+                if st.button("See the full accuracy check", key="acc_more"):
+                    go(SCORE_STEP)
         tab_r, tab_ba, tab_ex = st.tabs(["Readiness report", "Before and after", "Export files"])
         with tab_r:
             st.markdown(f"#### {r['label']}")
@@ -1484,7 +1608,7 @@ elif step == SCORE_STEP:
                    "measure how well the agent did. A real customer has no answer key.")
         if st.button("Run the accuracy check", type="primary"):
             out = subprocess.run([sys.executable, "score.py"], cwd=ROOT, capture_output=True, text=True,
-                                 env=os.environ.copy())
+                                 env={**os.environ, "ONBOARDING_CLIENTS_DIR": str(schema.clients_root())})
             st.code(out.stdout or out.stderr)
     if st.button("← Back to Results"):
         go(6)
