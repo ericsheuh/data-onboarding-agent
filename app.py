@@ -37,7 +37,7 @@ _v = tuple(int(x) for x in st.__version__.split(".")[:2])
 WIDE = {"width": "stretch"} if _v >= (1, 46) else {"use_container_width": True}
 
 st.set_page_config(page_title="Data Onboarding Agent", page_icon="🧭", layout="wide",
-                   initial_sidebar_state="auto")  # auto: open on desktop, closed on phones
+                   initial_sidebar_state="collapsed")  # no sidebar: steps are a bar across the top
 st.markdown("<style>button[kind='primary'],button[data-testid='stBaseButton-primary']{background:#000080 !important;"
             "border-color:#000080 !important;color:#fff !important}"
             "button[kind='primary']:hover,button[data-testid='stBaseButton-primary']:hover{background:#000060 !important;"
@@ -508,10 +508,9 @@ if RAN:
               delta=f"+{GAIN} from your review" if GAIN else None)
     h2.caption(f"Not ready: {OPEN_TXT} in Review" if OPEN_TXT else r["label"])
 
-# Left navigation: a plain numbered list. Current step = blue; steps you can't use yet (before the
-# agent has run) = faded. Status text appears only where a step needs you.
-css = ["[data-testid='stSidebar'] [class*='st-key-stepbtn_'] button{justify-content:flex-start !important}",
-       "[data-testid='stSidebar'] [class*='st-key-stepbtn_'] button *{justify-content:flex-start !important;text-align:left !important}"]
+# Step bar: four buttons across the top, under the header. Current step = pressed in; steps you can't use
+# yet (before the agent has run) = faded. A short count appears where a step needs you.
+css = [".stApp [class*='st-key-stepbtn_'] button{min-height:2.6rem}"]
 for n in STEPS:
     sel = f".st-key-stepbtn_{n} button"
     if n == step:
@@ -522,28 +521,52 @@ for n in STEPS:
         css.append(f"{sel}{{opacity:0.45}}")
 st.markdown("<style>" + "".join(css) + "</style>", unsafe_allow_html=True)
 
-with st.sidebar:
-    st.markdown("### Workflow")
-    st.caption(f"Client: **{client}**")
-    for n, name in STEPS.items():
-        status = ""
+# The pitch (problem / what it does / who it's for): same place on every page so nothing jumps.
+# Open on a visitor's first view; folded into one bar once they move past Add Data.
+if step != 1:
+    st.session_state["about_seen"] = True
+with st.expander("About this demo",
+                 expanded=not st.session_state.get("about_seen", False)):
+    with st.container(border=True, key="why_box"):
+            w1, w2, w3 = st.columns(3)
+            w1.markdown("**The problem**")
+            w1.caption("When a company onboards a new client, the data rarely arrives ready to load: fields are "
+                       "formatted inconsistently, records are duplicated, and every system uses its own field names "
+                       "and codes. These issues create workflow bottlenecks that delay integrations and block go-live. "
+                       "Mapping and cleaning it by hand to fit the company's target schema can take days or weeks.")
+            w2.markdown("**What the agent does**")
+            w2.caption("It maps the client's columns to your target schema, cleans and standardizes the values, merges "
+                       "duplicate records and links activity to the right person. Anything it isn't sure about comes "
+                       "to you to decide.")
+            w3.markdown("**Who it's for**")
+            w3.caption("Onboarding, implementation and solutions teams who need a new client's data ready to load, "
+                       "without spending weeks cleaning it by hand.")
+
+st.markdown(
+    "<div class='y2k-status'>"
+    "<span class='cell'>Built by <b>Eric Shia</b></span>"
+    "<span class='cell'><a href='https://www.linkedin.com/in/ericshia/' target='_blank'>LinkedIn</a></span>"
+    "<span class='cell'><a href='https://github.com/ericsheuh/data-onboarding-agent' target='_blank'>GitHub</a></span>"
+    "<span class='cell wide'><a href='https://github.com/ericsheuh/data-onboarding-agent#readme' target='_blank'>"
+    "How it works</a></span>"
+    "<span class='cell grow wide'>A portfolio project in Python, Streamlit and Claude</span>"
+    "<span class='cell wide'>Demo data is synthetic</span>"
+    "</div>", unsafe_allow_html=True)
+
+with st.container(key="stepbar"):
+    for col, (n, name) in zip(st.columns(len(STEPS)), STEPS.items()):
+        count, tip = "", None
         if n == 1 and not HAS_FILES:
-            status = " · start here"
+            tip = "Start here"
         elif n == 2 and HAS_FILES and not RAN:
-            status = " · ready to run"
+            tip = "Ready to run the agent"
         elif n == 4 and (to_decide or to_apply):
-            status = f" · {OPEN_TXT}"
-        if st.button(f"{SHOWN[n]}\\. {name}{status}", key=f"stepbtn_{n}", **WIDE):
+            count, tip = f" ({to_decide + to_apply})", OPEN_TXT.capitalize() + " in Review"
+        elif n >= 4 and not RAN:
+            tip = "Opens after the agent runs"
+        if col.button(f"{SHOWN[n]}\\. {name}{count}", key=f"stepbtn_{n}", help=tip, **WIDE):
             go(n)
-    if not RAN:
-        st.caption("Steps 3–4 open up after the agent runs.")
-    st.caption("Demo data is synthetic.")
-    st.divider()
-    st.markdown("**Built by Eric Shia**  \n"
-                "[LinkedIn](https://www.linkedin.com/in/ericshia/) · "
-                "[GitHub](https://github.com/ericsheuh/data-onboarding-agent) · "
-                "[How it works](https://github.com/ericsheuh/data-onboarding-agent#readme)")
-    st.caption("A portfolio project: Python, Streamlit and Claude.")
+    st.caption(f"Client: **{client}**" + ("  ·  Steps 3–4 open up after the agent runs." if not RAN else ""))
 
 
 def modeled_on_md(t):
@@ -619,20 +642,6 @@ def source_columns():
 # STEP 1 · Add data
 # ===========================================================================
 if step == 1:
-    with st.container(border=True, key="why_box"):
-        w1, w2, w3 = st.columns(3)
-        w1.markdown("**The problem**")
-        w1.caption("When a company onboards a new client, the data rarely arrives ready to load: fields are "
-                   "formatted inconsistently, records are duplicated, and every system uses its own field names "
-                   "and codes. These issues create workflow bottlenecks that delay integrations and block go-live. "
-                   "Mapping and cleaning it by hand to fit the company's target schema can take days or weeks.")
-        w2.markdown("**What the agent does**")
-        w2.caption("It maps the client's columns to your target schema, cleans and standardizes the values, merges "
-                   "duplicate records and links activity to the right person. Anything it isn't sure about comes "
-                   "to you to decide.")
-        w3.markdown("**Who it's for**")
-        w3.caption("Onboarding, implementation and solutions teams who need a new client's data ready to load, "
-                   "without spending weeks cleaning it by hand.")
     t1, t2 = st.columns([4, 1.3], vertical_alignment="bottom") if _v >= (1, 36) else st.columns([4, 1.3])
     t1.subheader("Step 1 · Pick a client or create a new one")
     has_runs = any_past_runs()

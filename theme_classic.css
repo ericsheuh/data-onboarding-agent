@@ -204,3 +204,26 @@
 /* The local "Deploy" button isn't part of the app */
 .stApp [data-testid="stAppDeployButton"] { display: none !important; }
 .stApp [data-testid="stToolbar"] { background: transparent !important; }
+
+/* No sidebar: the steps are a bar across the top of the window */
+.stApp :is([data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stExpandSidebarButton"],
+           [data-testid="stSidebarCollapseButton"]) { display: none !important; }
+.stApp .st-key-stepbar { border-bottom: 1px solid #808080; box-shadow: 0 1px 0 #ffffff; padding-bottom: 0.4rem; margin-bottom: 0.4rem; }
+
+/* Status bar pinned to the bottom of the screen, like the bottom strip of a classic program */
+.y2k-status {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 999990;
+  display: flex; gap: 3px; align-items: stretch;
+  background: #c0c0c0; padding: 3px 4px;
+  border-top: 2px solid; border-color: #ffffff;
+  box-shadow: 0 -1px 0 #808080;
+  font: 12px Tahoma, Verdana, Geneva, sans-serif; color: #000000;
+}
+.y2k-status .cell {
+  padding: 2px 8px; white-space: nowrap;
+  border: 1px solid; border-color: #808080 #ffffff #ffffff #808080;
+}
+.y2k-status .cell.grow { flex: 1; }
+.y2k-status a { color: #0000ee !important; }
+.stApp [data-testid="stMainBlockContainer"] { margin-bottom: 3rem; }
+@media (max-width: 640px) { .y2k-status .wide { display: none; } }

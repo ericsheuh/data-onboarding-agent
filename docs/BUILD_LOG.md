@@ -598,3 +598,15 @@ The accuracy check grades each source column against the sample's answer key, so
 ## 2026-12-10 - Reset All Past Runs only when there's something to reset
 - The button is grayed out until a client has run results (last run, a mapping or matched profiles) or Review decisions. Saved Claude answers and the seeded demo report don't count.
 - The hover text says "Nothing to reset yet. Run the agent first." Tested: fresh session disabled → after a run enabled → after reset disabled again.
+
+## 2026-12-10 - Steps move from the sidebar to a bar across the top
+- The sidebar is gone. Four equal step buttons sit under the header: the current one pressed in, Review and Results faded until the agent runs. Review shows a short count, e.g. "3. Review (6)"; the full status ("5 open, 1 to apply in Review") is the hover text.
+- "Client: <name>" (and "Steps 3–4 open up after the agent runs" before a run) sits under the bar.
+- The "Built by Eric Shia · LinkedIn · GitHub · How it works" line and "Demo data is synthetic" moved under the intro in the header.
+- Sidebar and its open/close arrow are hidden. Content now uses the full width (wider tables). On phones the steps stack at the top instead of hiding behind the sidebar arrow.
+- Checked on 1.50 and 1.68 and on a phone-size screen.
+- The Problem / What the agent does / Who it's for boxes now sit above the step bar, on Add Data only (the first page), so the pitch comes before the steps.
+
+## 2026-12-10 - Status bar for credits; collapsible About section
+- Credits moved from the header to a status bar pinned to the bottom of the screen: Built by Eric Shia | LinkedIn | GitHub | How it works | A portfolio project in Python, Streamlit and Claude | Demo data is synthetic. Beveled gray strip with sunken cells; on phones only the name, LinkedIn and GitHub show.
+- The Problem / What the agent does / Who it's for boxes are in a collapsible "About this demo" section (label shortened from "About this demo: the problem, ...") above the step bar, in the same place on every page so the layout no longer jumps between steps. It's open on a visitor's first view and folds into one bar once they move past Add Data (they can reopen it anytime).
