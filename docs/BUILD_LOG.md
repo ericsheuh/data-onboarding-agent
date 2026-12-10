@@ -610,3 +610,4 @@ The accuracy check grades each source column against the sample's answer key, so
 ## 2026-12-10 - Status bar for credits; collapsible About section
 - Credits moved from the header to a status bar pinned to the bottom of the screen: Built by Eric Shia | LinkedIn | GitHub | How it works | A portfolio project in Python, Streamlit and Claude | Demo data is synthetic. Beveled gray strip with sunken cells; on phones only the name, LinkedIn and GitHub show.
 - The Problem / What the agent does / Who it's for boxes are in a collapsible "About this demo" section (label shortened from "About this demo: the problem, ...") above the step bar, in the same place on every page so the layout no longer jumps between steps. It's open on a visitor's first view and folds into one bar once they move past Add Data (they can reopen it anytime).
+- Header tagline: "Cleans and standardizes a client's data so it's ready to load, and flags only the decisions that need your review."

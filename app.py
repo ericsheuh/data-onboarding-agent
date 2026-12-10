@@ -490,8 +490,8 @@ seen.add(step)
 # ---------------------------------------------------------------------------
 st.title("Data Onboarding Agent")
 h1, h2 = st.columns([3, 1])
-h1.caption("Turns a new client's messy data exports into clean, standardized, load-ready data, and flags only "
-           "the decisions that need your review.")
+h1.caption("Cleans and standardizes a client's data so it's ready to load, and flags only the decisions that need "
+           "your review.")
 h1.caption("**How the demo works:** pick a demo client, check the schema and run the agent, answer what it flags, "
            "then download the results. About 2 minutes.")
 TEMPLATE_KEY = schema.client_template() or "general"
