@@ -507,3 +507,16 @@ saved AI answers come from their first real Live run.
 - **Results:** a "How well did the agent do?" strip for sample clients (columns mapped correctly, tricky columns sent to a person, false merges, events linked correctly), with a link to the full accuracy check. score.py now also writes out/staged/accuracy.json.
 - The accuracy check now scores the session's own client (it was missing the session folder).
 - Step 1 heading is now sentence case. The sidebar starts collapsed on phones.
+
+## 2026-12-10 - Design decisions tab + score change from review
+- Results has a fourth tab, "Design decisions": seven short entries on what the agent does and why (competing-column guardrail, false merge worse than missed, nothing guessed, nothing silently dropped, grounded report, fixed core with flexible templates, answer-key measurement).
+- After every full run the readiness score is saved (out/staged/baseline_score.json). Once review decisions are applied, the header score shows the gain (e.g. "+5 from your review"), and the Readiness report tab says "Your review raised the score from 90 to 95." Tested on Retail: 90 → 95.
+
+## 2026-12-10 - Design decisions tab removed
+- Removed the Design decisions tab from Results. The decisions stay in the README (linked as "How it works") and in this build log. The score-change display stays.
+
+## 2026-12-10 - Results labels
+- "Download everything (.zip)" is now "Download All (.zip)". Tabs are now "Readiness Report", "Before and After", "Export Files".
+
+## 2026-12-10 - Rewrote the intro boxes on Add Data
+- The problem / What the agent does / Who it's for rewritten in Eric's wording: more operational and conversational, and shorter.

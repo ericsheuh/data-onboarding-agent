@@ -224,7 +224,19 @@ def run_and_review(live_):
     """Run the whole agent, then open Review with a one-line summary."""
     if run_steps(FULL_RUN, live_):
         st.session_state["run_summary"] = run_summary()
+        try:  # the score before your review, so the change your decisions make can be shown
+            (paths.out("staged") / "baseline_score.json").write_text(
+                json.dumps({"score": readiness.compute()["score"]}))
+        except Exception:
+            pass
         go(4)
+
+
+def baseline_score():
+    try:
+        return json.loads((paths.out("staged") / "baseline_score.json").read_text())["score"]
+    except Exception:
+        return None
 
 
 def outputs_exist():
@@ -463,7 +475,10 @@ OPEN_TXT = ", ".join(x for x in (f"{to_decide} open" if to_decide else "",
 TEMPLATE = schema.load_template(TEMPLATE_KEY)
 if RAN:
     r = readiness.compute(ROOT)
-    h2.metric("Readiness score", f"{r['score']}/100", help=r["label"])
+    BASE = baseline_score()
+    GAIN = r["score"] - BASE if BASE is not None and r["score"] > BASE else 0
+    h2.metric("Readiness score", f"{r['score']}/100", help=r["label"],
+              delta=f"+{GAIN} from your review" if GAIN else None)
     h2.caption(f"Not ready: {OPEN_TXT} in Review" if OPEN_TXT else r["label"])
 
 # Left navigation: a plain numbered list. Current step = blue; steps you can't use yet (before the
@@ -578,16 +593,17 @@ if step == 1:
     with st.container(border=True, key="why_box"):
         w1, w2, w3 = st.columns(3)
         w1.markdown("**The problem**")
-        w1.caption("When a company onboards onto a data platform (a CDP, CRM or ad platform), its data comes from "
-                   "systems that name and format everything differently. Problems like missing emails, unclear "
-                   "consent and duplicate people usually surface weeks in, delaying go-live.")
+        w1.caption("When a company onboards a new client, the data rarely arrives ready to load: fields are "
+                   "formatted inconsistently, records are duplicated, and every system uses its own field names "
+                   "and codes. These issues create workflow bottlenecks that delay integrations and block go-live. "
+                   "Mapping and cleaning it by hand to fit the company's target schema can take days or weeks.")
         w2.markdown("**What the agent does**")
-        w2.caption("On day one, it maps each column to the target schema, cleans the values, merges duplicate "
-                   "people and links their activity. It fixes what has one right answer, and sends the "
-                   "judgment calls to a person.")
+        w2.caption("It maps the client's columns to your target schema, cleans and standardizes the values, merges "
+                   "duplicate records and links activity to the right person. Anything it isn't sure about comes "
+                   "to you to decide.")
         w3.markdown("**Who it's for**")
-        w3.caption("Implementation, solutions and onboarding teams who get a new client's data exports and need "
-                   "them load-ready, with a clear list of what the client still has to fix.")
+        w3.caption("Onboarding, implementation and solutions teams who need a new client's data ready to load, "
+                   "without spending weeks cleaning it by hand.")
     t1, t2 = st.columns([4, 1.3], vertical_alignment="bottom") if _v >= (1, 36) else st.columns([4, 1.3])
     t1.subheader("Step 1 · Pick a client or create a new one")
     if t2.button("Reset all past runs", key="reset_all", **WIDE,
@@ -1416,11 +1432,11 @@ elif step == 6:
             g1, g2, _ = st.columns([1.4, 1.4, 2])
             if g1.button("Go to Review →", type="primary", key="s6_main", **WIDE):
                 go(4)
-            g2.download_button("Download everything (.zip)", zip_bytes(), file_name=f"{slug}_cleaned_data.zip",
+            g2.download_button("Download All (.zip)", zip_bytes(), file_name=f"{slug}_cleaned_data.zip",
                                mime="application/zip", key="s6_zip", **WIDE)
         else:
             st.columns([1.4, 3])[0].download_button(
-                "Download everything (.zip)", zip_bytes(), file_name=f"{slug}_cleaned_data.zip",
+                "Download All (.zip)", zip_bytes(), file_name=f"{slug}_cleaned_data.zip",
                 mime="application/zip", type="primary", key="s6_zip", **WIDE)
 
         acc = accuracy()
@@ -1440,9 +1456,13 @@ elif step == 6:
                                "rather than guessed.")
                 if st.button("See the full accuracy check", key="acc_more"):
                     go(SCORE_STEP)
-        tab_r, tab_ba, tab_ex = st.tabs(["Readiness report", "Before and after", "Export files"])
+        tab_r, tab_ba, tab_ex = st.tabs(["Readiness Report", "Before and After", "Export Files"])
         with tab_r:
             st.markdown(f"#### {r['label']}")
+            if GAIN:
+                st.caption(f"Your review raised the score from {BASE} to {r['score']}.")
+            elif OPEN_TXT:
+                st.caption("Answering the open decisions in Review raises the score.")
             with st.expander("What's behind this score?", expanded=True):
                 for c in r["components"]:
                     st.progress(c["share"], text=f"{c['component']}: {c['points']}/{c['weight']} · {c['gap']}")
