@@ -420,6 +420,20 @@ def results_status():
                 st.rerun()
 
 
+def any_past_runs() -> bool:
+    """True if any client has run results or Review decisions to clear."""
+    for d in schema.clients_root().iterdir() if schema.clients_root().exists() else []:
+        if not d.is_dir():
+            continue
+        if (d / "reviews.json").exists():
+            return True
+        # a run leaves these behind (saved answers and the seeded report don't count)
+        if any((d / "out" / f).exists() for f in ("staged/last_run.json", "mappings/proposed_mapping.csv",
+                                                  "matched/profiles.csv")):
+            return True
+    return False
+
+
 def reset_all_runs():
     """Start from scratch: remove every client's run results and Review decisions. Demo clients and clients
     that have been run keep their files, schema settings and the AI's saved answers (for Demo Replay).
@@ -621,8 +635,10 @@ if step == 1:
                    "without spending weeks cleaning it by hand.")
     t1, t2 = st.columns([4, 1.3], vertical_alignment="bottom") if _v >= (1, 36) else st.columns([4, 1.3])
     t1.subheader("Step 1 · Pick a client or create a new one")
-    if t2.button("Reset All Past Runs", key="reset_all", **WIDE,
-                 help="Clear every client's results and Review decisions, so you start from scratch."):
+    has_runs = any_past_runs()
+    if t2.button("Reset All Past Runs", key="reset_all", **WIDE, disabled=not has_runs,
+                 help="Clear every client's results and Review decisions, so you start from scratch."
+                      if has_runs else "Nothing to reset yet. Run the agent first."):
         st.session_state["confirm_reset"] = True
     if st.session_state.get("confirm_reset"):
         with st.container(border=True, key="win_reset"):

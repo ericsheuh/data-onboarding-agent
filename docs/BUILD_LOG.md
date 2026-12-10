@@ -594,3 +594,7 @@ The accuracy check grades each source column against the sample's answer key, so
 - Expander frames are 1px dark gray, so they show on gray and white alike. This fixes the open Details in Review rows, which only showed a left edge.
 - Hid the local "Deploy" button.
 - Checked every page on Streamlit 1.50 and 1.68.
+
+## 2026-12-10 - Reset All Past Runs only when there's something to reset
+- The button is grayed out until a client has run results (last run, a mapping or matched profiles) or Review decisions. Saved Claude answers and the seeded demo report don't count.
+- The hover text says "Nothing to reset yet. Run the agent first." Tested: fresh session disabled → after a run enabled → after reset disabled again.
