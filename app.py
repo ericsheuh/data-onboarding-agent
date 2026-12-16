@@ -573,6 +573,78 @@ seen.add(step)
 # Header: client, readiness score, and the step bar
 # ---------------------------------------------------------------------------
 st.title("Data Onboarding Agent")
+
+NEW_CLIENT = "+ New Client"
+ABOUT = [  # the pitch: shown in Help > About This Demo, and on a visitor's first view
+    ("The problem", "When a company onboards a new client, the data rarely arrives ready to load: fields are "
+                    "formatted inconsistently, records are duplicated, and every system uses its own field names "
+                    "and codes. These issues create workflow bottlenecks that delay integrations and block go-live. "
+                    "Mapping and cleaning it by hand to fit the company's target schema can take days or weeks."),
+    ("What the agent does", "It maps the client's columns to your target schema, cleans and standardizes the "
+                            "values, merges duplicate records and links activity to the right person. Anything it "
+                            "isn't sure about comes to you to decide."),
+    ("Who it's for", "Onboarding, implementation and solutions teams who need a new client's data ready to load, "
+                     "without spending weeks cleaning it by hand."),
+]
+
+
+@st.dialog("About This Demo")
+def about_dialog():
+    for title, text in ABOUT:
+        st.markdown(f"**{title}**")
+        st.caption(text)
+    st.caption("**How the demo works:** pick a demo client, check the schema and run the agent, answer what it "
+               "flags, then download the results. About 2 minutes.")
+    _, ok = st.columns([3, 1])
+    if ok.button("OK", type="primary", key="about_ok", **WIDE):
+        st.rerun()
+
+
+@st.dialog("Reset All Past Runs")
+def reset_dialog():
+    st.markdown("**Reset all past runs?**")
+    st.caption("This clears the results, scores and Review decisions for every client, and puts each client back on "
+               "its recommended template. Clients you created that were never run are removed. The demo clients, "
+               "and clients that have been run, keep their files and custom fields.")
+    _, yes, no = st.columns([0.6, 1.6, 1])
+    if yes.button("Yes, Reset Everything", type="primary", key="reset_yes", **WIDE):
+        reset_all_runs()
+        for k in ("step", "seen"):
+            st.session_state.pop(k, None)
+        st.session_state["step"] = 1
+        st.rerun()
+    if no.button("Cancel", key="reset_no", **WIDE):
+        st.rerun()
+
+
+# Menu bar, like any desktop program: File, View, Help
+with st.container(key="menubar"):
+    m_file, m_view, m_help, _ = st.columns([0.55, 0.6, 0.6, 10])
+    with m_file.popover("File"):
+        if st.button("New Client", key="menu_new", **WIDE):
+            st.session_state["s1_pick"] = NEW_CLIENT
+            go(1)
+        _has_runs = any_past_runs()
+        if st.button("Reset All Past Runs...", key="menu_reset", disabled=not _has_runs, **WIDE,
+                     help=None if _has_runs else "Nothing to reset yet. Run the agent first."):
+            st.session_state["open_reset"] = True
+            st.rerun()
+    with m_view.popover("View"):
+        for _n, _name in STEPS.items():
+            if st.button(f"{SHOWN[_n]}\\. {_name}", key=f"menu_step_{_n}", disabled=_n >= 4 and not RAN, **WIDE):
+                go(_n)
+    with m_help.popover("Help"):
+        if st.button("About This Demo...", key="menu_about", **WIDE):
+            st.session_state["open_about"] = True
+            st.rerun()
+        st.link_button("How It Works", "https://github.com/ericsheuh/data-onboarding-agent#readme", **WIDE)
+        st.link_button("Privacy", "https://github.com/ericsheuh/data-onboarding-agent/blob/main/PRIVACY.md", **WIDE)
+if st.session_state.pop("open_reset", False):
+    reset_dialog()
+if st.session_state.pop("open_about", False) or not st.session_state.get("about_seen"):
+    st.session_state["about_seen"] = True  # a visitor's first view opens About once, like a welcome window
+    about_dialog()
+
 h1 = st.container()
 h1.caption("Cleans and standardizes a client's data so it's ready to load, and flags only the decisions that need "
            "your review.")
@@ -613,27 +685,6 @@ css.append("@media (max-width: 640px){.stApp .st-key-stepbar [class*='st-key-ste
            "border-color:#ffffff #404040 #404040 #ffffff !important;border-radius:0 !important;margin:0 !important}"
            "}")
 st.markdown("<style>" + "".join(css) + "</style>", unsafe_allow_html=True)
-
-# The pitch (problem / what it does / who it's for): same place on every page so nothing jumps.
-# Open on a visitor's first view; folded into one bar once they move past Add Data.
-if step != 1:
-    st.session_state["about_seen"] = True
-with st.expander("About this demo",
-                 expanded=not st.session_state.get("about_seen", False)):
-    with st.container(border=True, key="why_box"):
-            w1, w2, w3 = st.columns(3)
-            w1.markdown("**The problem**")
-            w1.caption("When a company onboards a new client, the data rarely arrives ready to load: fields are "
-                       "formatted inconsistently, records are duplicated, and every system uses its own field names "
-                       "and codes. These issues create workflow bottlenecks that delay integrations and block go-live. "
-                       "Mapping and cleaning it by hand to fit the company's target schema can take days or weeks.")
-            w2.markdown("**What the agent does**")
-            w2.caption("It maps the client's columns to your target schema, cleans and standardizes the values, merges "
-                       "duplicate records and links activity to the right person. Anything it isn't sure about comes "
-                       "to you to decide.")
-            w3.markdown("**Who it's for**")
-            w3.caption("Onboarding, implementation and solutions teams who need a new client's data ready to load, "
-                       "without spending weeks cleaning it by hand.")
 
 import html as _html
 SCORE_CELL = ""
@@ -875,36 +926,14 @@ def done_picking(key: str) -> None:
 # STEP 1 · Add data
 # ===========================================================================
 if step == 1:
-    t1, t2 = st.columns([4, 1.3], vertical_alignment="bottom") if _v >= (1, 36) else st.columns([4, 1.3])
-    t1.subheader("Step 1 · Pick a client or create a new one")
-    has_runs = any_past_runs()
-    if t2.button("Reset All Past Runs", key="reset_all", **WIDE, disabled=not has_runs,
-                 help="Clear every client's results and Review decisions, so you start from scratch."
-                      if has_runs else "Nothing to reset yet. Run the agent first."):
-        st.session_state["confirm_reset"] = True
-    if st.session_state.get("confirm_reset"):
-        with st.container(border=True, key="win_reset"):
-            st.markdown("**Reset all past runs?** This clears the results, scores and Review decisions for "
-                        "every client, and puts each client back on its recommended template. Clients you created "
-                        "that were never run are removed. The demo clients, and clients that have been run, keep "
-                        "their files and custom fields.")
-            c1, c2, _ = st.columns([1.3, 1, 3])
-            if c1.button("Yes, Reset Everything", type="primary", key="reset_yes", **WIDE):
-                reset_all_runs()
-                for k in ("confirm_reset", "step", "seen"):
-                    st.session_state.pop(k, None)
-                st.session_state["step"] = 1
-                st.rerun()
-            if c2.button("Cancel", key="reset_no", **WIDE):
-                st.session_state.pop("confirm_reset", None)
-                st.rerun()
+    st.subheader("Step 1 · Pick a client or create a new one")
     srcs = paths.sources()
     clients = schema.list_clients()
     if client not in clients:
         clients.append(client)
 
     # One dropdown: the existing clients, plus an option to add a new one
-    NEW = "+ New Client"
+    NEW = NEW_CLIENT
     # keep the dropdown in step with the active client when it changes elsewhere (or a client was just made)
     if (st.session_state.pop("s1_sync_pick", False) or st.session_state.get("s1_last_client") != client
             or st.session_state.get("s1_pick") not in clients + [NEW]):
@@ -999,7 +1028,8 @@ if step == 1:
         file_slot = st.empty()
         roles = {name: st.radio(f"{name} holds", ["people", "events"], horizontal=True,
                                 key=f"role_n_{name}") for name, _ in uploads}
-        if st.button("Create Client and Add Files", type="primary", key="s1_up_n"):
+        _, s1n_main = footer("s1n")
+        if s1n_main.button("Create Client and Add Files", type="primary", key="s1_up_n", **WIDE):
             name = new_client.strip()
             if not name:
                 field_error(name_slot, "Enter a client name.", "new_client_name")
@@ -1166,7 +1196,7 @@ elif step == 2:
     for col, (k, t) in zip(st.columns(len(TEMPLATES)), TEMPLATES.items()):
         with col.container(border=True, key=f"tplcard_{k}"):
             # name on the left, "Recommended" on the right of the same line
-            rec_tag = ("<span style='color:#000080;font-size:0.75rem;font-weight:600;white-space:nowrap'>"
+            rec_tag = ("<span style='color:#000080;font-size:12px;font-weight:600;white-space:nowrap'>"
                        "Recommended</span>") if k == REC_KEY and HAS_FILES else ""
             st.markdown(f"<div style='display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap'>"
                         f"<b style='white-space:nowrap'>{t['name'].split(' / ')[0]}</b>{rec_tag}</div>", unsafe_allow_html=True)
@@ -1182,7 +1212,7 @@ elif step == 2:
     t = TEMPLATES[view]
     with st.container(border=True, key="win_tpldetail"):
         x = st.container()
-        x.markdown(f"<b>{t['name']}</b>" + ("  ·  <b style='color:#000080'>Recommended for this data</b>"
+        x.markdown(f"#### {t['name']}" + ("  ·  <span style='color:#000080'>Recommended for this data</span>"
                    if view == REC_KEY and HAS_FILES else ""), unsafe_allow_html=True)
         x.caption(t.get("description", ""))
         if view == REC_KEY and REC_WHY:
@@ -1401,7 +1431,6 @@ elif step == 2:
             extra_rows(OWN_FIELDS, "Custom", "added for this client")
         else:
             st.caption("None yet. Add one below, or from a Review card.")
-    st.write("")
 
     with st.expander(f"Add a core field for all clients ({len(SHARED_FIELDS)} added)"):
         st.caption("For a field every client should have, like a country. It's added to **every** client's "
@@ -1429,7 +1458,7 @@ elif step == 2:
                     else:
                         st.rerun()
 
-    st.markdown("##### Manage template and custom fields")
+    st.markdown("#### Manage template and custom fields")
     st.caption("Remove a field, see which column fills it, or create a new one.")
     profiles_out = pd.read_csv(paths.out("matched") / "profiles.csv", keep_default_na=False) if RAN else None
     events_out = pd.read_csv(paths.out("matched") / "events.csv", keep_default_na=False) if RAN else None
@@ -1475,26 +1504,29 @@ elif step == 2:
                     save_and_rerun()
 
     if RAN:
-        st.markdown("##### Columns the agent left out")
-        st.caption("From the last run. Add any the client needs as custom fields.")
-        effective = mapping.copy()
-        for k, v in reviews["mappings"].items():
-            effective.loc[effective.key == k, "target_field"] = v["target"]
-        left_out = effective[effective.target_field == "ignore"]
-        if left_out.empty:
-            st.success("Every column is mapped to a field.")
-        for row in left_out.itertuples():
-            s = suggestion_for(row)
-            x, y = st.columns([4, 1])
-            if row.key in SENSITIVE:
-                x.markdown(f"`{row.source_column}` from {row.source_file}  \n"
-                           "Contains personal data (dates of birth, phone numbers), so it can't be added.")
-                continue
-            x.markdown(f"`{row.source_column}` from {row.source_file} · values like `{row.samples}`  \n"
-                       + (f"Claude suggests: `{s['name']}` ({s['table']}, {s['type']})" if row.suggested_custom
-                          else f"Would become: `{s['name']}` ({s['table']}, {s['type']})"))
-            if y.button("Add as Custom Field", key=f"qa_{row.key}"):
-                quick_add(row)
+        with st.container(border=True, key="win_leftout"):
+            st.markdown("#### Columns the agent left out")
+            st.caption("From the last run. Add any the client needs as custom fields.")
+            effective = mapping.copy()
+            for k, v in reviews["mappings"].items():
+                effective.loc[effective.key == k, "target_field"] = v["target"]
+            left_out = effective[effective.target_field == "ignore"]
+            if left_out.empty:
+                st.success("Every column is mapped to a field.")
+            for row in left_out.itertuples():
+                s = suggestion_for(row)
+                x, y = st.columns([4, 1])
+                if row.key in SENSITIVE:
+                    x.markdown(f"`{row.source_column}` from {row.source_file}  \n"
+                               "Contains personal data (dates of birth, phone numbers), so it can't be added.")
+                    continue
+                vals = [v if len(v) <= 18 else v[:16] + "…" for v in str(row.samples).split(", ") if v][:3]
+                x.markdown(f"`{row.source_column}` from {row.source_file} · values like "
+                           + ", ".join(f"`{v}`" for v in vals) + "  \n"
+                           + (f"Claude suggests: `{s['name']}` ({s['table']}, {s['type']})" if row.suggested_custom
+                              else f"Would become: `{s['name']}` ({s['table']}, {s['type']})"))
+                if y.button("Add as Custom Field", key=f"qa_{row.key}"):
+                    quick_add(row)
 
     if HAS_FILES:
         run_panel()
@@ -1509,9 +1541,9 @@ elif step == 4:
     STATE_TAG = {"pending": "Needs your decision", "saved": "Decided · apply to update the data",
                  "applied": "Done", "undone": "Undone · apply to update the data"}
     st.subheader("Step 3 · Review what the agent wasn't sure about")
+    results_status()
     if st.session_state.get("run_summary"):
         st.success(st.session_state["run_summary"] + ("" if to_decide else " Nothing needs your decision."))
-    results_status()
     if not RAN:
         needs_run()
     else:
@@ -1782,6 +1814,11 @@ elif step == 6:
             with st.expander("What's behind this score?", expanded=True):
                 for c in r["components"]:
                     st.progress(c["share"], text=f"{c['component']}: {c['points']}/{c['weight']} · {c['gap']}")
+            if paths.truth_dir() is not None:  # demo samples only: how the agent scored against the answer key
+                a1, a2 = st.columns([3, 1], vertical_alignment="center") if _v >= (1, 36) else st.columns([3, 1])
+                a1.caption("Demo only: sample datasets have a hidden answer key, so you can see how the agent scored.")
+                if a2.button("Accuracy Check (Demo Only)", key="s6_score", **WIDE):
+                    go(SCORE_STEP)
             with st.container(border=True, key="win_report"):
                 if REPORT.exists():
                     if REPORT_STALE:
@@ -1792,11 +1829,6 @@ elif step == 6:
                                        REPORT.read_text()))
                 else:
                     st.info("No report yet.")
-            if paths.truth_dir() is not None:
-                st.divider()
-                st.caption("Demo only: sample datasets have a hidden answer key, so you can see how the agent scored.")
-                if st.button("Accuracy Check (Demo Only)", key="s6_score"):
-                    go(SCORE_STEP)
         with tab_ba:
             st.caption("Spot-check the agent's work. Pick a file: each row on the right is the cleaned version of "
                        "the same row on the left. **Yellow cells** are values the agent changed.")

@@ -684,3 +684,12 @@ The accuracy check grades each source column against the sample's answer key, so
 - New-client form: the "New client details" header and gray box became one italic note with a "Note:" prefix on a light blue tint. Step 2: "Custom fields for [client]" and "Create a custom field" start closed. Passcode field label shortened to "Passcode for Claude Live".
 - The "New files need a Claude Live run" notice is now part of the same italic light-blue Note on Step 1 (new-client form and Add more files), instead of a separate yellow box.
 - Correction: only the Claude Live message is the italic blue Note; the CSV instructions are back in their gray box as before.
+
+## Desktop-program pass (menu bar, dialogs, spacing measured)
+- Menu bar under the title bar: File (New Client, Reset All Past Runs...), View (the four steps), Help (About This Demo..., How It Works, Privacy). Flat words with a thin bevel on hover, pressed in while open; menus are gray raised panels with navy highlighted items, grayed-out items embossed.
+- About This Demo and Reset All Past Runs are dialog windows (navy title bar, square close button, OK / Cancel style buttons). About opens once on a visitor's first view, like a welcome window; the About bar and the Reset button left the page.
+- Classic gray scrollbars with beveled thumb and arrow buttons; dotted focus rectangle on buttons; navy text selection; small app icon in the title bar; normal arrow cursor on buttons.
+- Every framed section has its title in the frame edge, now including the template detail and the new "Columns the agent left out" box (one row per column, sample values cut short).
+- Spacing, measured on every page: style-only blocks no longer add an empty gap, a stray spacer was removed, section headings get 24px above and 7px below, everything else is 13px apart, all content on one 18px inset. Step 2 section headings all 17px; the "Recommended" tag is 12px.
+- New-client form: Create Client and Add Files sits in the bottom bar. Review shows "Results from the last run" before the run summary, matching Results. Results: the accuracy check sits under the score breakdown, one divider before the bottom bar.
+- Known: Streamlit's test tool errors going from Target Schema back to Add Data after a run on Streamlit 1.50 (also on the previous build); a real browser on 1.50 shows no errors.
