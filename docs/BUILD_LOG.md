@@ -653,3 +653,4 @@ The accuracy check grades each source column against the sample's answer key, so
 - Narrow `drive.file` scope: only files the user picks. No offline access requested, so the sign-in lasts about an hour and nothing is stored.
 - Google Sheets export as CSV (first tab); Excel files convert from their first sheet with values kept as text; CSVs come in as they are. Other file types are skipped with a note.
 - New dependencies: google-auth, google-auth-oauthlib, openpyxl.
+- Added PRIVACY.md (hosted demo, Drive drive.file scope, Google API Limited Use statement, AI processing) and a Privacy link in the status bar. Upload note now says files are deleted within hours of leaving (the cleanup runs on a 6-hour timer). OAuth client JSON files are gitignored.

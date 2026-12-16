@@ -5,3 +5,5 @@ __pycache__/
 reviews.json
 .streamlit/secrets.toml
 clients/
+google_oauth_client*.json
+client_secret*.json

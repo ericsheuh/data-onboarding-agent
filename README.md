@@ -98,7 +98,7 @@ Without an API key, the app runs in **Demo Replay** mode, replaying Claude's ans
 
 Users can add a client's files straight from Google Drive. Sign-in uses Google's narrow `drive.file` permission: the app can open only the files the user selects in Google's file picker, and nothing else in their Drive. Google Sheets and Excel files come in as CSV (first tab). Credentials live only in the browser session's memory and are never saved; on the public demo, imported files are deleted with the session, like uploads. Without the settings below, the app just offers uploads from the computer.
 
-It uses the same Google Cloud setup as the [RFP Response Agent](https://github.com/ericsheuh/rfp-response-agent): a web OAuth client, the Google Picker API and the Drive API.
+It needs its own Google Cloud project with the Drive API and Google Picker API turned on, a web OAuth client and a Picker API key. See [PRIVACY.md](PRIVACY.md) for how data is handled.
 
 - **Hosted (Streamlit secrets):**
   ```toml
@@ -108,7 +108,7 @@ It uses the same Google Cloud setup as the [RFP Response Agent](https://github.c
   redirect_uri = "https://data-on-boarding-agent.streamlit.app"
   picker_api_key = "..."
   ```
-- **Local (.env):** `GOOGLE_OAUTH_CLIENT_FILE` (path to the OAuth client JSON from Google Cloud) and `GOOGLE_PICKER_API_KEY`. The redirect defaults to `http://localhost:8501`.
+- **Local (.env):** `GOOGLE_OAUTH_CLIENT_FILE` (path to the OAuth client JSON from Google Cloud; `google_oauth_client*.json` is gitignored) and `GOOGLE_PICKER_API_KEY`. The redirect defaults to `http://localhost:8501`.
 - **Google Cloud console:** add the app's URL under the OAuth client's authorized JavaScript origins and redirect URIs, and to the Picker API key's website restrictions if it has any.
 
 ## Project structure

@@ -164,8 +164,8 @@ if PUBLIC_DEMO:
     _mine.touch()  # keeps an active session's folder from being cleaned up
 paths.ensure_sample_clients()  # all four industries are always there (also on the hosted link)
 paths.seed_saved_answers()     # sample clients can replay the AI's saved answers; visitors click Run themselves
-PUBLIC_UPLOAD_NOTE = ("On this public demo, uploads stay in your browser session only and are deleted when "
-                      "you leave. Use synthetic data, never real customer data.")
+PUBLIC_UPLOAD_NOTE = ("On this public demo, files you add stay in your browser session only and are deleted "
+                      "within hours of you leaving. Use synthetic data, never real customer data.")
 PASSCODE_NOTE = ("New files need a **Claude live** run, which is passcode-protected on this demo. To get the "
                  "passcode, [contact Eric Shia on LinkedIn](https://www.linkedin.com/in/ericshia/). The four demo "
                  "clients run free with Demo Replay.")
@@ -636,6 +636,8 @@ st.markdown(
     "<span class='cell'><a href='https://github.com/ericsheuh/data-onboarding-agent' target='_blank'>GitHub</a></span>"
     "<span class='cell wide'><a href='https://github.com/ericsheuh/data-onboarding-agent#readme' target='_blank'>"
     "How it works</a></span>"
+    "<span class='cell'><a href='https://github.com/ericsheuh/data-onboarding-agent/blob/main/PRIVACY.md' "
+    "target='_blank'>Privacy</a></span>"
     "<span class='cell grow wide'>A portfolio project in Python, Streamlit and Claude</span>"
     "<span class='cell wide'>Demo data is synthetic</span>"
     "</div>", unsafe_allow_html=True)
