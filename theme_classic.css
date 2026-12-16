@@ -399,3 +399,4 @@
   font-style: italic; font-size: 13px; line-height: 1.5; margin-bottom: 8px;
 }
 .stApp .note-box, .stApp .note-box * { color: #000 !important; }
+.stApp .note-box a { color: #0000ee !important; }

@@ -682,3 +682,4 @@ The accuracy check grades each source column against the sample's answer key, so
 - New files: the box switches to Claude Live on its own (Demo Replay has nothing to replay) and, while Run Agent is grayed out, says why right there: new files need Claude Live, enter the passcode (or, with no API key, add one). The grayed-out button's tooltip says the same. Run Agent also now enables right after the passcode is typed.
 - Red field messages sit snug under their field (about 4px) instead of a full row gap below it.
 - New-client form: the "New client details" header and gray box became one italic note with a "Note:" prefix on a light blue tint. Step 2: "Custom fields for [client]" and "Create a custom field" start closed. Passcode field label shortened to "Passcode for Claude Live".
+- The "New files need a Claude Live run" notice is now part of the same italic light-blue Note on Step 1 (new-client form and Add more files), instead of a separate yellow box.

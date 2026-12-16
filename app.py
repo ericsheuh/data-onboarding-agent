@@ -172,6 +172,9 @@ if PUBLIC_DEMO:
     _mine.touch()  # keeps an active session's folder from being cleaned up
 paths.ensure_sample_clients()  # all four industries are always there (also on the hosted link)
 paths.seed_saved_answers()     # sample clients can replay the AI's saved answers; visitors click Run themselves
+PASSCODE_NOTE_HTML = ("New files need a <b>Claude Live</b> run, which is passcode-protected on this demo. To get "
+                      "the passcode, <a href='https://www.linkedin.com/in/ericshia/' target='_blank'>contact Eric Shia "
+                      "on LinkedIn</a>. The four demo clients run free with Demo Replay.")
 PUBLIC_UPLOAD_NOTE = ("On this public demo, files you add stay in your browser session only and are deleted "
                       "within hours of you leaving. Use synthetic data, never real customer data.")
 PASSCODE_NOTE = ("New files need a **Claude Live** run, which is passcode-protected on this demo. To get the "
@@ -965,8 +968,8 @@ if step == 1:
             st.info("This client has no files yet. Upload some below.")
         with st.expander(f"Add more files to {client}", expanded=not srcs):
             if PUBLIC_DEMO:
-                st.info(PASSCODE_NOTE)
-                st.caption(PUBLIC_UPLOAD_NOTE)
+                st.markdown(f"<div class='note-box'><b>Note:</b> {PASSCODE_NOTE_HTML} "
+                            f"{_html.escape(PUBLIC_UPLOAD_NOTE)}</div>", unsafe_allow_html=True)
             uploads = pick_files("existing", "Upload Files (.csv)")
             roles = {name: st.radio(f"{name} holds", ["people", "events"], horizontal=True,
                                     key=f"role_x_{name}") for name, _ in uploads}
@@ -981,10 +984,10 @@ if step == 1:
     else:
         S1_FOOT = False
         # the notes come first, so the form itself reads straight through: name, files, create
-        if PUBLIC_DEMO:
-            st.info(PASSCODE_NOTE)
         st.markdown(
-            "<div class='note-box'><b>Note:</b> CSV exports from any system. Say what each file holds: "
+            "<div class='note-box'><b>Note:</b> "
+            + (PASSCODE_NOTE_HTML + "<br><br>" if PUBLIC_DEMO else "")
+            + "CSV exports from any system. Say what each file holds: "
             "<b>people</b> (one row per person, like contacts, students or patients) or <b>events</b> (one row "
             "per action, like orders, logins or appointments)."
             + (" " + _html.escape(PUBLIC_UPLOAD_NOTE) if PUBLIC_DEMO else "")
