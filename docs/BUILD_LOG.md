@@ -694,3 +694,4 @@ The accuracy check grades each source column against the sample's answer key, so
 - New-client form: Create Client and Add Files sits in the bottom bar. Review shows "Results from the last run" before the run summary, matching Results. Results: the accuracy check sits under the score breakdown, one divider before the bottom bar.
 - Known: Streamlit's test tool errors going from Target Schema back to Add Data after a run on Streamlit 1.50 (also on the previous build); a real browser on 1.50 shows no errors.
 - Run progress steps no longer say "(Claude)".
+- Dropped "About 2 minutes" from the How the demo works line (header and About window).

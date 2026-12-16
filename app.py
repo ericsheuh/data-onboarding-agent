@@ -594,7 +594,7 @@ def about_dialog():
         st.markdown(f"**{title}**")
         st.caption(text)
     st.caption("**How the demo works:** pick a demo client, check the schema and run the agent, answer what it "
-               "flags, then download the results. About 2 minutes.")
+               "flags, then download the results.")
     _, ok = st.columns([3, 1])
     if ok.button("OK", type="primary", key="about_ok", **WIDE):
         st.rerun()
@@ -649,7 +649,7 @@ h1 = st.container()
 h1.caption("Cleans and standardizes a client's data so it's ready to load, and flags only the decisions that need "
            "your review.")
 h1.caption("**How the demo works:** pick a demo client, check the schema and run the agent, answer what it flags, "
-           "then download the results. About 2 minutes.")
+           "then download the results.")
 TEMPLATE_KEY = schema.client_template() or "general"
 # One wording for open review work everywhere (sidebar, header, Results): unanswered vs answered-not-applied
 OPEN_TXT = ", ".join(x for x in (f"{to_decide} open" if to_decide else "",
