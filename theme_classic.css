@@ -354,5 +354,5 @@
 
 /* A missing or invalid required field: red message under the field */
 .stApp .field-error, .stApp [data-testid="stMarkdownContainer"] p.field-error {
-  color: #c00000 !important; font-weight: 700; margin: 2px 0 6px !important;
+  color: #c00000 !important; font-weight: 400 !important; margin: 2px 0 6px !important;
 }

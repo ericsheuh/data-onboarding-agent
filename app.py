@@ -737,7 +737,7 @@ def field_error(where, msg: str, field_key: str = "") -> None:
     where.markdown(f"<p class='field-error'>{_html.escape(msg)}</p>", unsafe_allow_html=True)
     if field_key:
         st.markdown(f"<style>html .stApp div.st-key-{field_key} :is([data-testid='stTextInputRootElement'], [data-baseweb='input'], [data-testid='stFileUploaderDropzone'])"
-                    "{border-color:#c00000 !important;box-shadow:0 0 0 1px #c00000 !important}</style>",
+                    "{border-color:#c00000 !important;box-shadow:none !important}</style>",
                     unsafe_allow_html=True)
 
 

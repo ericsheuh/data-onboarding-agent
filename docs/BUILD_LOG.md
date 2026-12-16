@@ -659,3 +659,4 @@ The accuracy check grades each source column against the sample's answer key, so
 - Missing or invalid required fields now say what is missing in red, right under the field, and outline the field in red (new client name and files, custom field names, renames). Replaces the yellow error boxes, which read like a general notice.
 - Placeholder text is lighter gray and reads "e.g. Acme Retail", so it does not look like a typed value.
 - Google Drive logo on the "Google Drive" option and the "Choose Files from Google Drive" button; Google G logo on "Sign in with Google" (Google branding asks for that exact wording).
+- Red field messages are regular weight, and the red outline is the field's normal 2px edge in red (no extra ring).
