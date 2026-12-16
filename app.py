@@ -166,7 +166,7 @@ paths.ensure_sample_clients()  # all four industries are always there (also on t
 paths.seed_saved_answers()     # sample clients can replay the AI's saved answers; visitors click Run themselves
 PUBLIC_UPLOAD_NOTE = ("On this public demo, files you add stay in your browser session only and are deleted "
                       "within hours of you leaving. Use synthetic data, never real customer data.")
-PASSCODE_NOTE = ("New files need a **Claude live** run, which is passcode-protected on this demo. To get the "
+PASSCODE_NOTE = ("New files need a **Claude Live** run, which is passcode-protected on this demo. To get the "
                  "passcode, [contact Eric Shia on LinkedIn](https://www.linkedin.com/in/ericshia/). The four demo "
                  "clients run free with Demo Replay.")
 
@@ -239,7 +239,7 @@ def run_steps(steps, live):
     now = _dt.datetime.now()
     (paths.out("staged") / "last_run.json").write_text(json.dumps({
         "time": now.strftime("%b %d, %I:%M %p").replace(" 0", " "), "ts": now.timestamp(),
-        "mode": "Claude live" if live and any(u is True for *_x, u in steps) else "Demo Replay"}))
+        "mode": "Claude Live" if live and any(u is True for *_x, u in steps) else "Demo Replay"}))
     return True
 
 
@@ -478,7 +478,7 @@ def results_status():
     """Top of the steps after Target Schema: when the results are from, and a warning if they're out of date."""
     if not RAN:
         return
-    mode = f" · {LAST_RUN['mode']}" if LAST_RUN.get("mode") else ""
+    mode = f" · {LAST_RUN['mode'].replace('Claude live', 'Claude Live')}" if LAST_RUN.get("mode") else ""
     st.caption(f"Results from the last run: {LAST_RUN.get('time', 'earlier')}{mode}")
     if STALE_FILES:
         a, b = st.columns([4, 1.3])
@@ -1039,16 +1039,16 @@ elif step == 2:
             elif c_main.button("Run Agent →", type="primary", key=f"s2_main{sfx}", disabled=not can_run, **WIDE):
                 run_and_review(live)
         s2_actions(r1, r2, "top")
-        AI_OPTS = {"Demo Replay (free)": False, "Claude live": True}
+        AI_OPTS = {"Demo Replay (free)": False, "Claude Live": True}
         AI_HELP = ("**Demo Replay (free):** reuses Claude's answers from the last live run. Free, takes seconds, "
                    "same result every time.\n\n"
-                   "**Claude live:** sends a sample of each file to Claude now. A few cents per run, about a minute. "
+                   "**Claude Live:** sends a sample of each file to Claude now. A few cents per run, about a minute. "
                    "Use it for new or changed files.")
-        st.session_state.setdefault("s2_ai", "Claude live" if st.session_state["use_live"] else "Demo Replay (free)")
+        st.session_state.setdefault("s2_ai", "Claude Live" if st.session_state["use_live"] else "Demo Replay (free)")
         pick = r3.radio("How the Agent Uses AI", list(AI_OPTS), key="s2_ai", help=AI_HELP, horizontal=True)
         want_live = AI_OPTS.get(pick, st.session_state["use_live"])
         if want_live and not HAS_KEY:
-            st.caption("Claude live needs an API key, so this app uses Demo Replay.")
+            st.caption("Claude Live needs an API key, so this app uses Demo Replay.")
             want_live = False
         if want_live != st.session_state["use_live"]:
             st.session_state["use_live"] = want_live
@@ -1059,7 +1059,7 @@ elif step == 2:
             if not st.session_state["pass_ok"]:
                 st.caption("Without the passcode, runs use Demo Replay.")
         if not can_run:
-            st.caption("These files have no earlier answers to replay, so the first run needs Claude live.")
+            st.caption("These files have no earlier answers to replay, so the first run needs Claude Live.")
             if PUBLIC_DEMO:
                 st.info(PASSCODE_NOTE)
 

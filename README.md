@@ -43,7 +43,7 @@ Everything is driven by the mapping, not by file names, so the same pipeline wor
 | **Ad tech** | CRM audience, online conversions, in-store sales | Conversions keyed by **hashed** emails (some hashed without normalizing first), sales keyed only by phone |
 | **Health tech** | Clinic A patients, Clinic B patients, appointments | Patients seen at both clinics, parents and juniors with the same name, two-digit birth years, diagnoses in free-text notes |
 
-Each sample has planted problems and a hidden answer key, so the Scorecard measures the agent instead of eyeballing it. You can also **upload your own CSVs** for a new client and tell the app which files hold people and which hold events. New files need a Claude live run: locally that uses your own API key; on the public demo it's passcode-protected (contact me for the passcode). Use synthetic data only on the public demo.
+Each sample has planted problems and a hidden answer key, so the Scorecard measures the agent instead of eyeballing it. You can also **upload your own CSVs** for a new client and tell the app which files hold people and which hold events. New files need a Claude Live run: locally that uses your own API key; on the public demo it's passcode-protected (contact me for the passcode). Use synthetic data only on the public demo.
 
 ## Results: retail sample (real API run)
 
@@ -73,7 +73,7 @@ Scores come from a hidden answer key: the synthetic data was generated with 20 p
 ## The app: four steps
 
 1. **Add Data:** pick one of the four demo clients, or create a new client and add its files: upload CSVs from your computer, or choose CSV files, Google Sheets or Excel files from Google Drive (when Drive is set up; see below).
-2. **Target Schema, then run the agent:** choose an industry template (General, Retail, Ad Tech, Ed Tech, Health Tech; the app recommends one from the file and column names), adjust fields if needed (rename, describe, hide, or add custom fields), then click **Run agent**. Each stage ticks off as it runs. Choose **Demo Replay** (free, replays Claude's saved answers) or **Claude live**.
+2. **Target Schema, then run the agent:** choose an industry template (General, Retail, Ad Tech, Ed Tech, Health Tech; the app recommends one from the file and column names), adjust fields if needed (rename, describe, hide, or add custom fields), then click **Run agent**. Each stage ticks off as it runs. Choose **Demo Replay** (free, replays Claude's saved answers) or **Claude Live**.
 3. **Review:** one compact row per judgment call. Yes accepts Claude's suggestion, No lets you pick a different field or create one, and Details shows sample values, why it was flagged and Claude's reasoning. Duplicates get the same treatment with a side-by-side comparison. Every decision can be undone, and decisions are reused on every run.
 4. **Results:** three tabs.
    - **Readiness report:** the score with its breakdown, plus the report Claude writes.

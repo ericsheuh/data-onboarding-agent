@@ -663,3 +663,4 @@ The accuracy check grades each source column against the sample's answer key, so
 - Upload box: gray with a dashed edge (the usual drop-zone sign) instead of a white field, and on newer Streamlit (live site) it now says "Drag and drop files here, or [Upload]", since that version only showed the button.
 - Upload box (live version): hint, Upload button and size note centered together and wrap on phones, instead of sitting at the left of a wide empty box.
 - Client dropdown option renamed from "Add a new client" to "+ New Client".
+- "Claude live" renamed to "Claude Live" everywhere (option, notes, README, privacy page; older run records display the new name).

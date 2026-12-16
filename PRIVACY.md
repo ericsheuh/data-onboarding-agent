@@ -29,7 +29,7 @@ The app's use of information received from Google APIs adheres to the [Google AP
 ## AI processing
 
 - **Demo Replay** (the default) uses saved answers and sends nothing to an AI service.
-- **Claude live** sends a small sample of each file (column names and example values) to Anthropic's Claude API to map columns, match duplicates and write the readiness report. Anthropic's commercial terms apply; by default, Anthropic doesn't use API data to train its models. Claude live needs a passcode on the hosted demo.
+- **Claude Live** sends a small sample of each file (column names and example values) to Anthropic's Claude API to map columns, match duplicates and write the readiness report. Anthropic's commercial terms apply; by default, Anthropic doesn't use API data to train its models. Claude Live needs a passcode on the hosted demo.
 
 ## Analytics and cookies
 
