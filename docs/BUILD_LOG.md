@@ -665,3 +665,15 @@ The accuracy check grades each source column against the sample's answer key, so
 - Client dropdown option renamed from "Add a new client" to "+ New Client".
 - "Claude live" renamed to "Claude Live" everywhere (option, notes, README, privacy page; older run records display the new name).
 - Template recommendation reason now separates file names (bold) from column names (code chips), so file names no longer read as columns.
+
+## Final pass before moving on
+- Bug: a new client always got the General template, because the template was picked before its files were saved. Files are saved first now (verified: a new client with the retail files gets Retail).
+- Streamlit pinned: 1.68.0 on Python 3.10+ (the live site), 1.50.0 on Python 3.9 (the Mac), so a Streamlit release can't change the theme's page structure under it.
+- Proper plurals instead of "(s)": "Apply 1 Decision", "11 columns waiting", "0 pairs".
+- Step 2 sections lost their "1." / "2." numbers (they clashed with the step tabs), and the intro no longer says "step 2 below".
+- Heading link icons hidden. Results tabs styled as small folder tabs like the step tabs, open tab joined to the line.
+- Accuracy check: one name ("Accuracy Check (Demo Only)" / "Accuracy check (demo only)") and results show on arrival, no extra click.
+- New-client form: notes sit above the fields, so it reads name, files, create.
+- Results / Before and After: the extra Go to Review / Go to Target Schema buttons became a sentence (Go to Review stays at the top, Back to Review at the bottom).
+- Phones: the bottom button bar drops its empty slots, removing the gap above the button.
+- Note: Streamlit's test tool (not the app) errors on Results to Review on Streamlit 1.50; the same happens on the previous version, and a real browser run on 1.50 shows no errors.

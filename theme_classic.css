@@ -181,15 +181,24 @@
 }
 .stApp :is(input, textarea) { background: #ffffff !important; color: #000000 !important; }
 
-/* Tabs: raised tabs, selected one sits forward */
+/* Tabs inside a page (Results): small folder tabs, like the step tabs. The open one is taller and
+   joins the line under the row. */
+.stApp [role="tablist"] { gap: 2px !important; align-items: flex-end; }
 .stApp [role="tab"] {
-  background: #c0c0c0 !important; border-radius: 0 !important; padding: 4px 14px !important; margin-right: 2px;
-  border: 2px solid !important; border-bottom: none !important; border-color: #ffffff #404040 transparent #ffffff !important;
+  background: #c0c0c0 !important; border-radius: 4px 4px 0 0 !important;
+  padding: 3px 14px !important; margin: 4px 0 0 0 !important; min-height: 26px;
+  border: 2px solid !important; border-bottom: none !important;
+  border-color: #ffffff #404040 transparent #ffffff !important;
+  box-shadow: inset -1px 0 0 #808080 !important;
 }
-.stApp [role="tab"][aria-selected="true"] { background: #dfdfdf !important; font-weight: 700; }
+.stApp [role="tab"][aria-selected="true"] {
+  margin-top: 0 !important; min-height: 30px; margin-bottom: -2px !important;
+  position: relative; z-index: 2;
+}
+.stApp [role="tab"][aria-selected="true"] p { font-weight: 700 !important; }
 .stApp [role="tab"] p { color: #000000 !important; }
 .stApp [data-baseweb="tab-highlight"] { background: transparent !important; }
-.stApp [data-baseweb="tab-border"] { background: #808080 !important; }
+.stApp [data-baseweb="tab-border"] { background: #ffffff !important; height: 2px !important; }
 
 /* Messages: yellow tooltip boxes */
 .stApp [data-testid="stAlertContainer"] {
@@ -367,4 +376,15 @@
 /* A missing or invalid required field: red message under the field */
 .stApp .field-error, .stApp [data-testid="stMarkdownContainer"] p.field-error {
   color: #c00000 !important; font-weight: 400 !important; margin: 2px 0 6px !important;
+}
+
+/* Section headings: no link icon next to them (a modern web touch) */
+.stApp [data-testid="stHeaderActionElements"], .stApp [data-testid="stHeadingWithActionElements"] a[href^="#"] {
+  display: none !important;
+}
+
+/* Phones: the bottom button bar drops its empty slots, so there's no gap above the buttons */
+@media (max-width: 640px) {
+  .stApp [class*="st-key-wizfoot_"] [data-testid="stColumn"]:not(:has(button)),
+  .stApp [class*="st-key-wizfoot_"] [data-testid="column"]:not(:has(button)) { display: none !important; }
 }

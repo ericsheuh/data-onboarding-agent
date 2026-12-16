@@ -973,16 +973,18 @@ if step == 1:
     else:
         S1_FOOT = False
         st.markdown("**New client details**")
+        # the notes come first, so the form itself reads straight through: name, files, create
+        if PUBLIC_DEMO:
+            st.info(PASSCODE_NOTE)
         with st.container(border=True, key="win_newclient"):
             st.caption("CSV exports from any system. Say what each file holds: **people** (one row per "
                        "person, like contacts, students or patients) or **events** (one row per action, "
-                       "like orders, logins or appointments). Don't upload real customer data to a public demo.")
+                       "like orders, logins or appointments).")
+            if PUBLIC_DEMO:
+                st.caption(PUBLIC_UPLOAD_NOTE)
             st.caption("All fields are required (*).")
         new_client = st.text_input("New Client Name *", placeholder="e.g. Acme Retail", key="new_client_name")
         name_slot = st.empty()
-        if PUBLIC_DEMO:
-            st.info(PASSCODE_NOTE)
-            st.caption(PUBLIC_UPLOAD_NOTE)
         uploads = pick_files("new", "Upload Files (.csv) *")
         file_slot = st.empty()
         roles = {name: st.radio(f"{name} holds", ["people", "events"], horizontal=True,
@@ -999,9 +1001,10 @@ if step == 1:
                 schema.set_active_client(schema.clean_client_name(name))
                 st.session_state["s1_sync_pick"] = True
                 (paths.client_root() / "sources.json").write_text('{"files": []}')
-                schema.apply_template(schema.recommend_template(source_columns())[0])  # recommended template
                 for fname, data in uploads:
                     paths.add_file(fname, data, roles[fname])
+                # pick the template only now, so it's based on the files just added
+                schema.apply_template(schema.recommend_template(source_columns())[0])
                 done_picking("new")
                 st.session_state.pop("step", None)
                 go(2)
@@ -1089,12 +1092,12 @@ elif step == 2:
                     st.session_state.pop(k)
             st.rerun()
 
-    st.markdown("#### 1. Choose an industry template")
+    st.markdown("#### Choose an industry template")
     st.caption("**Click a card to select it.** "
                + (f"Based on the file and column names, **{TEMPLATES[REC_KEY]['name'].split(' / ')[0]}** is "
                   "recommended and selected for you. " if HAS_FILES and REC_KEY in TEMPLATES else "")
                + "The agent will map the client's data into that industry's standard fields and validation rules. "
-                 "If needed, you can add new fields or customize existing ones in step 2 below.")
+                 "If needed, you can add new fields or customize existing ones below.")
 
     # Clicking a card selects that template for this client; the details below follow the selection.
     view = TEMPLATE_KEY
@@ -1172,7 +1175,7 @@ elif step == 2:
     TPL_FIELDS = [f for f in CUSTOM_FIELDS if f.get("template")]
     OWN_FIELDS = [f for f in CUSTOM_FIELDS if not f.get("template")]
     hx, hy = st.columns([4, 1.2], vertical_alignment="center") if _v >= (1, 36) else st.columns([4, 1.2])
-    hx.markdown("#### 2. Review the fields the data will map into")
+    hx.markdown("#### Review the fields the data will map into")
     with hy.container(key="tpl_actions"):  # inline with the header, right side
         reset_button(st, TEMPLATE_KEY, "schema")
     st.caption(f"**{n_core + len(CUSTOM_FIELDS)} fields:** the **{TEMPLATE['name'].split(' / ')[0]}** template you "
@@ -1481,7 +1484,8 @@ elif step == 4:
             if not to_decide and not to_apply:
                 if col.button("Continue to Results →", type="primary", key=f"s4_next_{where}", **WIDE):
                     go(6)
-            elif col.button(f"Apply {to_apply} Decision(s) →" if to_apply else "Apply Decisions →", type="primary",
+            elif col.button((f"Apply {to_apply} Decision →" if to_apply == 1 else f"Apply {to_apply} Decisions →") if to_apply
+                            else "Apply Decisions →", type="primary",
                             key=f"s4_apply_{where}", disabled=not to_apply, **WIDE,
                             help=None if to_apply else "Answer at least one row first."):
                 if run_steps(APPLY_REVIEWS, live):
@@ -1751,7 +1755,7 @@ elif step == 6:
             if paths.truth_dir() is not None:
                 st.divider()
                 st.caption("Demo only: sample datasets have a hidden answer key, so you can see how the agent scored.")
-                if st.button("Accuracy Check (Demo)", key="s6_score"):
+                if st.button("Accuracy Check (Demo Only)", key="s6_score"):
                     go(SCORE_STEP)
         with tab_ba:
             st.caption("Spot-check the agent's work. Pick a file: each row on the right is the cleaned version of "
@@ -1843,13 +1847,8 @@ elif step == 6:
                     st.caption("When duplicate records disagree, one value is kept and the rest are set aside, never "
                                "silently dropped. Emails that lose become the profile's **alternate emails**.")
                     st.dataframe(log, hide_index=True, **WIDE)
-            st.markdown("**Something look wrong?** Change how a column is mapped in Review, or change the field "
-                        "itself in Target Schema, then run again.")
-            w1, w2, _ = st.columns([1.2, 1.2, 3])
-            if w1.button("Go to Review", key="s6_fix_review", **WIDE):
-                go(4)
-            if w2.button("Go to Target Schema", key="s6_fix_schema", **WIDE):
-                go(2)
+            st.markdown("**Something look wrong?** Change how a column is mapped in the **Review** tab, or change "
+                        "the field itself in **Target Schema**, then run again.")
         with tab_ex:
             prof = pd.read_csv(paths.out("matched") / "profiles.csv", dtype=str, keep_default_na=False)
             ev = pd.read_csv(paths.out("matched") / "events.csv", dtype=str, keep_default_na=False)
@@ -1902,8 +1901,8 @@ elif step == SCORE_STEP:
     else:
         st.caption("Sample datasets were generated with planted problems and a hidden answer key, so we can "
                    "measure how well the agent did. A real customer has no answer key.")
-        if st.button("Run the Accuracy Check", type="primary"):
+        with st.spinner("Scoring against the answer key..."):
             out = subprocess.run([sys.executable, "score.py"], cwd=ROOT, capture_output=True, text=True,
                                  env={**os.environ, "ONBOARDING_CLIENTS_DIR": str(schema.clients_root())})
-            st.code(out.stdout or out.stderr)
+        st.code(out.stdout or out.stderr)
     footer("score", back=6)

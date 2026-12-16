@@ -2,7 +2,10 @@ faker
 pandas
 anthropic
 python-dotenv
-streamlit
 google-auth
 google-auth-oauthlib
 openpyxl
+# Pinned: the theme CSS targets these versions' page structure. The live site (Python 3.10+) gets 1.68.0;
+# a Mac with Python 3.9 can only install up to 1.50.0. Change both together after re-testing the theme.
+streamlit==1.68.0; python_version >= "3.10"
+streamlit==1.50.0; python_version < "3.10"

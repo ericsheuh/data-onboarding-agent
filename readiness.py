@@ -22,6 +22,11 @@ import pandas as pd
 import paths
 
 
+def _n(count: int, word: str) -> str:
+    """'1 column', '11 columns'."""
+    return f"{count:,} {word}" + ("" if count == 1 else "s")
+
+
 def compute(root=None) -> dict:
     mapping = pd.read_csv(paths.out("mappings") / "proposed_mapping.csv")
     profiles = pd.read_csv(paths.out("matched") / "profiles.csv", keep_default_na=False)
@@ -37,17 +42,17 @@ def compute(root=None) -> dict:
 
     parts = [
         ("Mapping confirmed", 15, len(mapping) - pending_cols, len(mapping),
-         f"{pending_cols} column(s) waiting for review"),
+         f"{_n(pending_cols, 'column')} waiting for review"),
         ("Contactable profiles", 25, with_email, len(profiles),
-         f"{len(profiles) - with_email} profile(s) with no usable email"),
+         f"{_n(len(profiles) - with_email, 'profile')} with no usable email"),
         ("Consent known", 15, consent_ok, len(profiles),
-         f"{len(profiles) - consent_ok} profile(s) with unknown or conflicting opt-in"),
+         f"{_n(len(profiles) - consent_ok, 'profile')} with unknown or conflicting opt-in"),
         ("Valid events", 15, len(events), len(events) + len(held),
-         f"{len(held)} event(s) held back (future dates, negative amounts)"),
+         f"{_n(len(held), 'event')} held back (future dates, negative amounts)"),
         ("Events linked to a person", 25, linked, len(events),
-         f"{len(events) - linked} event(s) not linked to anyone"),
+         f"{_n(len(events) - linked, 'event')} not linked to anyone"),
         ("Duplicate pairs decided", 5, len(pairs) - pending_pairs, max(len(pairs), 1),
-         f"{pending_pairs} pair(s) waiting for review"),
+         f"{_n(pending_pairs, 'pair')} waiting for review"),
     ]
     rows = []
     for name, weight, good, total, gap in parts:
