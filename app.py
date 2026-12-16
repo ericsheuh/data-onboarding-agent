@@ -654,7 +654,8 @@ if st.session_state.pop("open_about", False):
 
 # Dialog windows can be dragged by their title bar, like any window on the desktop. A tiny script, installed once
 # on the page; it moves the window with a transform and keeps the title bar on screen.
-components.html("""<script>
+with st.container(key="dragjs"):  # hidden; the script still runs
+  components.html("""<script>
 (function () {
   var doc = window.parent.document, win = window.parent;
   if (win.__dlgDrag) return; win.__dlgDrag = true;

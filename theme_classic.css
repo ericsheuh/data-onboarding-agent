@@ -549,3 +549,10 @@ html { scrollbar-color: #c0c0c0 #e4e4e4; }
 /* The zero-height helper frames (the dialog drag script) take no room */
 .stApp [data-testid="stElementContainer"]:has(> iframe[height="0"]),
 .stApp [data-testid="stElementContainer"]:has(iframe[data-testid="stIFrame"][height="0"]) { display: none !important; }
+
+/* The drag-script holder takes no room */
+.stApp .st-key-dragjs, .stApp [data-testid="stLayoutWrapper"]:has(> .st-key-dragjs),
+.stApp [data-testid="stVerticalBlockBorderWrapper"]:has(> div > .st-key-dragjs, > .st-key-dragjs) { display: none !important; }
+/* The menu bar sits right under the title bar, with an etched line under it, like a desktop program */
+.stApp .st-key-menubar { margin-top: 0; margin-bottom: 0; padding-bottom: 2px;
+  border-bottom: 1px solid #808080; box-shadow: 0 1px 0 #ffffff; }
