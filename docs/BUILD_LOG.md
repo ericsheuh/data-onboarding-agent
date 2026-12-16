@@ -664,3 +664,4 @@ The accuracy check grades each source column against the sample's answer key, so
 - Upload box (live version): hint, Upload button and size note centered together and wrap on phones, instead of sitting at the left of a wide empty box.
 - Client dropdown option renamed from "Add a new client" to "+ New Client".
 - "Claude live" renamed to "Claude Live" everywhere (option, notes, README, privacy page; older run records display the new name).
+- Template recommendation reason now separates file names (bold) from column names (code chips), so file names no longer read as columns.

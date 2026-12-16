@@ -1145,8 +1145,15 @@ elif step == 2:
                    if view == REC_KEY and HAS_FILES else ""), unsafe_allow_html=True)
         x.caption(t.get("description", ""))
         if view == REC_KEY and REC_WHY:
-            x.caption("Why it's recommended: the files and columns include "
-                      + ", ".join(f"`{w}`" for w in REC_WHY[:6]) + ".")
+            # REC_WHY mixes matching file names and column names: say which is which
+            rec_files = [w for w in REC_WHY if w.lower().endswith(".csv")][:3]
+            rec_cols = [w for w in REC_WHY if not w.lower().endswith(".csv")][:4]
+            parts = ([("file names " if len(rec_files) > 1 else "the file name ")
+                      + ", ".join(f"**{f}**" for f in rec_files)] if rec_files else []) + \
+                    ([("columns " if len(rec_cols) > 1 else "the column ")
+                      + ", ".join(f"`{c}`" for c in rec_cols)] if rec_cols else [])
+            x.caption("Why it's recommended: " + " and ".join(parts)
+                      + (" are" if len(rec_files) + len(rec_cols) > 1 else " is") + " typical of this industry.")
         elif view == REC_KEY and HAS_FILES:
             x.caption("Why it's recommended: the data doesn't clearly match an industry, so the universal core "
                       "is the safest start.")
