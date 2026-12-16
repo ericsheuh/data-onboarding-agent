@@ -683,3 +683,4 @@ The accuracy check grades each source column against the sample's answer key, so
 - Red field messages sit snug under their field (about 4px) instead of a full row gap below it.
 - New-client form: the "New client details" header and gray box became one italic note with a "Note:" prefix on a light blue tint. Step 2: "Custom fields for [client]" and "Create a custom field" start closed. Passcode field label shortened to "Passcode for Claude Live".
 - The "New files need a Claude Live run" notice is now part of the same italic light-blue Note on Step 1 (new-client form and Add more files), instead of a separate yellow box.
+- Correction: only the Claude Live message is the italic blue Note; the CSV instructions are back in their gray box as before.

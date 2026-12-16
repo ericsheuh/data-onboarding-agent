@@ -984,14 +984,15 @@ if step == 1:
     else:
         S1_FOOT = False
         # the notes come first, so the form itself reads straight through: name, files, create
-        st.markdown(
-            "<div class='note-box'><b>Note:</b> "
-            + (PASSCODE_NOTE_HTML + "<br><br>" if PUBLIC_DEMO else "")
-            + "CSV exports from any system. Say what each file holds: "
-            "<b>people</b> (one row per person, like contacts, students or patients) or <b>events</b> (one row "
-            "per action, like orders, logins or appointments)."
-            + (" " + _html.escape(PUBLIC_UPLOAD_NOTE) if PUBLIC_DEMO else "")
-            + " All fields are required (*).</div>", unsafe_allow_html=True)
+        if PUBLIC_DEMO:
+            st.markdown(f"<div class='note-box'><b>Note:</b> {PASSCODE_NOTE_HTML}</div>", unsafe_allow_html=True)
+        with st.container(border=True, key="win_newclient"):
+            st.caption("CSV exports from any system. Say what each file holds: **people** (one row per "
+                       "person, like contacts, students or patients) or **events** (one row per action, "
+                       "like orders, logins or appointments).")
+            if PUBLIC_DEMO:
+                st.caption(PUBLIC_UPLOAD_NOTE)
+            st.caption("All fields are required (*).")
         new_client = st.text_input("New Client Name *", placeholder="e.g. Acme Retail", key="new_client_name")
         name_slot = st.empty()
         uploads = pick_files("new", "Upload Files (.csv) *")
