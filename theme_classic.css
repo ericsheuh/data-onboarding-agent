@@ -51,7 +51,7 @@
 }
 .stApp [data-testid="stMainBlockContainer"] h1 * { color: #ffffff !important; }
 .stApp [data-testid="stMainBlockContainer"] h1::after {
-  content: "_  \25A1  \00D7";
+  content: none;
   position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
   font-size: 0.9rem; letter-spacing: 2px; color: #ffffff;
 }
@@ -375,7 +375,7 @@
 
 /* A missing or invalid required field: red message under the field */
 .stApp .field-error, .stApp [data-testid="stMarkdownContainer"] p.field-error {
-  color: #c00000 !important; font-weight: 400 !important; margin: 2px 0 6px !important;
+  color: #9a0000 !important; font-weight: 400 !important; margin: 2px 0 6px !important;
 }
 
 /* Section headings: no link icon next to them (a modern web touch) */
@@ -542,3 +542,6 @@ html { scrollbar-color: #c0c0c0 #e4e4e4; }
   margin-top: 11px; margin-bottom: -6px;
 }
 .stApp .st-key-tabpanel [data-testid="stHorizontalBlock"]:has(h4) [data-testid="stElementContainer"]:has(h4) { margin: 0; }
+
+/* Template cards: keyboard focus shows as the dotted rectangle on the card (its click layer is invisible) */
+.stApp [class*="st-key-tplcard_"]:has(button:focus-visible) { outline: 1px dotted #000000; outline-offset: -6px; }

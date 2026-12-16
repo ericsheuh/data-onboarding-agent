@@ -600,6 +600,19 @@ def about_dialog():
         st.rerun()
 
 
+@st.dialog("Remove File")
+def remove_file_dialog(fname: str):
+    st.markdown(f"**Remove {fname}?**")
+    st.caption("The file is taken out of this client, and the agent stops using it on the next run. To use it again, "
+               "you'd add it again.")
+    _, yes, no = st.columns([0.8, 1.2, 1])
+    if yes.button("Yes, Remove", type="primary", key="rmfile_yes", **WIDE):
+        st.session_state["do_remove_file"] = fname  # done by the full page run, in this visitor's own folder
+        st.rerun()
+    if no.button("Cancel", key="rmfile_no", **WIDE):
+        st.rerun()
+
+
 @st.dialog("Reset All Past Runs")
 def reset_dialog():
     st.markdown("**Reset all past runs?**")
@@ -608,10 +621,7 @@ def reset_dialog():
                "and clients that have been run, keep their files and custom fields.")
     _, yes, no = st.columns([0.6, 1.6, 1])
     if yes.button("Yes, Reset Everything", type="primary", key="reset_yes", **WIDE):
-        reset_all_runs()
-        for k in ("step", "seen"):
-            st.session_state.pop(k, None)
-        st.session_state["step"] = 1
+        st.session_state["do_reset"] = True  # done by the full page run, in this visitor's own folder
         st.rerun()
     if no.button("Cancel", key="reset_no", **WIDE):
         st.rerun()
@@ -641,15 +651,15 @@ with st.container(key="menubar"):
         st.link_button("Privacy", "https://github.com/ericsheuh/data-onboarding-agent/blob/main/PRIVACY.md", **WIDE)
 if st.session_state.pop("open_reset", False):
     reset_dialog()
-if st.session_state.pop("open_about", False) or not st.session_state.get("about_seen"):
-    st.session_state["about_seen"] = True  # a visitor's first view opens About once, like a welcome window
+if st.session_state.pop("open_about", False):
     about_dialog()
 
 h1 = st.container()
 h1.caption("Cleans and standardizes a client's data so it's ready to load, and flags only the decisions that need "
            "your review.")
 h1.caption("**How the demo works:** pick a demo client, check the schema and run the agent, answer what it flags, "
-           "then download the results.")
+           "then download the results. **New here?** Help > About This Demo explains the problem it solves and who "
+           "it's for.")
 TEMPLATE_KEY = schema.client_template() or "general"
 # One wording for open review work everywhere (sidebar, header, Results): unanswered vs answered-not-applied
 OPEN_TXT = ", ".join(x for x in (f"{to_decide} open" if to_decide else "",
@@ -799,7 +809,7 @@ def field_error(where, msg: str, field_key: str = "") -> None:
     where.markdown(f"<p class='field-error'>{_html.escape(msg)}</p>", unsafe_allow_html=True)
     if field_key:
         st.markdown(f"<style>html .stApp div.st-key-{field_key} :is([data-testid='stTextInputRootElement'], [data-baseweb='input'], [data-testid='stFileUploaderDropzone'])"
-                    "{border-color:#c00000 !important;box-shadow:none !important}</style>",
+                    "{border-color:#9a0000 !important;box-shadow:none !important}</style>",
                     unsafe_allow_html=True)
 
 
@@ -922,6 +932,20 @@ def done_picking(key: str) -> None:
     st.session_state[f"pickround_{key}"] = st.session_state.get(f"pickround_{key}", 0) + 1
 
 
+# What the dialogs asked for. A dialog's own buttons only rerun the dialog, which on the public demo doesn't
+# know this visitor's folder, so the work happens here, in a full run of the page (after the helpers it
+# needs are defined).
+if st.session_state.get("do_remove_file"):
+    paths.remove_file(st.session_state.pop("do_remove_file"))
+    st.rerun()
+if st.session_state.pop("do_reset", False):
+    reset_all_runs()
+    for _k in ("step", "seen"):
+        st.session_state.pop(_k, None)
+    st.session_state["step"] = 1
+    st.rerun()
+
+
 # ===========================================================================
 # STEP 1 · Add data
 # ===========================================================================
@@ -991,8 +1015,7 @@ if step == 1:
                                           key=f"dl_{s['file']}", **WIDE)
                     if z.button("Remove", key=f"rmfile_{s['file']}", **WIDE,
                                 help="Remove this file from the client. The agent stops using it on the next run."):
-                        paths.remove_file(s["file"])
-                        st.rerun()
+                        remove_file_dialog(s["file"])
         else:
             st.info("This client has no files yet. Upload some below.")
         with st.expander(f"Add more files to {client}", expanded=not srcs):

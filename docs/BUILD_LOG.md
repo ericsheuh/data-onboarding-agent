@@ -695,3 +695,11 @@ The accuracy check grades each source column against the sample's answer key, so
 - Known: Streamlit's test tool errors going from Target Schema back to Add Data after a run on Streamlit 1.50 (also on the previous build); a real browser on 1.50 shows no errors.
 - Run progress steps no longer say "(Claude)".
 - Dropped "About 2 minutes" from the How the demo works line (header and About window).
+
+## Usability fixes (heuristics and accessibility check)
+- Red field messages and outlines darkened to #9a0000: 4.9:1 contrast on the gray panel (the old red was 3.7:1, below the 4.5:1 minimum for small text).
+- Removed the "_ □ ×" from the title bar: they looked like window buttons but did nothing.
+- Remove (a client's file) now asks first in a dialog, like Reset.
+- Template cards show the dotted focus rectangle when reached with the keyboard.
+- About no longer pops up on arrival; the header says "New here? Help > About This Demo explains the problem it solves and who it's for."
+- Bug found while testing: actions started from a dialog's own buttons (Reset, Remove) ran in a partial rerun that, on the public demo, doesn't know the visitor's session folder. The dialogs now hand the action to the full page run, which does it in the right folder. Verified on both Streamlit versions.
