@@ -661,3 +661,4 @@ The accuracy check grades each source column against the sample's answer key, so
 - Google Drive logo on the "Google Drive" option and the "Choose Files from Google Drive" button; Google G logo on "Sign in with Google" (Google branding asks for that exact wording).
 - Red field messages are regular weight, and the red outline is the field's normal 2px edge in red (no extra ring).
 - Upload box: gray with a dashed edge (the usual drop-zone sign) instead of a white field, and on newer Streamlit (live site) it now says "Drag and drop files here, or [Upload]", since that version only showed the button.
+- Upload box (live version): hint, Upload button and size note centered together and wrap on phones, instead of sitting at the left of a wide empty box.

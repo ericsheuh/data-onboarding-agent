@@ -237,6 +237,13 @@
   border: 2px dashed #808080 !important; box-shadow: none !important;
   align-items: center; gap: 10px;
 }
+/* Newer Streamlit: keep the hint, the button and the size note together in the middle of the box */
+.stApp [data-testid="stFileUploaderDropzone"]:has(> [data-testid="stFileUploaderDropzoneInstructions"]:last-child) {
+  justify-content: center !important; flex-wrap: wrap; gap: 8px 12px; text-align: center;
+}
+.stApp [data-testid="stFileUploaderDropzone"]:has(> [data-testid="stFileUploaderDropzoneInstructions"]:last-child) > * {
+  flex: 0 0 auto !important; margin: 0 !important;
+}
 .stApp [data-testid="stFileUploaderDropzone"]:hover { background: #c8c8c8 !important; }
 /* Newer Streamlit shows only an Upload button here, so say that dragging works too */
 .stApp [data-testid="stFileUploaderDropzone"]:has(> [data-testid="stFileUploaderDropzoneInstructions"]:last-child)::before {
