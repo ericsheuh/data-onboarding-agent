@@ -388,3 +388,7 @@
   .stApp [class*="st-key-wizfoot_"] [data-testid="stColumn"]:not(:has(button)),
   .stApp [class*="st-key-wizfoot_"] [data-testid="column"]:not(:has(button)) { display: none !important; }
 }
+/* ...sitting snug under its field instead of a full row's gap below it */
+.stApp [data-testid="stElementContainer"]:has(.field-error),
+.stApp .element-container:has(.field-error) { margin-top: -9px; }
+.stApp p.field-error { margin: 0 0 2px !important; }
