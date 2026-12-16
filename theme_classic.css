@@ -110,15 +110,15 @@
   box-shadow: 1px 1px 0 #ffffff, inset 1px 1px 0 #ffffff !important;
 }
 /* A section's heading sits in its top edge, like a group box title */
-.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next) { margin-top: 0.7rem; overflow: visible !important; }
-.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next) [data-testid="stElementContainer"]:has(h4) {
+.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next, .st-key-win_run) { margin-top: 0.7rem; overflow: visible !important; }
+.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next, .st-key-win_run) [data-testid="stElementContainer"]:has(h4) {
   margin-top: -1.75rem; margin-bottom: 0.15rem;
 }
-.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next) h4 {
+.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next, .st-key-win_run) h4 {
   display: inline-block; background: #c0c0c0; padding: 0 6px !important;
   margin: 0 0 0 -6px !important; font-size: 1rem !important; line-height: 1.4 !important;
 }
-.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next) [data-testid="stHeadingWithActionElements"] { overflow: visible; }
+.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next, .st-key-win_run) [data-testid="stHeadingWithActionElements"] { overflow: visible; }
 /* Pickable cards and the report stay white and raised */
 .stApp :is([class*="st-key-tplcard_"], .st-key-win_report) {
   background: #ffffff !important;
@@ -335,7 +335,7 @@
 .stApp [data-testid="stMainBlockContainer"] h5 { font-size: 15px !important; line-height: 1.3 !important; }
 .stApp [data-testid="stMainBlockContainer"] h6 { font-size: 13px !important; line-height: 1.3 !important; }
 /* Group box titles and the report's title sit one step down */
-.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next) h4 { font-size: 15px !important; }
+.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next, .st-key-win_run) h4 { font-size: 15px !important; }
 .stApp .st-key-win_report h4 { font-size: 17px !important; }
 .stApp .st-key-win_report h5 { font-size: 15px !important; }
 .stApp .st-key-win_report h6 { font-size: 13px !important; }

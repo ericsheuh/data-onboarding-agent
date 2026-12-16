@@ -1027,52 +1027,80 @@ if step == 1:
 # ===========================================================================
 elif step == 2:
     st.subheader("Step 2 · Check the target schema, then run the agent")
-    st.caption("When the template and fields look right, run the agent. It maps each column, cleans the values, "
-               "merges duplicate people, links events to them, then opens Review.")
+    st.caption("Pick an industry template and check the fields, then run the agent at the bottom of the page. "
+               "It maps each column, cleans the values, merges duplicate people, links events to them, then "
+               "opens Review.")
     if not HAS_FILES:
         st.warning("Add this client's files in Step 1 first.")
     else:
-        can_run = live or has_saved_answers()
+        SAVED = has_saved_answers()  # Demo Replay needs Claude's saved answers for every file
+        can_run = live or SAVED
         fresh = RAN and not STALE_FILES
-        widths = [1.4, 1.1, 1.6, 0.9] if fresh else [1.4, 1.6, 2]
-        cols = st.columns(widths, vertical_alignment="bottom") if _v >= (1, 36) else st.columns(widths)
-        r1, r2 = cols[0], cols[1]
-        r3 = cols[2] if fresh else cols[1]  # the AI choice sits right next to the buttons
+        RUN_BLOCKED_HELP = "These files are new: choose Claude Live in Run the Agent below to run them."
 
         def s2_actions(c_main, c_second, where):
-            """Run Agent (or Continue to Review once it has run): top of the page and in the footer."""
+            """Continue to Review / Run Agent: in the bottom bar, and at the top once the agent has run."""
             sfx = "" if where == "top" else "_bottom"
+            # read the AI choice and passcode as they are now (they're set further up the page in this run)
+            live = HAS_KEY and st.session_state["use_live"] and (not LIVE_PASSCODE or st.session_state.get("pass_ok", False))
+            can_run = live or SAVED
             if fresh:
                 if c_main.button("Continue to Review →", type="primary", key=f"s2_main{sfx}", **WIDE):
                     go(4)
-                if c_second.button("Run Agent Again", key=f"s2_rerun{sfx}", disabled=not can_run, **WIDE):
+                if c_second.button("Run Agent Again", key=f"s2_rerun{sfx}", disabled=not can_run, **WIDE,
+                                   help=None if can_run else RUN_BLOCKED_HELP):
                     run_and_review(live)
-            elif c_main.button("Run Agent →", type="primary", key=f"s2_main{sfx}", disabled=not can_run, **WIDE):
+            elif c_main.button("Run Agent →", type="primary", key=f"s2_main{sfx}", disabled=not can_run, **WIDE,
+                               help=None if can_run else RUN_BLOCKED_HELP):
                 run_and_review(live)
-        s2_actions(r1, r2, "top")
-        AI_OPTS = {"Demo Replay (free)": False, "Claude Live": True}
-        AI_HELP = ("**Demo Replay (free):** reuses Claude's answers from the last live run. Free, takes seconds, "
-                   "same result every time.\n\n"
-                   "**Claude Live:** sends a sample of each file to Claude now. A few cents per run, about a minute. "
-                   "Use it for new or changed files.")
-        st.session_state.setdefault("s2_ai", "Claude Live" if st.session_state["use_live"] else "Demo Replay (free)")
-        pick = r3.radio("How the Agent Uses AI", list(AI_OPTS), key="s2_ai", help=AI_HELP, horizontal=True)
-        want_live = AI_OPTS.get(pick, st.session_state["use_live"])
-        if want_live and not HAS_KEY:
-            st.caption("Claude Live needs an API key, so this app uses Demo Replay.")
-            want_live = False
-        if want_live != st.session_state["use_live"]:
-            st.session_state["use_live"] = want_live
-            st.rerun()
-        if HAS_KEY and want_live and LIVE_PASSCODE:
-            code = st.text_input("Passcode for Live Runs (demo owner only)", type="password", key="s2_pass")
-            st.session_state["pass_ok"] = code == LIVE_PASSCODE
-            if not st.session_state["pass_ok"]:
-                st.caption("Without the passcode, runs use Demo Replay.")
-        if not can_run:
-            st.caption("These files have no earlier answers to replay, so the first run needs Claude Live.")
-            if PUBLIC_DEMO:
-                st.info(PASSCODE_NOTE)
+
+        if fresh:  # already run: the next step is one click away at the top too
+            c1, c2, _ = st.columns([1.4, 1.1, 2.5])
+            s2_actions(c1, c2, "top")
+
+        def run_panel():
+            """The AI choice, the passcode and, when Run Agent is grayed out, the reason. Sits right above the
+            bottom bar, next to the Run Agent button it controls."""
+            AI_OPTS = {"Demo Replay (free)": False, "Claude Live": True}
+            AI_HELP = ("**Demo Replay (free):** reuses Claude's answers from the last live run. Free, takes "
+                       "seconds, same result every time.\n\n"
+                       "**Claude Live:** sends a sample of each file to Claude now. A few cents per run, about a "
+                       "minute. Use it for new or changed files.")
+            with st.container(border=True, key="win_run"):
+                st.markdown("#### Run the agent")
+                if not SAVED and HAS_KEY:
+                    st.session_state["s2_ai"] = "Claude Live"  # nothing to replay yet, so Live is the only way
+                st.session_state.setdefault("s2_ai", "Claude Live" if st.session_state["use_live"]
+                                            else "Demo Replay (free)")
+                pick = st.radio("How the Agent Uses AI", list(AI_OPTS), key="s2_ai", help=AI_HELP, horizontal=True)
+                want_live = AI_OPTS.get(pick, st.session_state["use_live"])
+                if want_live and not HAS_KEY:
+                    want_live = False
+                if want_live != st.session_state["use_live"]:
+                    st.session_state["use_live"] = want_live
+                    st.rerun()
+                if HAS_KEY and want_live and LIVE_PASSCODE:
+                    code = st.text_input("Passcode for Claude Live (demo owner only)", type="password",
+                                         key="s2_pass")
+                    st.session_state["pass_ok"] = code == LIVE_PASSCODE
+                    if not st.session_state["pass_ok"] and SAVED:
+                        st.caption("Without the passcode, runs use Demo Replay.")
+                # Why Run Agent can't run yet, said where the fix is
+                if not SAVED:
+                    if not HAS_KEY:
+                        st.info("**Why Run Agent is grayed out:** these files are new, so there are no saved "
+                                "answers for Demo Replay. The first run needs Claude Live, and this copy of the app "
+                                "has no API key. Add ANTHROPIC_API_KEY to .env to run it.")
+                    elif LIVE_PASSCODE and not st.session_state.get("pass_ok"):
+                        st.info("**Why Run Agent is grayed out:** these files are new, so there are no saved "
+                                "answers for Demo Replay. The first run needs Claude Live. Enter the passcode above "
+                                "to run it." + (" To get the passcode, [contact Eric Shia on LinkedIn]"
+                                                "(https://www.linkedin.com/in/ericshia/)." if PUBLIC_DEMO else ""))
+                    else:
+                        st.caption("These files are new, so this first run uses Claude Live (a few cents, about a "
+                                   "minute). After it, later runs can use Demo Replay for free.")
+                elif want_live is False and pick == "Claude Live" and not HAS_KEY:
+                    st.caption("Claude Live needs an API key, so this app uses Demo Replay.")
 
     # ---- Industry template: the recommended one first, then the others, each with its description ----
     TEMPLATES = dict(schema.list_templates())
@@ -1466,6 +1494,8 @@ elif step == 2:
             if y.button("Add as Custom Field", key=f"qa_{row.key}"):
                 quick_add(row)
 
+    if HAS_FILES:
+        run_panel()
     y, z = footer("s2", back=1)
     if HAS_FILES:
         s2_actions(z, y, "bottom")
