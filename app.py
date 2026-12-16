@@ -269,14 +269,14 @@ def task_box(tag, text):
     return b
 
 
-def nav(back=None, next_step=None, next_label="Continue", primary=False, key="nav"):
-    """Back / Next buttons at the bottom of a step (quiet; the step's main button is in the task box)."""
-    st.divider()
-    x, _, y = st.columns([1.6, 2.4, 1.4])
-    if back and x.button(f"← Back to {STEPS[back]}", key=f"{key}_back", **WIDE):
-        go(back)
-    if next_step and y.button(f"{next_label} →", key=f"{key}_next", type="primary" if primary else "secondary", **WIDE):
-        go(next_step)
+def footer(key, back=None):
+    """The same bottom bar on every step, like a classic setup wizard: Back on the left, the step's
+    main action on the right (returned as two slots: secondary, then main), under an etched line."""
+    with st.container(key=f"wizfoot_{key}"):
+        x, _, y, z = st.columns([1.6, 1.2, 1.3, 1.6])
+        if back and x.button(f"← Back to {STEPS[back]}", key=f"{key}_back", **WIDE):
+            go(back)
+    return y, z
 
 
 # ---------------------------------------------------------------------------
@@ -489,7 +489,7 @@ seen.add(step)
 # Header: client, readiness score, and the step bar
 # ---------------------------------------------------------------------------
 st.title("Data Onboarding Agent")
-h1, h2 = st.columns([3, 1])
+h1 = st.container()
 h1.caption("Cleans and standardizes a client's data so it's ready to load, and flags only the decisions that need "
            "your review.")
 h1.caption("**How the demo works:** pick a demo client, check the schema and run the agent, answer what it flags, "
@@ -503,22 +503,31 @@ if RAN:
     r = readiness.compute(ROOT)
     BASE = baseline_score()
     GAIN = r["score"] - BASE if BASE is not None and r["score"] > BASE else 0
-    h2 = h2.container(border=True, key="win_score")
-    h2.metric("Readiness score", f"{r['score']}/100", help=r["label"],
-              delta=f"+{GAIN} from your review" if GAIN else None)
-    h2.caption(f"Not ready: {OPEN_TXT} in Review" if OPEN_TXT else r["label"])
 
 # Step bar: four buttons across the top, under the header. Current step = pressed in; steps you can't use
 # yet (before the agent has run) = faded. A short count appears where a step needs you.
-css = [".stApp [class*='st-key-stepbtn_'] button{min-height:2.6rem}"]
+# Folder tabs: every step is a raised tab; the current one is taller and joins the window below it.
+css = [".stApp .st-key-stepbar [data-testid='stHorizontalBlock']{gap:2px !important;align-items:flex-end !important;"
+       "position:relative;z-index:2}",
+       ".stApp .st-key-stepbar [data-testid='stColumn'], .stApp .st-key-stepbar [data-testid='column']{overflow:visible}",
+       ".stApp .st-key-stepbar [class*='st-key-stepbtn_'] button{border-radius:4px 4px 0 0 !important;"
+       "border-width:2px 2px 0 2px !important;border-style:solid !important;"
+       "border-color:#ffffff #404040 transparent #ffffff !important;box-shadow:inset -1px 0 0 #808080 !important;"
+       "background:#c0c0c0 !important;min-height:28px !important;margin-top:4px}"]
 for n in STEPS:
-    sel = f".st-key-stepbtn_{n} button"
+    sel = f".stApp .st-key-stepbar .st-key-stepbtn_{n} button"
     if n == step:
-        css.append(f".stApp {sel}{{border-color:#404040 #ffffff #ffffff #404040 !important;background:#dfdfdf !important;"
-                   "box-shadow:inset 1px 1px 0 #808080 !important}}"
-                   f".stApp {sel} p{{font-weight:700 !important}}")
+        css.append(f"{sel}{{min-height:32px !important;margin-top:0 !important;margin-bottom:-2px;position:relative;z-index:2;"
+                   "background:#c0c0c0 !important}"
+                   f"{sel} p{{font-weight:700 !important}}")
+        css.append(f"@media (max-width: 640px){{{sel}{{background:#dfdfdf !important;"
+                   "border-color:#404040 #ffffff #ffffff #404040 !important;min-height:30px !important}}")
     elif n >= 4 and not RAN:
-        css.append(f"{sel}{{opacity:0.45}}")
+        css.append(f"{sel} p{{color:#808080 !important;text-shadow:1px 1px 0 #ffffff}}")
+# On phones the tabs stack, so they go back to plain full-edged buttons
+css.append("@media (max-width: 640px){.stApp .st-key-stepbar [class*='st-key-stepbtn_'] button{border-width:2px !important;"
+           "border-color:#ffffff #404040 #404040 #ffffff !important;border-radius:0 !important;margin:0 !important}"
+           "}")
 st.markdown("<style>" + "".join(css) + "</style>", unsafe_allow_html=True)
 
 # The pitch (problem / what it does / who it's for): same place on every page so nothing jumps.
@@ -542,8 +551,13 @@ with st.expander("About this demo",
             w3.caption("Onboarding, implementation and solutions teams who need a new client's data ready to load, "
                        "without spending weeks cleaning it by hand.")
 
+import html as _html
+SCORE_CELL = ""
+if RAN:  # the readiness score lives in the status bar, like a classic program's status line
+    SCORE_CELL = (f"<span class='cell score' title='{_html.escape(r['label'])}'>Readiness <b>{r['score']}/100</b>"
+                  + (f" (+{GAIN} from your review)" if GAIN else "") + "</span>")
 st.markdown(
-    "<div class='y2k-status'>"
+    "<div class='y2k-status'>" + SCORE_CELL +
     "<span class='cell'>Built by <b>Eric Shia</b></span>"
     "<span class='cell'><a href='https://www.linkedin.com/in/ericshia/' target='_blank'>LinkedIn</a></span>"
     "<span class='cell'><a href='https://github.com/ericsheuh/data-onboarding-agent' target='_blank'>GitHub</a></span>"
@@ -554,7 +568,8 @@ st.markdown(
     "</div>", unsafe_allow_html=True)
 
 with st.container(key="stepbar"):
-    for col, (n, name) in zip(st.columns(len(STEPS)), STEPS.items()):
+    tab_cols = st.columns([1, 1.25, 1.05, 0.95, 2.2])
+    for col, (n, name) in zip(tab_cols, STEPS.items()):
         count, tip = "", None
         if n == 1 and not HAS_FILES:
             tip = "Start here"
@@ -566,7 +581,11 @@ with st.container(key="stepbar"):
             tip = "Opens after the agent runs"
         if col.button(f"{SHOWN[n]}\\. {name}{count}", key=f"stepbtn_{n}", help=tip, **WIDE):
             go(n)
-    st.caption(f"Client: **{client}**" + ("  ·  Steps 3–4 open up after the agent runs." if not RAN else ""))
+# Everything below the tabs sits in one raised panel, like a classic tab control. The panel is entered
+# here and left open on purpose, so every page's content lands inside it without re-indenting each step.
+_tabpanel = st.container(key="tabpanel")
+_tabpanel.__enter__()
+st.caption(f"Client: **{client}**" + ("  ·  Steps 3–4 open after the agent runs" if not RAN else ""))
 
 
 def modeled_on_md(t):
@@ -693,6 +712,7 @@ if step == 1:
         if srcs and st.columns([1.4, 3])[0].button("Continue to Target Schema →", type="primary",
                                                    key="s1_main", **WIDE):
             go(2)
+        S1_FOOT = bool(srcs)
         if srcs:
             with st.container(border=True, key="win_upagainst"):
                 st.markdown("#### What the agent is up against")
@@ -747,6 +767,7 @@ if step == 1:
 
     # ---- New client: name it and upload files-------------------------------------
     else:
+        S1_FOOT = False
         st.markdown("**New client details**")
         with st.container(border=True, key="win_newclient"):
             st.caption("CSV exports from any system. Say what each file holds: **people** (one row per "
@@ -779,6 +800,10 @@ if step == 1:
                     paths.add_file(up.name, up.getvalue(), roles[up.name])
                 st.session_state.pop("step", None)
                 go(2)
+    if S1_FOOT:
+        _, z = footer("s1")
+        if z.button("Continue to Target Schema →", type="primary", key="s1_main_bottom", **WIDE):
+            go(2)
 
 
 # ===========================================================================
@@ -797,14 +822,18 @@ elif step == 2:
         cols = st.columns(widths, vertical_alignment="bottom") if _v >= (1, 36) else st.columns(widths)
         r1, r2 = cols[0], cols[1]
         r3 = cols[2] if fresh else cols[1]  # the AI choice sits right next to the buttons
-        if fresh:
-            label4 = f"Continue to Review ({to_decide}) →" if to_decide else "Continue to Review →"
-            if r1.button(label4, type="primary", key="s2_main", **WIDE):
-                go(4)
-            if r2.button("Run Agent Again", key="s2_rerun", disabled=not can_run, **WIDE):
+
+        def s2_actions(c_main, c_second, where):
+            """Run Agent (or Continue to Review once it has run): top of the page and in the footer."""
+            sfx = "" if where == "top" else "_bottom"
+            if fresh:
+                if c_main.button("Continue to Review →", type="primary", key=f"s2_main{sfx}", **WIDE):
+                    go(4)
+                if c_second.button("Run Agent Again", key=f"s2_rerun{sfx}", disabled=not can_run, **WIDE):
+                    run_and_review(live)
+            elif c_main.button("Run Agent →", type="primary", key=f"s2_main{sfx}", disabled=not can_run, **WIDE):
                 run_and_review(live)
-        elif r1.button("Run Agent →", type="primary", key="s2_main", disabled=not can_run, **WIDE):
-            run_and_review(live)
+        s2_actions(r1, r2, "top")
         AI_OPTS = {"Demo Replay (free)": False, "Claude live": True}
         AI_HELP = ("**Demo Replay (free):** reuses Claude's answers from the last live run. Free, takes seconds, "
                    "same result every time.\n\n"
@@ -1214,7 +1243,9 @@ elif step == 2:
             if y.button("Add as Custom Field", key=f"qa_{row.key}"):
                 quick_add(row)
 
-    nav(back=1, next_step=4 if RAN else None, next_label="Next: Review", key="s2")
+    y, z = footer("s2", back=1)
+    if HAS_FILES:
+        s2_actions(z, y, "bottom")
 
 # ===========================================================================
 # STEP 4 · Review
@@ -1224,8 +1255,7 @@ elif step == 4:
                  "applied": "Done", "undone": "Undone · apply to update the data"}
     st.subheader("Step 3 · Review what the agent wasn't sure about")
     if st.session_state.get("run_summary"):
-        st.success(st.session_state["run_summary"]
-                   + (f" {to_decide} decision(s) need you." if to_decide else " Nothing needs your decision."))
+        st.success(st.session_state["run_summary"] + ("" if to_decide else " Nothing needs your decision."))
     results_status()
     if not RAN:
         needs_run()
@@ -1234,31 +1264,31 @@ elif step == 4:
         decided = total - to_decide
 
         def review_action(col, where):
-            """The one main button for this step: apply, or continue once everything is applied."""
-            if to_apply:
-                if col.button(f"Apply {to_apply} Decision(s) →", type="primary", key=f"s4_apply_{where}", **WIDE):
-                    if run_steps(APPLY_REVIEWS, live):
-                        go(6)
-            elif not to_decide:
+            """The one main button for this step. Like a classic Properties window, Apply is always there:
+            grayed out until there's a decision to apply. Once everything is applied it becomes Continue."""
+            if not to_decide and not to_apply:
                 if col.button("Continue to Results →", type="primary", key=f"s4_next_{where}", **WIDE):
+                    go(6)
+            elif col.button(f"Apply {to_apply} Decision(s) →" if to_apply else "Apply Decisions →", type="primary",
+                            key=f"s4_apply_{where}", disabled=not to_apply, **WIDE,
+                            help=None if to_apply else "Answer at least one row first."):
+                if run_steps(APPLY_REVIEWS, live):
                     go(6)
 
         if total and (to_decide or to_apply):
             st.markdown(f"**{decided} of {total} decided.** Answer each row below, then click **Apply** to update "
                         "the data. Your answers are saved for future runs.")
-            st.progress(decided / total)
+            if decided:
+                st.progress(decided / total)
         review_action(st.columns([1.4, 3])[0], "top")
 
         # ---- Column mappings ----------------------------------------------
-        st.markdown(f"#### Columns to confirm ({int((map_items.state == 'pending').sum())} open)")
+        st.markdown("#### Columns to confirm")
         if map_items.empty:
             st.caption("No columns need review.")
         st.caption("One row per column. Click **Yes** to accept Claude's suggestion or **No** to pick a different "
                    "field. Open **Details** to see sample values and Claude's reasoning.")
-        ROW_CSS = ("[class*='st-key-maprow_'],[class*='st-key-pairrow_']{padding:10px 14px !important;gap:0.35rem !important}"
-                   "[class*='st-key-maprow_'] [data-testid='stExpander'] summary,"
-                   "[class*='st-key-pairrow_'] [data-testid='stExpander'] summary{padding:4px 10px !important}")
-        st.markdown(f"<style>{ROW_CSS}</style>", unsafe_allow_html=True)
+        _cols_list = st.container(key="reviewlist_cols")
         for m in map_items.sort_values("state", key=lambda s: s != "pending").itertuples():
             leave_out = m.target_field == "ignore"
             shown = ("first_name + last_name" if m.target_field == "split:first_name,last_name" else m.target_field)
@@ -1274,7 +1304,7 @@ elif step == 4:
             else:
                 why_short = f"{m.confidence} confidence"
                 why = f"Claude wasn't fully sure ({m.confidence} confidence)."
-            with st.container(border=True, key=f"maprow_{m.key}"):
+            with _cols_list.container(border=True, key=f"maprow_{m.key}"):
                 t, b1, b2 = st.columns([5, 1.5, 1.1], vertical_alignment="center") if _v >= (1, 36) \
                     else st.columns([5, 1.5, 1.1])
                 dest = "*left out*" if leave_out else f"**`{shown}`**"
@@ -1360,7 +1390,7 @@ elif step == 4:
                                 save_and_rerun()
 
         # ---- Duplicate pairs ----------------------------------------------
-        st.markdown(f"#### Possible duplicates ({int((pair_items.state == 'pending').sum())} open)")
+        st.markdown("#### Possible duplicates")
         if pair_items.empty:
             st.caption("No duplicate pairs need review.")
         staged = pd.read_csv(paths.out("staged") / "profiles_staged.csv", dtype=str, keep_default_na=False)
@@ -1372,6 +1402,7 @@ elif step == 4:
             va, vb = A[f], B[f]
             return "—" if not va or not vb else ("✓" if va == vb else "✗")
 
+        _pairs_list = st.container(key="reviewlist_pairs")
         for p in pair_items.sort_values("state", key=lambda s: s != "pending").itertuples():
             A, B = staged.loc[p.record_a], staged.loc[p.record_b]
             shown = [(f, name) for f, name in fields if f in staged.columns]
@@ -1379,7 +1410,7 @@ elif step == 4:
             diff = [name.lower() for f, name in shown if marker(A, B, f) == "✗"]
             who = lambda r: (" ".join(x for x in (r.get("first_name", ""), r.get("last_name", "")) if x)
                              or r.get("email", "") or "(no name)")
-            with st.container(border=True, key=f"pairrow_{p.key}"):
+            with _pairs_list.container(border=True, key=f"pairrow_{p.key}"):
                 t, b1, b2 = st.columns([5, 1.5, 1.1], vertical_alignment="center") if _v >= (1, 36) \
                     else st.columns([5, 1.5, 1.1])
                 t.markdown(f"**{who(A)}** and **{who(B)}**: same person?")
@@ -1411,15 +1442,6 @@ elif step == 4:
                     st.markdown("**Why you're seeing this:** Claude wasn't fully sure, so it didn't merge them on "
                                 f"its own.  \n**Claude's reasoning:** {reason}")
 
-        # ---- Bottom: same main button, so it's there when you finish scrolling ----
-        st.divider()
-        x, mid, y = st.columns([1.6, 1.6, 1.4])
-        if x.button("← Back to Target Schema", key="s4_back", **WIDE):
-            go(2)
-        mid.caption(f"{decided} of {total} decided" + (f" · {to_apply} not applied yet" if to_apply else ""))
-        review_action(y, "bottom")
-        if to_decide and not to_apply and y.button("Skip for Now →", key="s4_skip", **WIDE):
-            go(6)
         with st.expander("Advanced: start the review over"):
             st.caption("Clears every decision you've made for this client and puts the questions back in the queue.")
             sure = st.checkbox("Yes, clear all my review decisions for this client", key="reset_sure")
@@ -1427,6 +1449,11 @@ elif step == 4:
                 review_store.clear()
                 if run_steps(APPLY_REVIEWS, live):
                     st.rerun()
+        # ---- Bottom: the wizard bar, with the same main button ----
+        y, z = footer("s4", back=2)
+        review_action(z, "bottom")
+        if to_decide and not to_apply and y.button("Skip for Now →", key="s4_skip", **WIDE):
+            go(6)
 
 # ===========================================================================
 # STEP 4 · Results: readiness report, before / after, export (tabs)
@@ -1475,22 +1502,23 @@ elif step == 6:
                     z.writestr(name, export_bytes(path, name))
             return buf.getvalue()
 
+        ZIP = zip_bytes()
         if to_decide or to_apply:
             st.markdown(f"**Not ready yet:** {OPEN_TXT} in Review. Finish them and the score, report and files "
                         "update. You can still download now, but the files won't include those decisions.")
             g1, g2, _ = st.columns([1.4, 1.4, 2])
             if g1.button("Go to Review →", type="primary", key="s6_main", **WIDE):
                 go(4)
-            g2.download_button("Download All (.zip)", zip_bytes(), file_name=f"{slug}_cleaned_data.zip",
+            g2.download_button("Download All (.zip)", ZIP, file_name=f"{slug}_cleaned_data.zip",
                                mime="application/zip", key="s6_zip", **WIDE)
         else:
             st.columns([1.4, 3])[0].download_button(
-                "Download All (.zip)", zip_bytes(), file_name=f"{slug}_cleaned_data.zip",
+                "Download All (.zip)", ZIP, file_name=f"{slug}_cleaned_data.zip",
                 mime="application/zip", type="primary", key="s6_zip", **WIDE)
 
         tab_r, tab_ba, tab_ex = st.tabs(["Readiness Report", "Before and After", "Export Files"])
         with tab_r:
-            st.markdown(f"#### {r['label']}")
+            st.markdown(f"#### Readiness score: {r['score']}/100")
             if GAIN:
                 st.caption(f"Your review raised the score from {BASE} to {r['score']}.")
             elif OPEN_TXT:
@@ -1499,7 +1527,6 @@ elif step == 6:
                 for c in r["components"]:
                     st.progress(c["share"], text=f"{c['component']}: {c['points']}/{c['weight']} · {c['gap']}")
             with st.container(border=True, key="win_report"):
-                st.markdown("#### The report")
                 if REPORT.exists():
                     if REPORT_STALE:
                         st.caption("Review decisions changed after this report was written. Apply them in Review "
@@ -1646,9 +1673,9 @@ elif step == 6:
                             "integration. It's a reviewed spec of which client field goes where.\n"
                             "- **Share the report** with the client, so they know what was fixed, what was held back "
                             "and why.")
-        st.divider()
-        if st.button("← Back to Review", key="s6_back"):
-            go(4)
+        y, z = footer("s6", back=4)
+        z.download_button("Download All (.zip)", ZIP, file_name=f"{slug}_cleaned_data.zip", mime="application/zip",
+                          type="secondary" if (to_decide or to_apply) else "primary", key="s6_zip_bottom", **WIDE)
 
 # ===========================================================================
 # Accuracy check (demo only)
@@ -1667,5 +1694,4 @@ elif step == SCORE_STEP:
             out = subprocess.run([sys.executable, "score.py"], cwd=ROOT, capture_output=True, text=True,
                                  env={**os.environ, "ONBOARDING_CLIENTS_DIR": str(schema.clients_root())})
             st.code(out.stdout or out.stderr)
-    if st.button("← Back to Results"):
-        go(6)
+    footer("score", back=6)

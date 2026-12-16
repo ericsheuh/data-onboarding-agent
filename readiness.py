@@ -58,7 +58,7 @@ def compute(root=None) -> dict:
     pending = pending_cols + pending_pairs
     # A high score can't be "Ready" while decisions are still waiting on a person
     if pending:  # decisions waiting on a person always mean "not ready", however high the score
-        label = "Not ready - review decisions still open"
+        label = "Not ready: review decisions still open"
     elif score >= 90:
         label = "Ready"
     elif score >= 75:

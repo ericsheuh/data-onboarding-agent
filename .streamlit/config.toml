@@ -12,6 +12,7 @@ secondaryBackgroundColor = "#dfdfdf"
 textColor = "#000000"
 font = "Tahoma, Verdana, Geneva, sans-serif"
 codeFont = "Courier New, Courier, monospace"
+baseFontSize = 13
 baseRadius = "none"
 buttonRadius = "none"
 borderColor = "#808080"

@@ -37,7 +37,7 @@
   border: 2px solid; border-color: #ffffff #404040 #404040 #ffffff;
   box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080, 2px 2px 0 rgba(0, 0, 0, 0.35);
   margin-top: 2.25rem; margin-bottom: 2rem;
-  max-width: calc(100% - 2.5rem);
+  max-width: min(1120px, calc(100% - 2.5rem)); margin-left: auto; margin-right: auto;
   padding: 1.25rem 1.75rem 2rem !important;
 }
 
@@ -102,14 +102,65 @@
 }
 .stApp [class*="st-key-tplpick_"] button { opacity: 0 !important; }
 
-/* Panels: white "windows" with a raised edge */
-.stApp :is([class*="st-key-win_"], .st-key-why_box, [class*="st-key-maprow_"], [class*="st-key-pairrow_"],
-           [class*="st-key-tplcard_"], .st-key-acc_box) {
+/* Sections: etched group boxes on the gray panel, like a classic settings dialog. White is kept for
+   things you pick from or read as a document (template cards, the review list, the report). */
+.stApp :is([class*="st-key-win_"], .st-key-why_box, .st-key-acc_box) {
+  background: transparent !important;
+  border: 1px solid #808080 !important; border-radius: 0 !important;
+  box-shadow: 1px 1px 0 #ffffff, inset 1px 1px 0 #ffffff !important;
+}
+/* A section's heading sits in its top edge, like a group box title */
+.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next) { margin-top: 0.7rem; overflow: visible !important; }
+.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next) [data-testid="stElementContainer"]:has(h4) {
+  margin-top: -1.75rem; margin-bottom: 0.15rem;
+}
+.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next) h4 {
+  display: inline-block; background: #c0c0c0; padding: 0 6px !important;
+  margin: 0 0 0 -6px !important; font-size: 1rem !important; line-height: 1.4 !important;
+}
+.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next) [data-testid="stHeadingWithActionElements"] { overflow: visible; }
+/* Pickable cards and the report stay white and raised */
+.stApp :is([class*="st-key-tplcard_"], .st-key-win_report) {
   background: #ffffff !important;
   border: 2px solid !important; border-color: #ffffff #404040 #404040 #ffffff !important;
   box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf !important;
   border-radius: 0 !important;
 }
+
+/* Review: one raised white card per decision, kept tight so the page stays short */
+.stApp :is(.st-key-reviewlist_cols, .st-key-reviewlist_pairs) { gap: 0.45rem !important; }
+.stApp :is([class*="st-key-maprow_"], [class*="st-key-pairrow_"]) {
+  background: #ffffff !important;
+  border: 2px solid !important; border-color: #ffffff #404040 #404040 #ffffff !important;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf !important;
+  border-radius: 0 !important;
+  padding: 7px 12px 8px !important; gap: 0.3rem !important;
+}
+.stApp :is([class*="st-key-maprow_"], [class*="st-key-pairrow_"]) button { min-height: 1.9rem !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+/* Details opens in place under the card's text: a small link, not a full-width bar */
+.stApp :is([class*="st-key-maprow_"], [class*="st-key-pairrow_"]) [data-testid="stExpander"] :is(details, summary, details > div) {
+  border: 0 !important; box-shadow: none !important; background: transparent !important;
+}
+.stApp :is([class*="st-key-maprow_"], [class*="st-key-pairrow_"]) [data-testid="stExpander"] summary {
+  padding: 0 !important; min-height: 0 !important; width: fit-content;
+}
+.stApp :is([class*="st-key-maprow_"], [class*="st-key-pairrow_"]) [data-testid="stExpander"] summary p {
+  font-size: 0.85rem !important; color: #0000ee !important; text-decoration: underline;
+}
+.stApp :is([class*="st-key-maprow_"], [class*="st-key-pairrow_"]) [data-testid="stExpander"] summary svg { color: #0000ee !important; }
+.stApp :is([class*="st-key-maprow_"], [class*="st-key-pairrow_"]) [data-testid="stExpanderDetails"] {
+  padding: 0.4rem 0 0.3rem 1.4rem !important; border: 0 !important;
+}
+
+/* Wizard bar at the bottom of every step: an etched line, Back on the left, main action on the right */
+.stApp [class*="st-key-wizfoot_"] {
+  border-top: 1px solid #808080; box-shadow: inset 0 1px 0 #ffffff;
+  padding-top: 0.9rem; margin-top: 1rem;
+}
+
+/* Step and section headings: a size down from the web default, closer to a desktop program */
+.stApp .st-key-tabpanel h3 { font-size: 1.4rem !important; }
+.stApp .st-key-tabpanel h4 { font-size: 1.1rem !important; }
 .stApp [class*="st-key-tplcard_"]:hover { border-color: #000080 !important; }
 
 /* Expanders */
@@ -198,8 +249,6 @@
 .stApp [data-testid="stDataFrame"], .stApp [data-testid="stDataFrame"] * { border-radius: 0 !important; }
 .stApp [data-testid="stDataFrame"] { border: 2px solid; border-color: #808080 #ffffff #ffffff #808080; }
 
-/* Score panel in the header sits level with the intro text */
-.stApp .st-key-win_score { padding: 0.5rem 0.9rem !important; }
 
 /* The local "Deploy" button isn't part of the app */
 .stApp [data-testid="stAppDeployButton"] { display: none !important; }
@@ -208,7 +257,19 @@
 /* No sidebar: the steps are a bar across the top of the window */
 .stApp :is([data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stExpandSidebarButton"],
            [data-testid="stSidebarCollapseButton"]) { display: none !important; }
-.stApp .st-key-stepbar { border-bottom: 1px solid #808080; box-shadow: 0 1px 0 #ffffff; padding-bottom: 0.4rem; margin-bottom: 0.4rem; }
+.stApp .st-key-stepbar { margin-bottom: -1rem; position: relative; z-index: 2; }
+/* The tab panel: a raised gray panel that the current tab joins into */
+.stApp .st-key-tabpanel {
+  background: #c0c0c0;
+  border: 2px solid; border-left: 0; border-color: #ffffff #404040 #404040 transparent;
+  box-shadow: inset -1px -1px 0 #808080;
+  padding: 0.9rem 1.2rem 1.4rem calc(1.2rem + 2px);
+  position: relative; z-index: 1;
+}
+@media (max-width: 640px) {
+  .stApp .st-key-stepbar { margin-bottom: 0; }
+  .stApp .st-key-tabpanel { padding: 0.8rem 0.7rem 1.2rem; }
+}
 
 /* Status bar pinned to the bottom of the screen, like the bottom strip of a classic program */
 .y2k-status {
@@ -227,3 +288,66 @@
 .y2k-status a { color: #0000ee !important; }
 .stApp [data-testid="stMainBlockContainer"] { margin-bottom: 3rem; }
 @media (max-width: 640px) { .y2k-status .wide { display: none; } }
+/* The report reads as one document: its title above its section headings */
+.stApp .st-key-win_report h4 { font-size: 1.25rem !important; }
+.stApp .st-key-win_report h5 { font-size: 1.05rem !important; }
+.stApp .st-key-win_report h6 { font-size: 0.95rem !important; }
+
+/* ---------------------------------------------------------------------------
+   Type scale and control sizes. One body size (13px), one small size (12px),
+   headings at 20 / 17 / 15px in order. Controls sized to the text, closer to a
+   classic desktop window: buttons 30px, tabs 28px (open tab 32px), bars 30px.
+   --------------------------------------------------------------------------- */
+.stApp :is(p, li, label, td, th, summary, input, textarea, button, a,
+           [data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"]) { font-size: 13px !important; }
+.stApp [data-testid="stCaptionContainer"] * { font-size: 13px !important; }
+.stApp :is(code, code *) { font-size: 12px !important; }
+.stApp [data-testid="stWidgetLabel"] :is(p, label) { font-size: 13px !important; }
+
+/* Headings, in order */
+.stApp [data-testid="stMainBlockContainer"] h1 {
+  font-size: 17px !important; line-height: 26px !important; padding: 3px 8px !important;
+}
+.stApp [data-testid="stMainBlockContainer"] h1::after { font-size: 12px; }
+.stApp [data-testid="stMainBlockContainer"] :is(h2, h3) { font-size: 20px !important; line-height: 1.3 !important; }
+.stApp [data-testid="stMainBlockContainer"] h4 { font-size: 17px !important; line-height: 1.3 !important; }
+.stApp [data-testid="stMainBlockContainer"] h5 { font-size: 15px !important; line-height: 1.3 !important; }
+.stApp [data-testid="stMainBlockContainer"] h6 { font-size: 13px !important; line-height: 1.3 !important; }
+/* Group box titles and the report's title sit one step down */
+.stApp :is(.st-key-win_upagainst, .st-key-win_support, .st-key-win_next) h4 { font-size: 15px !important; }
+.stApp .st-key-win_report h4 { font-size: 17px !important; }
+.stApp .st-key-win_report h5 { font-size: 15px !important; }
+.stApp .st-key-win_report h6 { font-size: 13px !important; }
+
+/* Buttons: 30px tall */
+.stApp button:is([data-testid^="stBaseButton"], [kind="secondary"], [kind="primary"]) {
+  min-height: 30px !important; padding: 2px 12px !important; line-height: 1.2 !important;
+}
+.stApp :is([class*="st-key-maprow_"], [class*="st-key-pairrow_"]) button { min-height: 28px !important; }
+.stApp [data-testid="stDownloadButton"] button { min-height: 30px !important; }
+
+/* Expandable bars: 30px, with a small classic triangle instead of the rounded icon */
+.stApp [data-testid="stExpander"] summary { padding: 6px 10px !important; min-height: 0 !important; }
+.stApp [data-testid="stExpander"] summary :is([data-testid="stIconMaterial"], [data-testid="stExpanderIcon"], svg) { display: none !important; }
+/* the triangle goes where the old icon was, so the label keeps its place */
+.stApp [data-testid="stExpander"] summary span:has(> [data-testid="stIconMaterial"])::before {
+  content: "\25B8"; font-size: 12px; line-height: 1; color: #000;
+}
+.stApp [data-testid="stExpander"] details[open] > summary span:has(> [data-testid="stIconMaterial"])::before { content: "\25BE"; }
+.stApp :is([class*="st-key-maprow_"], [class*="st-key-pairrow_"]) [data-testid="stExpander"] summary span:has(> [data-testid="stIconMaterial"])::before { color: #0000ee; }
+.stApp :is([class*="st-key-maprow_"], [class*="st-key-pairrow_"]) [data-testid="stExpander"] summary p { font-size: 12px !important; }
+
+/* Fields and dropdowns sized to match the buttons */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+.stApp [data-testid="stSelectbox"] > div > div { min-height: 0 !important; height: 32px !important; align-items: center; }
+.stApp [data-testid="stSelectbox"] :is(input, button) { height: 30px !important; }
+.stApp [data-testid="stTextInputRootElement"] { height: 32px !important; }
+.stApp [data-testid="stTextInputRootElement"] input { padding-top: 4px !important; padding-bottom: 4px !important; }
+.stApp [data-testid="stNumberInputContainer"] { height: 32px !important; }
+
+/* Small print */
+.y2k-status { font-size: 12px; }
+.stApp :is([data-testid="stCaptionContainer"], [data-testid="stMarkdownContainer"]) :is(code, code *) { font-size: 12px !important; }
+.stApp [data-testid="stFileUploaderDropzone"] :is(span, small, div) { font-size: 12px !important; }
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] :is(div, span, input) { font-size: 13px !important; }
+.stApp [data-baseweb="popover"] li, .stApp [data-baseweb="popover"] li * { font-size: 13px !important; }

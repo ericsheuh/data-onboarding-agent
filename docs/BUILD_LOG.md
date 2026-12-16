@@ -611,3 +611,38 @@ The accuracy check grades each source column against the sample's answer key, so
 - Credits moved from the header to a status bar pinned to the bottom of the screen: Built by Eric Shia | LinkedIn | GitHub | How it works | A portfolio project in Python, Streamlit and Claude | Demo data is synthetic. Beveled gray strip with sunken cells; on phones only the name, LinkedIn and GitHub show.
 - The Problem / What the agent does / Who it's for boxes are in a collapsible "About this demo" section (label shortened from "About this demo: the problem, ...") above the step bar, in the same place on every page so the layout no longer jumps between steps. It's open on a visitor's first view and folds into one bar once they move past Add Data (they can reopen it anytime).
 - Header tagline: "Cleans and standardizes a client's data so it's ready to load, and flags only the decisions that need your review."
+
+## 2026-12-16 - Step bar as folder tabs
+- The four steps are now classic folder tabs, left-aligned and sized to their labels. The current step's tab is taller, bold, and opens into the window below it; a white edge runs under the others, like a classic tab control.
+- Review and Results labels are engraved gray until the agent runs.
+- "Client: <name>" sits at the right end of the tab row ("Steps 3–4 open after the agent runs" under it before a run).
+- On phones the tabs stack as full-edged buttons, with the current step pressed in.
+- Checked on Streamlit 1.50 and 1.68 and a phone-size screen.
+
+## Folder tabs: cosmetic fixes
+- Moved the client name and "Steps 3–4 open after the agent runs" out of the tab row to a caption just under the tabs, so the tab baseline no longer runs through the text.
+- Fixed two stray closing braces in the tab CSS. They were dropping the rules that bold the current tab and gray out "3. Review" before a run.
+
+## Tab panel
+- Everything below the folder tabs now sits in one raised panel (white top/left edge, dark bottom/right edge), and the current tab joins into it, like a classic tab control. The tab row's own baseline was removed since the panel's top edge replaces it.
+
+- Removed the panel's white left edge at Eric's request; kept the white top edge and the dark shadow on the right and bottom.
+- Fix: that edit also removed the main window's left edge by mistake (same border rule). Restored the window frame; only the tab panel has no left edge.
+
+## Polish pass: classic desktop conventions
+- Every step ends in the same wizard bar (etched line, Back on the left, main action on the right), like a classic setup wizard. The main action is also kept at the top of each step.
+- Review: Apply is always visible and grayed out until there's a decision to apply, like a Properties window. Skip for Now sits next to it.
+- Review rows sit in one sunken white list with compact rows; Details opens in place as a small link.
+- Section boxes are now etched group boxes on the gray panel, with titles set into the top edge. White is kept for pickable cards, lists, tables and the report.
+- Counts and status said once: section headings lost their "(N open)", the footer counter and run-summary count were removed, the progress bar shows only after the first decision.
+- Readiness score moved from the header to the status bar, so the header no longer shifts after a run. Results shows "Readiness score: N/100".
+- Small fixes: removed the extra "The report" heading, "Not ready: review decisions still open" label, step and section headings one size smaller.
+- Review rows: switched back from the single list to separate raised white cards (Eric preferred cards), kept tighter: less padding, a slim Details bar, smaller gaps.
+- Review cards: Details is now a small blue link inside each card instead of a gray bar.
+- Main window capped at 1120px wide and centered, so wide screens show teal desktop on both sides. Phones unchanged.
+
+## Type scale and control sizes
+- Measured the rendered page: 8 different text sizes, and buttons/tabs about twice as tall as classic Windows controls relative to the text.
+- Now one scale: 13px body (base font size set in config.toml, so tables and widgets follow), 12px small print and field-name chips, headings 20 / 17 / 15px in order (fixed "Manage template and custom fields" being larger than its parent section).
+- Controls sized to the text: buttons 30px, tabs 28px (open tab 32px), title bar ~32px, expander bars ~30px, dropdowns and text fields 32px.
+- Expander arrows are now small classic triangles instead of rounded Material icons.
