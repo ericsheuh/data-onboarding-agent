@@ -205,16 +205,16 @@ except Exception:
 LIVE_PASSCODE = LIVE_PASSCODE or os.environ.get("LIVE_PASSCODE", "")
 
 FULL_RUN = [
-    ("Map columns to the target schema (Claude)", "mapper.py", True),
+    ("Map columns to the target schema", "mapper.py", True),
     ("Clean values and check quality", "checks.py", False),
-    ("Match duplicates and link events (Claude)", "match.py", True),
-    ("Write the readiness report (Claude)", "report.py", True),
+    ("Match duplicates and link events", "match.py", True),
+    ("Write the readiness report", "report.py", True),
 ]
 APPLY_REVIEWS = [  # re-use Claude's saved answers; only the person's decisions change
     ("Apply column decisions", "mapper.py", "offline"),
     ("Re-clean values", "checks.py", False),
     ("Apply duplicate decisions and re-link events", "match.py", "offline"),
-    ("Update the readiness report (Claude)", "report.py", True),
+    ("Update the readiness report", "report.py", True),
 ]
 
 SAMPLE_CLIENT_NAME = {"retail": "Retail client demo", "adtech": "Ad Tech client demo",
