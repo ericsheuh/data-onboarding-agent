@@ -231,11 +231,16 @@
 }
 .stApp [data-baseweb="radio"]:not(:has(input:checked)) > div:first-child > div { background: transparent !important; }
 
-/* File upload box: a sunken white drop area */
+/* File upload box: a gray drop area with a dashed edge, the usual sign for "drop files here" */
 .stApp [data-testid="stFileUploaderDropzone"] {
-  background: #ffffff !important; border-radius: 0 !important;
-  border: 2px solid !important; border-color: #808080 #ffffff #ffffff #808080 !important;
-  box-shadow: inset 1px 1px 0 #404040 !important;
+  background: transparent !important; border-radius: 0 !important;
+  border: 2px dashed #808080 !important; box-shadow: none !important;
+  align-items: center; gap: 10px;
+}
+.stApp [data-testid="stFileUploaderDropzone"]:hover { background: #c8c8c8 !important; }
+/* Newer Streamlit shows only an Upload button here, so say that dragging works too */
+.stApp [data-testid="stFileUploaderDropzone"]:has(> [data-testid="stFileUploaderDropzoneInstructions"]:last-child)::before {
+  content: "Drag and drop files here, or"; font-size: 13px; color: #000; white-space: nowrap;
 }
 
 /* Small forms: an etched group box, like a classic settings dialog */
