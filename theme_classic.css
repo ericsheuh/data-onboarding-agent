@@ -392,3 +392,10 @@
 .stApp [data-testid="stElementContainer"]:has(.field-error),
 .stApp .element-container:has(.field-error) { margin-top: -9px; }
 .stApp p.field-error { margin: 0 0 2px !important; }
+
+/* A short note: light blue tint, italic, flat frame (used above the new-client form) */
+.stApp .note-box {
+  background: #e3ebf7; border: 1px solid #808080; padding: 8px 12px;
+  font-style: italic; font-size: 13px; line-height: 1.5; margin-bottom: 8px;
+}
+.stApp .note-box, .stApp .note-box * { color: #000 !important; }

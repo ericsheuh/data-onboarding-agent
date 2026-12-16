@@ -980,17 +980,15 @@ if step == 1:
     # ---- New client: name it and upload files-------------------------------------
     else:
         S1_FOOT = False
-        st.markdown("**New client details**")
         # the notes come first, so the form itself reads straight through: name, files, create
         if PUBLIC_DEMO:
             st.info(PASSCODE_NOTE)
-        with st.container(border=True, key="win_newclient"):
-            st.caption("CSV exports from any system. Say what each file holds: **people** (one row per "
-                       "person, like contacts, students or patients) or **events** (one row per action, "
-                       "like orders, logins or appointments).")
-            if PUBLIC_DEMO:
-                st.caption(PUBLIC_UPLOAD_NOTE)
-            st.caption("All fields are required (*).")
+        st.markdown(
+            "<div class='note-box'><b>Note:</b> CSV exports from any system. Say what each file holds: "
+            "<b>people</b> (one row per person, like contacts, students or patients) or <b>events</b> (one row "
+            "per action, like orders, logins or appointments)."
+            + (" " + _html.escape(PUBLIC_UPLOAD_NOTE) if PUBLIC_DEMO else "")
+            + " All fields are required (*).</div>", unsafe_allow_html=True)
         new_client = st.text_input("New Client Name *", placeholder="e.g. Acme Retail", key="new_client_name")
         name_slot = st.empty()
         uploads = pick_files("new", "Upload Files (.csv) *")
@@ -1080,7 +1078,7 @@ elif step == 2:
                     st.session_state["use_live"] = want_live
                     st.rerun()
                 if HAS_KEY and want_live and LIVE_PASSCODE:
-                    code = st.text_input("Passcode for Claude Live (demo owner only)", type="password",
+                    code = st.text_input("Passcode for Claude Live", type="password",
                                          key="s2_pass")
                     st.session_state["pass_ok"] = code == LIVE_PASSCODE
                     if not st.session_state["pass_ok"] and SAVED:
@@ -1393,7 +1391,7 @@ elif step == 2:
             st.caption("This template adds no fields beyond the core."
                        if not TEMPLATE.get("fields") else
                        "This client already has its own fields for these columns (see custom fields).")
-    with st.expander(f"Custom fields for {client} ({len(OWN_FIELDS)})", expanded=True):
+    with st.expander(f"Custom fields for {client} ({len(OWN_FIELDS)})", expanded=False):
         if OWN_FIELDS:
             table_header()
             extra_rows(OWN_FIELDS, "Custom", "added for this client")
@@ -1454,7 +1452,7 @@ elif step == 2:
                         reviews["mappings"].pop(k, None)
                     save_and_rerun()
 
-    with st.expander("Create a custom field", expanded=not CUSTOM_FIELDS):
+    with st.expander("Create a custom field", expanded=False):
         with st.form("new_field", clear_on_submit=True):
             name = st.text_input("Field Name", placeholder="loyalty_tier")
             c1, c2 = st.columns(2)
