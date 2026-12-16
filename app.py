@@ -119,12 +119,20 @@ if DRIVE_READY and "code" in _qp and "state" in _qp:  # back from Google's sign-
             # This is the popup, and the window that opened it is still waiting: hand over and close
             _store["done"][_info["popup"]] = (time.time(), _c, gdrive.user_email(_c))
             st.query_params.clear()
-            st.markdown("<style>.stApp [data-testid='stMainBlockContainer']{max-width:420px}</style>",
-                        unsafe_allow_html=True)
-            st.title("Signed in")
-            st.write("You're signed in to Google. This window will close, and the Data Onboarding Agent picks up "
-                     "where you left off.")
-            st.caption("If this window stays open, you can close it.")
+            # A small dialog: the title bar runs edge to edge, the text sits under it with even padding
+            st.markdown(
+                "<style>.stApp [data-testid='stMainBlockContainer']{max-width:400px;padding:3px 3px 0 !important;"
+                "margin-top:40px}.stApp [data-testid='stMainBlockContainer'] [data-testid='stVerticalBlock']{gap:0}"
+                ".signin-bar{display:flex;justify-content:space-between;align-items:center;padding:3px 6px 3px 8px;"
+                "background:linear-gradient(90deg,#000080 0%,#1084d0 100%);font:700 13px Tahoma,Verdana,sans-serif}"
+                ".stApp .signin-bar,.stApp .signin-bar *{color:#fff !important}.signin-bar span{font-size:11px;letter-spacing:3px}"
+                ".signin-body{padding:14px 14px 18px}.signin-body p{margin:0 0 10px !important}"
+                ".signin-body p:last-child{margin:0 !important}</style>"
+                "<div class='signin-bar'>Signed in<span>_ &#9633; &#215;</span></div>"
+                "<div class='signin-body'><p>You're signed in to Google. This window will close, and the Data "
+                "Onboarding Agent picks up where you left off.</p>"
+                "<p>If this window stays open, you can close it.</p></div>",
+                unsafe_allow_html=True)
             components.html("<script>setTimeout(function(){window.top.close()},900)</script>", height=0)
             st.stop()
         # Opened in a new tab instead (popup blocked): sign this tab in

@@ -677,3 +677,4 @@ The accuracy check grades each source column against the sample's answer key, so
 - Results / Before and After: the extra Go to Review / Go to Target Schema buttons became a sentence (Go to Review stays at the top, Back to Review at the bottom).
 - Phones: the bottom button bar drops its empty slots, removing the gap above the button.
 - Note: Streamlit's test tool (not the app) errors on Results to Review on Streamlit 1.50; the same happens on the previous version, and a real browser run on 1.50 shows no errors.
+- "Signed in" popup: rebuilt as a compact dialog. Title bar runs edge to edge with even padding around the text, instead of a large window with a gap above its title.
