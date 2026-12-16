@@ -654,3 +654,8 @@ The accuracy check grades each source column against the sample's answer key, so
 - Google Sheets export as CSV (first tab); Excel files convert from their first sheet with values kept as text; CSVs come in as they are. Other file types are skipped with a note.
 - New dependencies: google-auth, google-auth-oauthlib, openpyxl.
 - Added PRIVACY.md (hosted demo, Drive drive.file scope, Google API Limited Use statement, AI processing) and a Privacy link in the status bar. Upload note now says files are deleted within hours of leaving (the cleanup runs on a 6-hour timer). OAuth client JSON files are gitignored.
+
+## Required fields and Drive logos
+- Missing or invalid required fields now say what is missing in red, right under the field, and outline the field in red (new client name and files, custom field names, renames). Replaces the yellow error boxes, which read like a general notice.
+- Placeholder text is lighter gray and reads "e.g. Acme Retail", so it does not look like a typed value.
+- Google Drive logo on the "Google Drive" option and the "Choose Files from Google Drive" button; Google G logo on "Sign in with Google" (Google branding asks for that exact wording).

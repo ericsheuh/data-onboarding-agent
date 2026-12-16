@@ -14,10 +14,12 @@
   button:active { border-color: #404040 #ffffff #ffffff #404040; box-shadow: inset 1px 1px 0 #808080; }
   button:disabled { color: #808080; text-shadow: 1px 1px 0 #ffffff; cursor: default; }
   #msg { margin-top: 6px; font-size: 12px; }
+  #logo { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; }
+  button:disabled #logo { opacity: .5; }
 </style>
 </head>
 <body>
-<button id="open" disabled>Choose Files from Google Drive</button>
+<button id="open" disabled><img id="logo" alt="" style="display:none"><span id="lbl">Choose Files from Google Drive</span></button>
 <div id="msg">Loading Google...</div>
 <script>
   const CLOSED_HEIGHT = 64, OPEN_HEIGHT = 600;
@@ -77,7 +79,8 @@
   window.addEventListener("message", function (event) {
     if (!event.data || event.data.type !== "streamlit:render") return;
     args = event.data.args;
-    if (args.label) document.getElementById("open").textContent = args.label;
+    if (args.label) document.getElementById("lbl").textContent = args.label;
+    if (args.logo) { const l = document.getElementById("logo"); l.src = args.logo; l.style.display = "inline"; }
     if (pickerReady) msg(args.hint || "");
   });
 

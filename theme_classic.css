@@ -23,7 +23,7 @@
 }
 .stApp :is([data-testid="stWidgetLabel"], [data-testid="stMetricLabel"], [data-testid="stMetricDelta"]) * { color: #000000 !important; }
 .stApp [data-testid="stTooltipIcon"] svg { color: #000000 !important; stroke: #000000; }
-.stApp :is(input, textarea)::placeholder { color: #555555 !important; opacity: 1; }
+.stApp :is(input, textarea)::placeholder { color: #8c8c8c !important; opacity: 1; }
 .stApp [data-testid="stMarkdownContainer"] span.stMarkdownColoredText[style*="0.6"] { color: #000000 !important; }
 .stApp [data-testid="stMetricValue"], .stApp [data-testid="stMetricValue"] * { color: #000000 !important; }
 .stApp [data-testid="stMetricLabel"] * { color: #000000 !important; }
@@ -351,3 +351,8 @@
 .stApp [data-testid="stFileUploaderDropzone"] :is(span, small, div) { font-size: 12px !important; }
 .stApp [data-testid="stSelectbox"] [data-baseweb="select"] :is(div, span, input) { font-size: 13px !important; }
 .stApp [data-baseweb="popover"] li, .stApp [data-baseweb="popover"] li * { font-size: 13px !important; }
+
+/* A missing or invalid required field: red message under the field */
+.stApp .field-error, .stApp [data-testid="stMarkdownContainer"] p.field-error {
+  color: #c00000 !important; font-weight: 700; margin: 2px 0 6px !important;
+}

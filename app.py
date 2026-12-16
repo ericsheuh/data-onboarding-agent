@@ -732,9 +732,30 @@ def source_columns():
     return keys
 
 
+def field_error(where, msg: str, field_key: str = "") -> None:
+    """A required or invalid field, said in red right under the field (and the field outlined in red)."""
+    where.markdown(f"<p class='field-error'>{_html.escape(msg)}</p>", unsafe_allow_html=True)
+    if field_key:
+        st.markdown(f"<style>html .stApp div.st-key-{field_key} :is([data-testid='stTextInputRootElement'], [data-baseweb='input'], [data-testid='stFileUploaderDropzone'])"
+                    "{border-color:#c00000 !important;box-shadow:0 0 0 1px #c00000 !important}</style>",
+                    unsafe_allow_html=True)
+
+
+# Google's official Drive logo, used as Google's branding guidelines allow: to show the app integrates with Drive.
+# https://developers.google.com/drive/branding
+DRIVE_LOGO = ("https://fonts.gstatic.com/s/i/productlogos/drive_2020q4/v8/web-64dp/"
+              "logo_drive_2020q4_color_2x_web_64dp.png")
+st.markdown("<style>" + "".join(
+    f".st-key-{k} label[data-baseweb='radio']:nth-of-type(2) [data-testid='stMarkdownContainer'] p::before,"
+    f".st-key-{k} [data-testid='stRadioGroup'] > :nth-child(2) [data-testid='stMarkdownContainer'] p::before"
+    f"{{content:'';display:inline-block;width:16px;height:16px;margin-right:5px;vertical-align:-3px;"
+    f"background:url('{DRIVE_LOGO}') center/contain no-repeat}}" for k in ("src_existing", "src_new")) + "</style>",
+    unsafe_allow_html=True)
+
 # ---------------------------------------------------------------------------
 # Adding files: from the computer, or from Google Drive when it's set up
 # ---------------------------------------------------------------------------
+# Google's sign-in branding asks for its "G" logo and the exact wording "Sign in with Google".
 POPUP_BUTTON = """
 <style>
   body {{ margin: 0; font: 13px Tahoma, Verdana, Geneva, sans-serif; }}
@@ -744,7 +765,7 @@ POPUP_BUTTON = """
   button:active {{ border-color: #404040 #ffffff #ffffff #404040; box-shadow: inset 1px 1px 0 #808080; }}
   span {{ font-size: 12px; margin-left: 8px; }}
 </style>
-<button id="go">Sign In with Google</button><span id="msg"></span>
+<button id="go"><svg width="16" height="16" viewBox="0 0 48 48" style="vertical-align:-3px;margin-right:6px"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in with Google</button><span id="msg"></span>
 <script>
   document.getElementById("go").onclick = function () {{
     var w = 500, h = 650, left = (screen.availWidth - w) / 2, top = (screen.availHeight - h) / 2;
@@ -813,6 +834,7 @@ def pick_files(key: str, label: str) -> list:
         picked = gdrive.google_picker(token=gdrive.fresh_token(creds), api_key=PICKER_KEY,
                                       app_id=gdrive.project_number(GOOGLE_CFG["client_id"]),
                                       key=f"picker_{key}_{rnd}",
+                                      logo=DRIVE_LOGO,
                                       hint="Google Sheets and Excel files come in as their first tab.")
     except Exception as e:
         st.error(f"Couldn't reach Google Drive: {str(e)[:150]}. Sign out and sign in again.")
@@ -956,7 +978,7 @@ if step == 1:
                        "person, like contacts, students or patients) or **events** (one row per action, "
                        "like orders, logins or appointments). Don't upload real customer data to a public demo.")
             st.caption("All fields are required (*).")
-        new_client = st.text_input("New Client Name *", placeholder="Acme Retail")
+        new_client = st.text_input("New Client Name *", placeholder="e.g. Acme Retail", key="new_client_name")
         name_slot = st.empty()
         if PUBLIC_DEMO:
             st.info(PASSCODE_NOTE)
@@ -968,11 +990,11 @@ if step == 1:
         if st.button("Create Client and Add Files", type="primary", key="s1_up_n"):
             name = new_client.strip()
             if not name:
-                name_slot.error("Enter a client name.")
+                field_error(name_slot, "Enter a client name.", "new_client_name")
             elif schema.clean_client_name(name) in clients:
-                name_slot.error("A client with this name already exists. Pick another name.")
+                field_error(name_slot, "A client with this name already exists. Pick another name.", "new_client_name")
             if not uploads:
-                file_slot.error("Add at least one file.")
+                field_error(file_slot, "Add at least one file: upload one, or choose one from Google Drive.", "up_new")
             if name and schema.clean_client_name(name) not in clients and uploads:
                 schema.set_active_client(schema.clean_client_name(name))
                 st.session_state["s1_sync_pick"] = True
@@ -1205,7 +1227,7 @@ elif step == 2:
                         taken = (schema.all_core_names() | {f["name"] for f in CUSTOM_FIELDS}
                                  | {v for f2, v in renames.items() if f2 != k}) - {k}
                         if clean_new and clean_new != k and clean_new in taken:
-                            st.error(f"'{clean_new}' is already used by another field.")
+                            field_error(st, f"'{clean_new}' is already used by another field.")
                         else:
                             new = schema.load_core_settings()
                             if clean_new and clean_new != k:
@@ -1250,7 +1272,7 @@ elif step == 2:
                         taken = (schema.all_core_names() | {f["name"] for f in CUSTOM_FIELDS}
                                  | {v for f2, v in renames.items() if f2 != k}) - {k}
                         if clean_new and clean_new != k and clean_new in taken:
-                            st.error(f"'{clean_new}' is already used by another field.")
+                            field_error(st, f"'{clean_new}' is already used by another field.")
                         else:
                             new = schema.load_core_settings()
                             if clean_new and clean_new != k:
@@ -1355,7 +1377,7 @@ elif step == 2:
                 else:
                     err = schema.add_shared_core(sname, stable, stype, sdesc)
                     if err:
-                        st.error(err)
+                        field_error(st, err)
                     else:
                         st.rerun()
 
@@ -1398,7 +1420,7 @@ elif step == 2:
             if st.form_submit_button("Add Field"):
                 err = schema.add_custom(name, table, ftype, desc)
                 if err:
-                    st.error(err)
+                    field_error(st, err)
                 else:
                     if not source.startswith("("):
                         reviews["mappings"][source] = {"target": schema.clean_field_name(name)}
@@ -1567,7 +1589,7 @@ elif step == 4:
                             err = schema.add_custom(nf_name, nf_table, nf_type,
                                                     f"From {m.source_file} column {m.source_column}")
                             if err:
-                                st.error(err)
+                                field_error(st, err)
                             else:
                                 reviews["mappings"][m.key] = {"target": schema.clean_field_name(nf_name)}
                                 save_and_rerun()

@@ -174,7 +174,7 @@ _component = None
 
 
 def google_picker(*, token: str, api_key: str, app_id: str, key: str,
-                  label: str = "Choose Files from Google Drive", hint: str = ""):
+                  label: str = "Choose Files from Google Drive", hint: str = "", logo: str = ""):
     """A button that opens Google's file picker. Returns {"files": [{"id", "name", "mimeType"}], "at"}
     once the user selects files. Selecting a file is what gives the app access to it."""
     global _component
@@ -182,7 +182,7 @@ def google_picker(*, token: str, api_key: str, app_id: str, key: str,
         import streamlit.components.v1 as components
         _component = components.declare_component(
             "drive_picker", path=str(Path(__file__).parent / "picker_component"))
-    return _component(token=token, api_key=api_key, app_id=app_id, label=label, hint=hint,
+    return _component(token=token, api_key=api_key, app_id=app_id, label=label, hint=hint, logo=logo,
                       title="Select the client's files", mime_types=PICKER_MIME_TYPES, multi=True,
                       key=key, default=None)
 
