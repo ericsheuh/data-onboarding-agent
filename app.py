@@ -893,7 +893,7 @@ if step == 1:
         clients.append(client)
 
     # One dropdown: the existing clients, plus an option to add a new one
-    NEW = "Add a new client"
+    NEW = "+ New Client"
     # keep the dropdown in step with the active client when it changes elsewhere (or a client was just made)
     if (st.session_state.pop("s1_sync_pick", False) or st.session_state.get("s1_last_client") != client
             or st.session_state.get("s1_pick") not in clients + [NEW]):
@@ -904,7 +904,7 @@ if step == 1:
         st.session_state["s1_pick"] = client
     pick = st.selectbox("Client", OPTIONS, key="s1_pick",
                         help="Each client is one customer account, with its own files, custom fields and "
-                             "review decisions. Choose \"Add a new client\" to create one.")
+                             "review decisions. Choose \"+ New Client\" to create one.")
 
     # ---- Existing client ----------------------------------------------------
     if pick != NEW:
