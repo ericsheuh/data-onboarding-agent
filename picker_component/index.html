@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Google's file picker as a Streamlit component. When the user clicks Select, Google grants the app
+     access to exactly those files under the narrow drive.file permission, and their ids come back to
+     Python. Styled like the app's classic theme. -->
+<style>
+  body { margin: 0; font: 13px Tahoma, Verdana, Geneva, sans-serif; color: #000; background: transparent; }
+  button { font: 13px Tahoma, Verdana, Geneva, sans-serif; color: #000; cursor: pointer;
+           min-height: 30px; padding: 2px 14px; background: #c0c0c0; border-radius: 0;
+           border: 2px solid; border-color: #ffffff #404040 #404040 #ffffff;
+           box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf; }
+  button:active { border-color: #404040 #ffffff #ffffff #404040; box-shadow: inset 1px 1px 0 #808080; }
+  button:disabled { color: #808080; text-shadow: 1px 1px 0 #ffffff; cursor: default; }
+  #msg { margin-top: 6px; font-size: 12px; }
+</style>
+</head>
+<body>
+<button id="open" disabled>Choose Files from Google Drive</button>
+<div id="msg">Loading Google...</div>
+<script>
+  const CLOSED_HEIGHT = 64, OPEN_HEIGHT = 600;
+  let args = null, pickerReady = false;
+
+  function send(type, data) {
+    window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type: type }, data || {}), "*");
+  }
+  function setHeight(h) { send("streamlit:setFrameHeight", { height: h }); }
+  function setValue(v) { send("streamlit:setComponentValue", { value: v, dataType: "json" }); }
+  function msg(t) { document.getElementById("msg").textContent = t; }
+
+  function topOrigin() {
+    // The picker must know the origin of the top-level page when it runs inside frames.
+    const ao = window.location.ancestorOrigins;
+    if (ao && ao.length) return ao[ao.length - 1];
+    try { return new URL(document.referrer).origin; } catch (e) { return window.location.origin; }
+  }
+
+  function openPicker() {
+    if (!pickerReady || !args) return;
+    setHeight(OPEN_HEIGHT);
+    const view = new google.picker.DocsView(google.picker.ViewId.DOCS)
+      .setMode(google.picker.DocsViewMode.LIST)
+      .setIncludeFolders(true).setSelectFolderEnabled(false);
+    if (args.mime_types) view.setMimeTypes(args.mime_types);
+    const width = Math.max(320, Math.min(1000, document.body.clientWidth - 8));
+    const builder = new google.picker.PickerBuilder();
+    if (args.multi) builder.enableFeature(google.picker.Feature.MULTISELECT_ENABLED);
+    builder
+      .addView(view)
+      .setOAuthToken(args.token)
+      .setDeveloperKey(args.api_key)
+      .setAppId(args.app_id)
+      .setOrigin(topOrigin())
+      .setSize(width, OPEN_HEIGHT - 40)
+      .setTitle(args.title || "Select files")
+      .setCallback(function (data) {
+        const action = data[google.picker.Response.ACTION];
+        if (action === google.picker.Action.PICKED) {
+          const docs = data[google.picker.Response.DOCUMENTS].map(function (d) {
+            return { id: d[google.picker.Document.ID], name: d[google.picker.Document.NAME],
+                     mimeType: d[google.picker.Document.MIME_TYPE] };
+          });
+          setHeight(CLOSED_HEIGHT);
+          msg(docs.length === 1 ? "Selected " + docs[0].name + "." : "Selected " + docs.length + " files.");
+          setValue({ files: docs, at: Date.now() });
+        } else if (action === google.picker.Action.CANCEL) {
+          setHeight(CLOSED_HEIGHT);
+          msg("Cancelled. Click the button to try again.");
+        }
+      })
+      .build()
+      .setVisible(true);
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data || event.data.type !== "streamlit:render") return;
+    args = event.data.args;
+    if (args.label) document.getElementById("open").textContent = args.label;
+    if (pickerReady) msg(args.hint || "");
+  });
+
+  document.getElementById("open").addEventListener("click", openPicker);
+
+  const s = document.createElement("script");
+  s.src = "https://apis.google.com/js/api.js";
+  s.onload = function () {
+    gapi.load("picker", function () {
+      pickerReady = true;
+      document.getElementById("open").disabled = false;
+      msg((args && args.hint) || "");
+    });
+  };
+  s.onerror = function () { msg("Couldn't load Google's file picker. Check your connection or ad blocker."); };
+  document.head.appendChild(s);
+
+  send("streamlit:componentReady", { apiVersion: 1 });
+  setHeight(CLOSED_HEIGHT);
+</script>
+</body>
+</html>

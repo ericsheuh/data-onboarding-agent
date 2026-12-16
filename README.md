@@ -72,7 +72,7 @@ Scores come from a hidden answer key: the synthetic data was generated with 20 p
 
 ## The app: four steps
 
-1. **Add Data:** pick one of the four demo clients, or create a new client and upload its CSV files.
+1. **Add Data:** pick one of the four demo clients, or create a new client and add its files: upload CSVs from your computer, or choose CSV files, Google Sheets or Excel files from Google Drive (when Drive is set up; see below).
 2. **Target Schema, then run the agent:** choose an industry template (General, Retail, Ad Tech, Ed Tech, Health Tech; the app recommends one from the file and column names), adjust fields if needed (rename, describe, hide, or add custom fields), then click **Run agent**. Each stage ticks off as it runs. Choose **Demo Replay** (free, replays Claude's saved answers) or **Claude live**.
 3. **Review:** one compact row per judgment call. Yes accepts Claude's suggestion, No lets you pick a different field or create one, and Details shows sample values, why it was flagged and Claude's reasoning. Duplicates get the same treatment with a side-by-side comparison. Every decision can be undone, and decisions are reused on every run.
 4. **Results:** three tabs.
@@ -94,6 +94,23 @@ bash run_app.sh        # opens the app at http://localhost:8501
 
 Without an API key, the app runs in **Demo Replay** mode, replaying Claude's answers from the last real run. `bash run_all.sh` runs the whole pipeline in the terminal with scores.
 
+## Google Drive import (optional)
+
+Users can add a client's files straight from Google Drive. Sign-in uses Google's narrow `drive.file` permission: the app can open only the files the user selects in Google's file picker, and nothing else in their Drive. Google Sheets and Excel files come in as CSV (first tab). Credentials live only in the browser session's memory and are never saved; on the public demo, imported files are deleted with the session, like uploads. Without the settings below, the app just offers uploads from the computer.
+
+It uses the same Google Cloud setup as the [RFP Response Agent](https://github.com/ericsheuh/rfp-response-agent): a web OAuth client, the Google Picker API and the Drive API.
+
+- **Hosted (Streamlit secrets):**
+  ```toml
+  [google_oauth]
+  client_id = "..."
+  client_secret = "..."
+  redirect_uri = "https://data-on-boarding-agent.streamlit.app"
+  picker_api_key = "..."
+  ```
+- **Local (.env):** `GOOGLE_OAUTH_CLIENT_FILE` (path to the OAuth client JSON from Google Cloud) and `GOOGLE_PICKER_API_KEY`. The redirect defaults to `http://localhost:8501`.
+- **Google Cloud console:** add the app's URL under the OAuth client's authorized JavaScript origins and redirect URIs, and to the Picker API key's website restrictions if it has any.
+
 ## Project structure
 
 | File | Role |
@@ -110,5 +127,6 @@ Without an API key, the app runs in **Demo Replay** mode, replaying Claude's ans
 | `readiness.py` | Readiness score and breakdown |
 | `review_store.py` | Human review decisions, applied on every run |
 | `app.py` | Streamlit app |
+| `gdrive.py`, `picker_component/` | Optional Google Drive import: sign-in, Google's file picker, CSV conversion |
 | `score.py` | Scorecard against a sample's answer key |
 | `docs/BUILD_LOG.md` | Phase-by-phase notes, including what changed after each real run and why |

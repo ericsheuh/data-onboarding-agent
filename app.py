@@ -17,13 +17,17 @@ The app follows the onboarding workflow, one step at a time:
 import json
 import re
 import os
+import secrets
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
+import gdrive
 import paths
 import readiness
 import review_store
@@ -63,6 +67,75 @@ try:
     st.markdown("<style>" + (ROOT / "theme_classic.css").read_text() + "</style>", unsafe_allow_html=True)
 except FileNotFoundError:
     pass
+
+# ---------------------------------------------------------------------------
+# Google Drive import (optional). Set up in Streamlit secrets [google_oauth] when hosted, or in .env locally
+# (see README). Without it the app simply offers uploads from the computer.
+# ---------------------------------------------------------------------------
+try:
+    from dotenv import load_dotenv as _load_dotenv
+    _load_dotenv(ROOT / ".env")
+except ImportError:
+    pass
+
+
+def _all_secrets():
+    try:
+        return st.secrets
+    except Exception:
+        return None
+
+
+GOOGLE_CFG = gdrive.load_client_config(_all_secrets())
+PICKER_KEY = gdrive.picker_api_key(_all_secrets())
+DRIVE_READY = bool(GOOGLE_CFG and PICKER_KEY)
+SIGNIN_MINUTES = 15
+
+
+@st.cache_resource
+def _signin_handoff() -> dict:
+    """Sign-in happens in a small popup, which Streamlit treats as a separate session. The popup leaves the
+    Google credentials here under a one-time token, and the window that opened it (checking every 2 seconds)
+    picks them up. Entries last SIGNIN_MINUTES at most. Credentials are never written to disk."""
+    return {"waiting": {}, "done": {}}
+
+
+def _prune_handoff(store: dict) -> None:
+    cutoff = time.time() - SIGNIN_MINUTES * 60
+    for k in [k for k, t in store["waiting"].items() if t < cutoff]:
+        store["waiting"].pop(k, None)
+    for k in [k for k, v in store["done"].items() if v[0] < cutoff]:
+        store["done"].pop(k, None)
+
+
+_qp = st.query_params
+if DRIVE_READY and "code" in _qp and "state" in _qp:  # back from Google's sign-in page
+    try:
+        _c, _extra = gdrive.exchange_code(GOOGLE_CFG, _qp["code"], _qp["state"])
+        _info = dict(part.split("=", 1) for part in _extra.split("|") if "=" in part)
+        _store = _signin_handoff()
+        _prune_handoff(_store)
+        if _store["waiting"].pop(_info.get("popup", ""), None):
+            # This is the popup, and the window that opened it is still waiting: hand over and close
+            _store["done"][_info["popup"]] = (time.time(), _c, gdrive.user_email(_c))
+            st.query_params.clear()
+            st.markdown("<style>.stApp [data-testid='stMainBlockContainer']{max-width:420px}</style>",
+                        unsafe_allow_html=True)
+            st.title("Signed in")
+            st.write("You're signed in to Google. This window will close, and the Data Onboarding Agent picks up "
+                     "where you left off.")
+            st.caption("If this window stays open, you can close it.")
+            components.html("<script>setTimeout(function(){window.top.close()},900)</script>", height=0)
+            st.stop()
+        # Opened in a new tab instead (popup blocked): sign this tab in
+        st.session_state["google_creds"], st.session_state["google_email"] = _c, gdrive.user_email(_c)
+    except Exception as e:
+        st.session_state["drive_error"] = (str(e) if isinstance(e, ValueError)
+                                           else f"Google sign-in didn't finish: {str(e)[:150]}")
+    st.query_params.clear()
+    st.rerun()
+if "error" in _qp and "state" in _qp:  # the user cancelled on Google's page
+    st.query_params.clear()
 
 # Public demo: every browser session works in its own copy of the demo clients, so visitors never see each
 # other's runs, decisions or uploads. Copies older than 6 hours are cleaned up. Locally, one shared folder.
@@ -657,6 +730,112 @@ def source_columns():
     return keys
 
 
+# ---------------------------------------------------------------------------
+# Adding files: from the computer, or from Google Drive when it's set up
+# ---------------------------------------------------------------------------
+POPUP_BUTTON = """
+<style>
+  body {{ margin: 0; font: 13px Tahoma, Verdana, Geneva, sans-serif; }}
+  button {{ font: 13px Tahoma, Verdana, Geneva, sans-serif; color: #000; cursor: pointer; min-height: 30px;
+           padding: 2px 14px; background: #c0c0c0; border-radius: 0; border: 2px solid;
+           border-color: #ffffff #404040 #404040 #ffffff; box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf; }}
+  button:active {{ border-color: #404040 #ffffff #ffffff #404040; box-shadow: inset 1px 1px 0 #808080; }}
+  span {{ font-size: 12px; margin-left: 8px; }}
+</style>
+<button id="go">Sign In with Google</button><span id="msg"></span>
+<script>
+  document.getElementById("go").onclick = function () {{
+    var w = 500, h = 650, left = (screen.availWidth - w) / 2, top = (screen.availHeight - h) / 2;
+    var win = window.open({url}, "onboarding_agent_google_signin",
+                          "popup=yes,width=" + w + ",height=" + h + ",left=" + left + ",top=" + top);
+    document.getElementById("msg").textContent = win ? "" : "Your browser blocked the popup. Use the link below.";
+  }};
+</script>
+"""
+
+
+@st.fragment(run_every=2)
+def _await_signin(token: str) -> None:
+    """Checks every 2 seconds whether the sign-in popup has finished, then signs this window in."""
+    store = _signin_handoff()
+    got = store["done"].pop(token, None)
+    if got:
+        store["waiting"].pop(token, None)
+        st.session_state["google_creds"], st.session_state["google_email"] = got[1], got[2]
+        st.session_state.pop("signin_token", None)
+        st.rerun(scope="app")
+
+
+def drive_signin() -> None:
+    """Sign in with Google in a small popup; this window waits and carries on when it's done."""
+    store = _signin_handoff()
+    _prune_handoff(store)
+    token = st.session_state.setdefault("signin_token", secrets.token_urlsafe(16))
+    store["waiting"][token] = time.time()
+    url = gdrive.authorization_url(GOOGLE_CFG, f"popup={token}")
+    components.html(POPUP_BUTTON.format(url=json.dumps(url)), height=36)
+    st.markdown(f'<span style="font-size:12px">Popup blocked? <a href="{_html.escape(url)}" target="_blank" '
+                'rel="opener">Open sign-in in a new tab</a> (that tab starts over on Add Data).</span>',
+                unsafe_allow_html=True)
+    _await_signin(token)
+
+
+def pick_files(key: str, label: str) -> list:
+    """The files to add, as [(file name, bytes)]: uploaded from the computer, or chosen in Google Drive."""
+    src = "Your Computer"
+    if DRIVE_READY:
+        src = st.radio("Add Files From", ["Your Computer", "Google Drive"], horizontal=True, key=f"src_{key}")
+    if src == "Your Computer":
+        ups = st.file_uploader(label, type=["csv"], accept_multiple_files=True, key=f"up_{key}")
+        return [(u.name, u.getvalue()) for u in ups or []]
+
+    if st.session_state.get("drive_error"):
+        st.error(st.session_state.pop("drive_error"))
+    creds = st.session_state.get("google_creds")
+    if creds is not None and not creds.valid and not getattr(creds, "refresh_token", None):
+        creds = None  # the sign-in expired (after about an hour)
+        st.session_state.pop("google_creds", None)
+    if creds is None:
+        st.caption("Sign in to choose CSV files, Google Sheets or Excel files from your Drive. The app can open "
+                   "only the files you select, and only while you're using it.")
+        drive_signin()
+        return []
+    a, b = st.columns([4, 1], vertical_alignment="center") if _v >= (1, 36) else st.columns([4, 1])
+    a.caption(f"Signed in to Google as **{st.session_state.get('google_email') or 'your account'}**")
+    if b.button("Sign Out", key=f"signout_{key}", **WIDE):
+        for k in ("google_creds", "google_email", f"drive_{key}"):
+            st.session_state.pop(k, None)
+        st.rerun()
+    rnd = st.session_state.get(f"pickround_{key}", 0)
+    try:
+        picked = gdrive.google_picker(token=gdrive.fresh_token(creds), api_key=PICKER_KEY,
+                                      app_id=gdrive.project_number(GOOGLE_CFG["client_id"]),
+                                      key=f"picker_{key}_{rnd}",
+                                      hint="Google Sheets and Excel files come in as their first tab.")
+    except Exception as e:
+        st.error(f"Couldn't reach Google Drive: {str(e)[:150]}. Sign out and sign in again.")
+        return []
+    cache_key = f"drive_{key}"
+    if picked and st.session_state.get(cache_key, {}).get("at") != picked.get("at"):
+        with st.spinner("Reading the files from Google Drive..."):
+            got, skipped = gdrive.download_as_csv(creds, picked.get("files", []))
+        st.session_state[cache_key] = {"at": picked.get("at"), "files": got, "skipped": skipped}
+    entry = st.session_state.get(cache_key)
+    if not entry:
+        return []
+    for sk in entry["skipped"]:
+        st.warning(f"Skipped {sk}")
+    if entry["files"]:
+        st.caption("From Google Drive: " + ", ".join(f"**{n}**" for n, _ in entry["files"]))
+    return entry["files"]
+
+
+def done_picking(key: str) -> None:
+    """After files are added: clear the Drive selection so the picker starts fresh."""
+    st.session_state.pop(f"drive_{key}", None)
+    st.session_state[f"pickround_{key}"] = st.session_state.get(f"pickround_{key}", 0) + 1
+
+
 # ===========================================================================
 # STEP 1 · Add data
 # ===========================================================================
@@ -752,17 +931,18 @@ if step == 1:
                         st.rerun()
         else:
             st.info("This client has no files yet. Upload some below.")
-        with st.expander(f"Upload more files to {client}", expanded=not srcs):
+        with st.expander(f"Add more files to {client}", expanded=not srcs):
             if PUBLIC_DEMO:
                 st.info(PASSCODE_NOTE)
                 st.caption(PUBLIC_UPLOAD_NOTE)
-            uploads = st.file_uploader("Upload Files (.csv)", type=["csv"], accept_multiple_files=True, key="up_existing")
-            roles = {up.name: st.radio(f"{up.name} holds", ["people", "events"], horizontal=True,
-                                       key=f"role_x_{up.name}") for up in uploads or []}
+            uploads = pick_files("existing", "Upload Files (.csv)")
+            roles = {name: st.radio(f"{name} holds", ["people", "events"], horizontal=True,
+                                    key=f"role_x_{name}") for name, _ in uploads}
             if uploads and st.button("Add These Files", type="secondary" if srcs else "primary", key="s1_up_x"):
                 paths.own_files()
-                for up in uploads:
-                    paths.add_file(up.name, up.getvalue(), roles[up.name])
+                for name, data in uploads:
+                    paths.add_file(name, data, roles[name])
+                done_picking("existing")
                 st.rerun()
 
     # ---- New client: name it and upload files-------------------------------------
@@ -779,25 +959,26 @@ if step == 1:
         if PUBLIC_DEMO:
             st.info(PASSCODE_NOTE)
             st.caption(PUBLIC_UPLOAD_NOTE)
-        uploads = st.file_uploader("Upload Files (.csv) *", type=["csv"], accept_multiple_files=True, key="up_new")
+        uploads = pick_files("new", "Upload Files (.csv) *")
         file_slot = st.empty()
-        roles = {up.name: st.radio(f"{up.name} holds", ["people", "events"], horizontal=True,
-                                   key=f"role_n_{up.name}") for up in uploads or []}
-        if st.button("Create Client and Upload Files", type="primary", key="s1_up_n"):
+        roles = {name: st.radio(f"{name} holds", ["people", "events"], horizontal=True,
+                                key=f"role_n_{name}") for name, _ in uploads}
+        if st.button("Create Client and Add Files", type="primary", key="s1_up_n"):
             name = new_client.strip()
             if not name:
                 name_slot.error("Enter a client name.")
             elif schema.clean_client_name(name) in clients:
                 name_slot.error("A client with this name already exists. Pick another name.")
             if not uploads:
-                file_slot.error("Upload at least one .csv file.")
+                file_slot.error("Add at least one file.")
             if name and schema.clean_client_name(name) not in clients and uploads:
                 schema.set_active_client(schema.clean_client_name(name))
                 st.session_state["s1_sync_pick"] = True
                 (paths.client_root() / "sources.json").write_text('{"files": []}')
                 schema.apply_template(schema.recommend_template(source_columns())[0])  # recommended template
-                for up in uploads:
-                    paths.add_file(up.name, up.getvalue(), roles[up.name])
+                for fname, data in uploads:
+                    paths.add_file(fname, data, roles[fname])
+                done_picking("new")
                 st.session_state.pop("step", None)
                 go(2)
     if S1_FOOT:

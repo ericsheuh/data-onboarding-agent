@@ -646,3 +646,10 @@ The accuracy check grades each source column against the sample's answer key, so
 - Now one scale: 13px body (base font size set in config.toml, so tables and widgets follow), 12px small print and field-name chips, headings 20 / 17 / 15px in order (fixed "Manage template and custom fields" being larger than its parent section).
 - Controls sized to the text: buttons 30px, tabs 28px (open tab 32px), title bar ~32px, expander bars ~30px, dropdowns and text fields 32px.
 - Expander arrows are now small classic triangles instead of rounded Material icons.
+
+## Google Drive import
+- Add Data now offers "Add Files From: Your Computer / Google Drive" for existing and new clients. The Drive option only appears when Google sign-in is configured (Streamlit secrets [google_oauth] or .env).
+- Reuses the RFP Response Agent's approach: OAuth web flow with a signed `state`, popup sign-in handed back to the opening window (new-tab fallback), and Google's file picker as a small component, restyled for the classic theme.
+- Narrow `drive.file` scope: only files the user picks. No offline access requested, so the sign-in lasts about an hour and nothing is stored.
+- Google Sheets export as CSV (first tab); Excel files convert from their first sheet with values kept as text; CSVs come in as they are. Other file types are skipped with a note.
+- New dependencies: google-auth, google-auth-oauthlib, openpyxl.

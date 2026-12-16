@@ -3,3 +3,6 @@ pandas
 anthropic
 python-dotenv
 streamlit
+google-auth
+google-auth-oauthlib
+openpyxl
