@@ -593,8 +593,6 @@ def about_dialog():
     for title, text in ABOUT:
         st.markdown(f"**{title}**")
         st.caption(text)
-    st.caption("**How the demo works:** pick a demo client, check the schema and run the agent, answer what it "
-               "flags, then download the results.")
     _, ok = st.columns([3, 1])
     if ok.button("OK", type="primary", key="about_ok", **WIDE):
         st.rerun()
@@ -654,12 +652,48 @@ if st.session_state.pop("open_reset", False):
 if st.session_state.pop("open_about", False):
     about_dialog()
 
+# Dialog windows can be dragged by their title bar, like any window on the desktop. A tiny script, installed once
+# on the page; it moves the window with a transform and keeps the title bar on screen.
+components.html("""<script>
+(function () {
+  var doc = window.parent.document, win = window.parent;
+  if (win.__dlgDrag) return; win.__dlgDrag = true;
+  function bar(d) { return d.querySelector(':scope > h2') || d.querySelector(':scope > div:first-child:not(:last-child)'); }
+  function hook(d) {
+    var t = bar(d); if (!t || t.__drag) return; t.__drag = true;
+    t.style.cursor = 'default'; t.style.userSelect = 'none'; t.style.touchAction = 'none';
+    var x = 0, y = 0, m = d;
+    t.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      e.preventDefault();
+      /* move the outermost box that is just this window (newer Streamlit wraps it in a clipping frame) */
+      m = d; var dr = d.getBoundingClientRect();
+      while (m.parentElement && m.parentElement !== doc.body) {
+        var pr = m.parentElement.getBoundingClientRect();
+        if (pr.width <= dr.width + 80 && pr.height <= dr.height + 80) m = m.parentElement; else break;
+      }
+      var sx = e.clientX - x, sy = e.clientY - y, r = m.getBoundingClientRect(), bx = r.left - x, by = r.top - y;
+      function move(ev) {
+        var nx = ev.clientX - sx, ny = ev.clientY - sy;
+        nx = Math.min(Math.max(nx, -bx - r.width + 80), win.innerWidth - bx - 80);   /* keep some of it on screen */
+        ny = Math.min(Math.max(ny, -by), win.innerHeight - by - 30);                 /* title bar stays reachable */
+        x = nx; y = ny; m.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      }
+      function up() { doc.removeEventListener('pointermove', move); doc.removeEventListener('pointerup', up); }
+      doc.addEventListener('pointermove', move); doc.addEventListener('pointerup', up);
+    });
+  }
+  function scan() { doc.querySelectorAll('[role="dialog"]:not([data-testid="stPopoverBody"])').forEach(hook); }
+  new MutationObserver(scan).observe(doc.body, { childList: true, subtree: true }); scan();
+})();
+</script>""", height=0)
+
 h1 = st.container()
 h1.caption("Cleans and standardizes a client's data so it's ready to load, and flags only the decisions that need "
            "your review.")
 h1.caption("**How the demo works:** pick a demo client, check the schema and run the agent, answer what it flags, "
-           "then download the results. **New here?** Help > About This Demo explains the problem it solves and who "
-           "it's for.")
+           "then download the results.")
+h1.caption("**New here?** Help > About This Demo explains the problem it solves and who it's for.")
 TEMPLATE_KEY = schema.client_template() or "general"
 # One wording for open review work everywhere (sidebar, header, Results): unanswered vs answered-not-applied
 OPEN_TXT = ", ".join(x for x in (f"{to_decide} open" if to_decide else "",

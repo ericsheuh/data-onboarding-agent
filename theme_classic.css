@@ -545,3 +545,7 @@ html { scrollbar-color: #c0c0c0 #e4e4e4; }
 
 /* Template cards: keyboard focus shows as the dotted rectangle on the card (its click layer is invisible) */
 .stApp [class*="st-key-tplcard_"]:has(button:focus-visible) { outline: 1px dotted #000000; outline-offset: -6px; }
+
+/* The zero-height helper frames (the dialog drag script) take no room */
+.stApp [data-testid="stElementContainer"]:has(> iframe[height="0"]),
+.stApp [data-testid="stElementContainer"]:has(iframe[data-testid="stIFrame"][height="0"]) { display: none !important; }

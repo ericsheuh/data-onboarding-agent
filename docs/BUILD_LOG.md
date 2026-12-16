@@ -703,3 +703,5 @@ The accuracy check grades each source column against the sample's answer key, so
 - Template cards show the dotted focus rectangle when reached with the keyboard.
 - About no longer pops up on arrival; the header says "New here? Help > About This Demo explains the problem it solves and who it's for."
 - Bug found while testing: actions started from a dialog's own buttons (Reset, Remove) ran in a partial rerun that, on the public demo, doesn't know the visitor's session folder. The dialogs now hand the action to the full page run, which does it in the right folder. Verified on both Streamlit versions.
+- Dialog windows (About, Reset, Remove File) can be dragged by their title bar, like desktop windows. A small script moves the window's outer frame (newer Streamlit wraps the dialog in a clipping frame) and keeps the title bar on screen. Tested open, drag, close, reopen on both Streamlit versions.
+- Header: "New here? Help > About This Demo ..." is its own line. The About window no longer repeats "How the demo works" (it stays in the header, where it's needed); About covers the problem, what the agent does and who it's for.
