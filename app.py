@@ -767,7 +767,8 @@ with st.container(key="stepbar"):
 # here and left open on purpose, so every page's content lands inside it without re-indenting each step.
 _tabpanel = st.container(key="tabpanel")
 _tabpanel.__enter__()
-st.caption(f"Client: **{client}**" + ("  ·  Steps 3–4 open after the agent runs" if not RAN else ""))
+with st.container(key="clientbar"):  # the client line, set off from the step by an etched divider
+    st.caption(f"Client: **{client}**" + ("  ·  Steps 3–4 open after the agent runs" if not RAN else ""))
 
 
 def modeled_on_md(t):

@@ -706,3 +706,4 @@ The accuracy check grades each source column against the sample's answer key, so
 - Dialog windows (About, Reset, Remove File) can be dragged by their title bar, like desktop windows. A small script moves the window's outer frame (newer Streamlit wraps the dialog in a clipping frame) and keeps the title bar on screen. Tested open, drag, close, reopen on both Streamlit versions.
 - Header: "New here? Help > About This Demo ..." is its own line. The About window no longer repeats "How the demo works" (it stays in the header, where it's needed); About covers the problem, what the agent does and who it's for.
 - Header: the hidden drag-script holder no longer adds an empty 13px row under the menu bar; the menu bar has an etched line under it. Menu to text is now one normal 13px gap.
+- Etched divider under the "Client: ..." line at the top of every step, matching the one under the menu bar.

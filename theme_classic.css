@@ -556,3 +556,6 @@ html { scrollbar-color: #c0c0c0 #e4e4e4; }
 /* The menu bar sits right under the title bar, with an etched line under it, like a desktop program */
 .stApp .st-key-menubar { margin-top: 0; margin-bottom: 0; padding-bottom: 2px;
   border-bottom: 1px solid #808080; box-shadow: 0 1px 0 #ffffff; }
+
+/* The client line at the top of each step: an etched divider under it, like the one under the menu bar */
+.stApp .st-key-clientbar { padding-bottom: 6px; border-bottom: 1px solid #808080; box-shadow: 0 1px 0 #ffffff; }
