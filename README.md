@@ -6,6 +6,8 @@ Built with Python and Claude as a portfolio project. All customer data is synthe
 
 **Live demo:** [data-on-boarding-agent.streamlit.app](https://data-on-boarding-agent.streamlit.app/) (no sign-up; runs on synthetic data)
 
+**Built by:** Eric Shia. See my other projects at [ericshia.com](https://ericshia.com).
+
 ---
 
 ## The problem
